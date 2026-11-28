@@ -1,0 +1,27 @@
+schema_version = 1
+id = "pbkdf2-rust-source-formal"
+owned_paths = ["tools/verification/pbkdf2"]
+shared_inputs = [
+  "src/crypto/hash/sha256/impl/rust/Cargo.toml",
+  "src/crypto/hash/sha256/impl/rust/src/lib.rs",
+  "src/crypto/hash/sha256/spec/Sha256Spec.lean",
+  "src/crypto/kdf/pbkdf2-hmac-sha256/impl/rust/Cargo.toml",
+  "src/crypto/kdf/pbkdf2-hmac-sha256/impl/rust/src/lib.rs",
+  "src/crypto/kdf/pbkdf2-hmac-sha256/spec/Pbkdf2HmacContract.lean",
+  "src/crypto/kdf/pbkdf2-hmac-sha256/spec/Pbkdf2SourceRefinement.lean",
+  "src/crypto/kdf/pbkdf2-hmac-sha256/spec/Pbkdf2Spec.lean",
+  "src/crypto/mac/hmac-sha256/impl/rust/Cargo.toml",
+  "src/crypto/mac/hmac-sha256/impl/rust/src/lib.rs",
+  "src/crypto/mac/hmac-sha256/spec/HmacSpec.lean",
+  "src/lean/Abc/Foundation/Encoding.lean",
+  "tools/build/rust/Cargo.toml",
+  "tools/build/rust/Cargo.lock",
+  "tools/verification/keccak/llbc.py",
+  "tools/verification/probe/toolchain-candidate.json",
+]
+
+[tasks.refinement]
+kind = "formal"
+command = ["python", "-B", "-m", "tools.verification.pbkdf2.check", "--check-mutants"]
+tools = ["python", "lean", "cargo", "rustc", "rustup", "charon"]
+timeout_seconds = 240

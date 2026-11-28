@@ -12,6 +12,7 @@ import tempfile
 
 from tools.verification.scrypt.blockmix_llbc import lean_body as blockmix_body
 from tools.verification.scrypt.derive_llbc import lean_body as derive_body
+from tools.verification.scrypt.parameters_llbc import lean_body as parameters_body
 from tools.verification.scrypt.romix_llbc import lean_body as romix_body
 from tools.verification.scrypt.salsa_llbc import SalsaCrate, lean_module, require
 
@@ -26,7 +27,8 @@ PROOF = "ScryptSalsaSource.lean"
 BLOCKMIX_PROOF = "ScryptBlockMixSource.lean"
 ROMIX_PROOF = "ScryptRomixSource.lean"
 DERIVE_PROOF = "ScryptDeriveSource.lean"
-SOURCE_PROOFS = (PROOF, BLOCKMIX_PROOF, ROMIX_PROOF, DERIVE_PROOF)
+PARAMETERS_PROOF = "ScryptParametersSource.lean"
+SOURCE_PROOFS = (PROOF, BLOCKMIX_PROOF, ROMIX_PROOF, DERIVE_PROOF, PARAMETERS_PROOF)
 SUPPORTED = {"x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu"}
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 THEOREMS = {"sourceDoubleRound_refines", "sourceFeed_refines", "sourceSalsa8_refines", "sourceSalsaBytes_refines",
@@ -37,7 +39,9 @@ THEOREMS = {"sourceDoubleRound_refines", "sourceFeed_refines", "sourceSalsa8_ref
             "sourceRomixRow_in_range", "sourceRomix_refines", "sourceRomix_buffer_lengths",
             "sourceRomix_lane_length", "sourceDeriveInitialIterations_eq", "sourceDeriveFinalIterations_eq",
             "sourceDeriveMaxOutput_eq", "sourceDeriveParameters_eq", "sourceDerive_rejects_output",
-            "sourceDerive_rejects_workspace", "sourceDerive_refines"}
+            "sourceDerive_rejects_workspace", "sourceDerive_refines", "sourceParametersNew_ordered",
+            "sourceParametersNew_success", "sourceParametersNew_complete",
+            "sourceParametersNew_rejects_input_before_table", "sourceDeriveFromParameters_refines"}
 CONTROLS = {
     "rotation": (".rotate_left(7)", ".rotate_left(6)", PROOF, "sourceDoubleRound_refines"),
     "round_count": ("let mut words = *state;\n    for _ in 0..4 {", "let mut words = *state;\n    for _ in 0..3 {",
@@ -55,6 +59,13 @@ CONTROLS = {
     "derive_iterations": ("const ONE: NonZeroU32 = NonZeroU32::MIN;",
                           "const ONE: NonZeroU32 = NonZeroU32::new(2).unwrap();",
                           DERIVE_PROOF, "sourceDeriveInitialIterations_eq"),
+    "parameters_cost_guard": ("if cost <= 1", "if cost <= 2",
+                              PARAMETERS_PROOF, "sourceParametersNew_ordered"),
+    "parameters_workspace_sum": ("|total| total.checked_add(stride)", "|total| total.checked_add(table_bytes)",
+                                 PARAMETERS_PROOF, "sourceParametersNew_ordered"),
+    "parameters_slice_bound": ("if workspace_bytes > isize::MAX as usize {",
+                               "if workspace_bytes > 4_294_967_295usize {",
+                               PARAMETERS_PROOF, "sourceParametersNew_ordered"),
 }
 
 
@@ -94,15 +105,16 @@ def audit(text):
     return {name: [item.strip() for item in axioms.split(",")] if axioms else [] for name, axioms in rows}
 
 
-def verify(charon, lean, negative_controls):
+def verify(charon, lean, negative_controls, objects=None):
     charon, version, rust, compiler, target, lean, lean_version = toolchain(charon, lean)
     models = ["ScryptBounds.lean", "ScryptFunctional.lean", "ScryptAlternating.lean"]
     src = CRATE / "src/lib.rs"
     inputs = [TOOLCHAIN, LEAN_PIN, src, CRATE / "Cargo.toml", PBKDF2_CRATE / "Cargo.toml", PBKDF2_CRATE / "src/lib.rs",
               ROOT / "tools/build/rust/Cargo.toml",
               ROOT / "tools/build/rust/Cargo.lock", ROOT / "tools/verification/keccak/llbc.py",
-              Path(__file__), *(Path(__file__).with_name(name)
-                                for name in ("salsa_llbc.py", "blockmix_llbc.py", "romix_llbc.py", "derive_llbc.py")),
+              Path(__file__), *(Path(__file__).with_name(name) for name in
+                                ("salsa_llbc.py", "blockmix_llbc.py", "romix_llbc.py", "derive_llbc.py",
+                                 "parameters_llbc.py")),
               *(SPEC / model for model in (*models, *SOURCE_PROOFS))]
 
     def hashes():
@@ -117,14 +129,15 @@ def verify(charon, lean, negative_controls):
             env = {**os.environ, "RUSTUP_TOOLCHAIN": rust, "CARGO_NET_OFFLINE": "true",
                    "CARGO_TARGET_DIR": str(work / f"{label}-target")}
             locked = ["--locked"] if crate == CRATE else []
-            _, stderr = run([str(charon), "cargo", "--preset=aeneas", "--consts", "values", "--start-from",
-                             "crate::derive", "--dest-file", str(ir), "--", *locked, "--offline", "--lib",
+            _, stderr = run([str(charon), "cargo", "--preset=aeneas", "--consts", "values", "--start-from-pub",
+                             "--dest-file", str(ir), "--", *locked, "--offline", "--lib",
                              "--no-default-features", "--target", target],
                             crate, env)
             artifact = json.loads(ir.read_bytes())
             require(artifact["charon_version"] == version.split()[0], "Unexpected scrypt LLBC release")
             closure = SalsaCrate(artifact, target)
-            model = lean_module(artifact, target) + blockmix_body(closure) + romix_body(closure) + derive_body(closure)
+            model = (lean_module(artifact, target) + blockmix_body(closure) + romix_body(closure)
+                     + derive_body(closure) + parameters_body(closure))
             return model, {"sha256": digest(ir), "used_default_sysroot_fallback": "falling back to rustc" in stderr}
 
         def compile_lean(path, success=True):
@@ -146,6 +159,12 @@ def verify(charon, lean, negative_controls):
             theorems.update(audit(compile_lean(work / proof)))
         require(set(theorems) == THEOREMS and all(set(axioms) <= ALLOWED_AXIOMS for axioms in theorems.values()),
                 f"Unexpected scrypt Lean audit {theorems}")
+
+        if objects is not None:
+            positive = work / "positive"
+            positive.mkdir()
+            for path in (generated, *work.glob("*.olean")):
+                shutil.copyfile(path, positive / path.name)
 
         controls = {}
         if negative_controls:
@@ -171,8 +190,15 @@ def verify(charon, lean, negative_controls):
                 controls[label] = {"rust_sha256": digest(mutant), "llbc_sha256": ir["sha256"],
                                    "lean_sha256": digest(generated), "rejected_theorem": theorem}
 
-    require(hashes() == before, "scrypt verification inputs changed during replay")
-    return {"status": "scrypt_rust_derive_source_checked", "target": target, "charon": version,
+        require(hashes() == before, "scrypt verification inputs changed during replay")
+        if objects is not None:
+            objects.parent.mkdir(parents=True, exist_ok=True)
+            require(not objects.exists(), "Choose a new scrypt Lean object directory")
+            with tempfile.TemporaryDirectory(prefix=".abc-scrypt-objects-", dir=objects.parent) as staged:
+                snapshot = Path(staged) / "verified"
+                shutil.copytree(positive, snapshot)
+                snapshot.rename(objects)
+    return {"status": "scrypt_rust_constructor_and_derive_source_checked", "target": target, "charon": version,
             "charon_executable_sha256": digest(charon), "rust": compiler, "lean": lean_version, "sources": before,
             "extractions": [first, second], "generated_lean_sha256": generated_hash,
             "audited_theorems": theorems, "negative_controls": controls}
@@ -183,12 +209,13 @@ def main():
     parser.add_argument("--charon", default=os.environ.get("ABC_CHARON") or shutil.which("charon"))
     parser.add_argument("--lean", help="standalone Lean executable at the repository pin")
     parser.add_argument("--negative-controls", action="store_true")
+    parser.add_argument("--objects", type=Path, help="new directory for the verified positive Lean objects")
     parser.add_argument("--output", type=Path, help="JSON receipt destination")
     args = parser.parse_args()
     if not args.charon:
         parser.exit(1, "Supply pinned Charon through --charon, ABC_CHARON or PATH\n")
     try:
-        data = verify(args.charon, args.lean, args.negative_controls)
+        data = verify(args.charon, args.lean, args.negative_controls, args.objects)
     except (OSError, ValueError, KeyError, TypeError, StopIteration, subprocess.SubprocessError) as error:
         parser.exit(1, f"{error}\n")
     receipt = json.dumps(data, indent=2) + "\n"

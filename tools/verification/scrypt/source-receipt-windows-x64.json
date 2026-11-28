@@ -1,5 +1,5 @@
 {
-  "status": "scrypt_rust_derive_source_checked",
+  "status": "scrypt_rust_constructor_and_derive_source_checked",
   "target": "x86_64-pc-windows-msvc",
   "charon": "0.1.254 (b104e24fea7d721b71e6c39fd70f26ff20bc0980)",
   "charon_executable_sha256": "38ec811d2402a6ada748665486111192de9cfb5c3571d57aeb94f57b62b3ab02",
@@ -15,30 +15,32 @@
     "tools/build/rust/Cargo.toml": "9e8dd7579ad780836ce80f3a00639b171926d3435e15e3eb274c4fd67eb0d8f4",
     "tools/build/rust/Cargo.lock": "a3ee8405943bef38fef4f8127d96032013d10bc082ae0cb6ff9ccbd855178b5c",
     "tools/verification/keccak/llbc.py": "a71a02fd13ee906be1d484a334c5c3f82ff2eb32e9c03a5ed3343d0b3425a75f",
-    "tools/verification/scrypt/check.py": "3b35477040a4ffa62e5bd3b489a1d80ab4cadaf4b9198816cdf5f8d8153fc798",
-    "tools/verification/scrypt/salsa_llbc.py": "9562d854a4a5dc4502fcfb256c628c5596c0919a35fc315f2d2c992d3d3bdfdf",
+    "tools/verification/scrypt/check.py": "0470629fefb894b31c3e2d489e3fc120d2f1c8eaa23b5010597c4e9d5e2ecf89",
+    "tools/verification/scrypt/salsa_llbc.py": "1ca748d3bcb102c34ec29f91cdeb9057e541e059a5aad252d26757d39e0d2efb",
     "tools/verification/scrypt/blockmix_llbc.py": "3a8f32029109121766e2353c3ba65b80f91b0f0e8247d486938015ec291eaa5b",
     "tools/verification/scrypt/romix_llbc.py": "ec644651d3b8acbd50d555a6abab3d9852ec34af774b35c9c9d37c3e0fa64b4b",
     "tools/verification/scrypt/derive_llbc.py": "7c9a5d2b17eeaa11772a641f579d19d4233d8f26b6f49e1aa473d3783d156e50",
+    "tools/verification/scrypt/parameters_llbc.py": "83200ff5aa8c4983d2ddadb06f8484dd0188327d8765a1f8475aeb1cee5986bf",
     "src/crypto/kdf/scrypt/spec/ScryptBounds.lean": "5d3e07c376403dc6f5a9778532c6acff193449b2acbd288b6db1d3998b05fc58",
     "src/crypto/kdf/scrypt/spec/ScryptFunctional.lean": "fd18091e8a130b7bb9dc6cd85329a3a0700e7ba19795c6ff382363ef4d3c2e80",
     "src/crypto/kdf/scrypt/spec/ScryptAlternating.lean": "e3c08f810626b7b344b7b30c3cc2509ebc83a093b862f0b9a8b3863b8cc4b7ad",
     "src/crypto/kdf/scrypt/spec/ScryptSalsaSource.lean": "8ea3741e4a810741be5672d258ab9342ed14068a8c1ce0cdc93fc025021f0615",
     "src/crypto/kdf/scrypt/spec/ScryptBlockMixSource.lean": "c6336017e0965c8eda5e9087b7ac87b6ab45ad38f76443b99e5e3519da265471",
     "src/crypto/kdf/scrypt/spec/ScryptRomixSource.lean": "68627f9d9339d8ba80820cf63161f0eea27d9479e8c2044d64010f99a55cd78a",
-    "src/crypto/kdf/scrypt/spec/ScryptDeriveSource.lean": "96c0293711a387a9efb7ba7b23522809745748fe3bace852ef742790c6a31fc0"
+    "src/crypto/kdf/scrypt/spec/ScryptDeriveSource.lean": "96c0293711a387a9efb7ba7b23522809745748fe3bace852ef742790c6a31fc0",
+    "src/crypto/kdf/scrypt/spec/ScryptParametersSource.lean": "d1721611ff4db0f15b643dd23c4dfbb9d02bea8390f7670b5e4c250a607247d9"
   },
   "extractions": [
     {
-      "sha256": "f9b4b2eb3503a8fd87a3c6d99dcf8e5928ac7fb9dd70b13d3acd5881b4974cf4",
+      "sha256": "5dabe2fc1a32099a03c318b6216a237f6153c70c34647e701f23afb5adb38ea9",
       "used_default_sysroot_fallback": true
     },
     {
-      "sha256": "5f20254e99030ceb7d1a35d943b90a4ad75857d1f76d8bf2638062a764818430",
+      "sha256": "5fdc62602f906fae9f8973d121af9f346e1a98ffa6fb12d0266b26e9515483c5",
       "used_default_sysroot_fallback": true
     }
   ],
-  "generated_lean_sha256": "3fc9d79b3fd84b989399d57f644b8bcf3166a474b465c79de46f454832be5048",
+  "generated_lean_sha256": "326468f45862c0530ed5709160b27733ec59ae6469bd4009f40ec125f5ec2dc3",
   "audited_theorems": {
     "sourceDoubleRound_refines": [
       "propext",
@@ -140,50 +142,93 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "sourceParametersNew_ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sourceParametersNew_success": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sourceParametersNew_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sourceParametersNew_rejects_input_before_table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sourceDeriveFromParameters_refines": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "negative_controls": {
     "rotation": {
       "rust_sha256": "73d01f99461b00a25cad62c63dfa62fc0c7cd660b30bf984aaffaedb79ec4303",
-      "llbc_sha256": "8a9da4c2ac0f994630b166c4bce196d051d2ac9264a14455fbffb349c7f188af",
-      "lean_sha256": "49620c1236eede810ea6fce086d0a395de11c1ebcb81e7ac8b1565578c7f9399",
+      "llbc_sha256": "13cc3aa6c4c0506f1dd8b934d275cabae51bd53250c2f23e719f3ffe1a55920d",
+      "lean_sha256": "26d4fd7ef57429682ad2bf049710d181cb0cf00b68c80e099e34b0fae0dcf0d6",
       "rejected_theorem": "sourceDoubleRound_refines"
     },
     "round_count": {
       "rust_sha256": "2492f3566da56b5beb2a59fcea300dec3e9340dc88f18ba2bd0219183b4514f0",
-      "llbc_sha256": "4d9fd8f65eeae6213c473807204d2203ad2b236beea091dc2fff382295dde88c",
-      "lean_sha256": "c9fa6a35ccbffcdb532904a646dc384ce201b48b05f4be033f05793e2d521647",
+      "llbc_sha256": "561911dbde40af2fb2165f5d4091ed5832ba561ec74859536245d42706a65bb1",
+      "lean_sha256": "865ae8cfca812f46a0c645fbe34ac74a95ce5bd8eed78e7869ba8f0b937cbb27",
       "rejected_theorem": "sourceSalsa8_refines"
     },
     "blockmix_destination": {
       "rust_sha256": "02860cdbdf1141d9232e10a7b941d485cfeb0428c987b1d5d26b3fa8bc28e589",
-      "llbc_sha256": "f03309750b0d558fe1b58b120fdcf6fd4bc9f550d869f8d390c331e3ba28b855",
-      "lean_sha256": "df4b776d2f4b8ebbb6ef08f95e1fcea9810fa499f88deb680ffa0d43a896963f",
+      "llbc_sha256": "1271b147d109956fb5dc5aafe58e64ca857be779b6d24de1856a8434c5d491ac",
+      "lean_sha256": "ca6ed291e22ba63af613fb65c8a7d712802682a9437324a4df94b4d896efdbf0",
       "rejected_theorem": "sourceBlockMixTraversal_refines"
     },
     "blockmix_serialization": {
       "rust_sha256": "52ea9bce4fc6794b6ef5e65967717cabbdda53853b25e7d13930267c694442c6",
-      "llbc_sha256": "2ab40020309677ca0737358a4e2328d396d4bca9474e5a36248cbc88730bb1de",
-      "lean_sha256": "ba636451dc56dcc7bc44f8b16336dac9e63ce02e95d8158e94b7e2e576216c7b",
+      "llbc_sha256": "79706405231dd23056d90237abc49ef16fce67cfb093a62ec6c8ad3648dd50a8",
+      "lean_sha256": "9085b045be673050336d6af453d5cdcd6817d3ba67148e2ad5e290f4a42a0107",
       "rejected_theorem": "sourceBlockMixSerialize_refines"
     },
     "romix_mask": {
       "rust_sha256": "18c9dcee0c92e6835d3158789ab8df505cb3881589776145f1ba9ff1e0b480bf",
-      "llbc_sha256": "1f83fb377dc90480700648f038149659ac9e8f4f0210500cce96b67419280db8",
-      "lean_sha256": "7cd4cd265ec098c27bfdc4049347ea504bdcbf2de5346733e9549f6861e67f70",
+      "llbc_sha256": "a63cabe0ade2c0a82fcea6134b33f763af980dbcb015c5e127126af6484d1b01",
+      "lean_sha256": "ba5e542d97ce545f52dc011f0294b69f52a1e1f2fb529fba8a198ec790cbd9da",
       "rejected_theorem": "sourceRomixIndex_refines"
     },
     "romix_endian": {
       "rust_sha256": "ec2660140cdaaf84451f2b04abe6a8f8973f349c92a58c038a618692735b723d",
-      "llbc_sha256": "3dfb35b33aaed9160d8e9523d3cd556f8d31452f0bb012964102c5f444a61d59",
-      "lean_sha256": "05799fd05c7e6adb0d21aea7c1c2ac4a87d23ad36c05497136ec4625f008c10a",
+      "llbc_sha256": "df3d9c34753564da26c00c961ca4d185230341608a516cb29472f1a2b7a51c75",
+      "lean_sha256": "80583a8dd2ea37ff3d26ed988253ad643bac32e07a80da27fff84254aaa32da1",
       "rejected_theorem": "sourceRomixRead_refines"
     },
     "derive_iterations": {
       "rust_sha256": "bc8cd04f2dcf61d870b4c4412bbf55fb9d40a8213bf4588d7ef9b2c47fd69258",
-      "llbc_sha256": "79898b7e2673fc2e5e9c60083ef4d544fb4db12850cd378615f9813fe2a906e5",
-      "lean_sha256": "a961622a4acabccc4b044474f438b21286b0530471a34c007df3fcab50d7c6b2",
+      "llbc_sha256": "8ece4e11f57a97082ad75931f6dc408928edd9ff32a7bcfbebb68c98ead796f8",
+      "lean_sha256": "8fc5f2c967224e360b8f8639c796ddf84d35aff3340e485a62d5cb8df4fa2276",
       "rejected_theorem": "sourceDeriveInitialIterations_eq"
+    },
+    "parameters_cost_guard": {
+      "rust_sha256": "34b8278f2d98276a37076b4c2578ddd04f3d9d87a8105633926104e5429f833a",
+      "llbc_sha256": "e90ff6cd5b200dfa8de2ecb55354fd5ddc5ef252ba15ffa88b9b254f68fc7424",
+      "lean_sha256": "7b221f19698c837b5589a06ef2c8e217d9069d686c8af06006712324ec326dca",
+      "rejected_theorem": "sourceParametersNew_ordered"
+    },
+    "parameters_workspace_sum": {
+      "rust_sha256": "66a5094172907445ee9de3e5319ada69673c7aa6d6d0d5f3ab576bf66551146c",
+      "llbc_sha256": "03a4b797d3d7ee3976aae2033b3d5bbf586ee929547c4733c0a9f93d22293719",
+      "lean_sha256": "a6e2d47f2f0d428408e01b105945a4f7993119e18c73d38f0876278dd6685425",
+      "rejected_theorem": "sourceParametersNew_ordered"
+    },
+    "parameters_slice_bound": {
+      "rust_sha256": "d4c2ad91e610b7a050025be56549d021bbb24b0c87452390d94ec3f060658389",
+      "llbc_sha256": "be308c53cd4a499bdb714e9a1aec9f3bdb24827b439e0d7f60d42ec63019420b",
+      "lean_sha256": "7799ba8b1d632ad6635e0ec4b84ab3207b08a36854c51103aa324287222272cd",
+      "rejected_theorem": "sourceParametersNew_ordered"
     }
   }
 }

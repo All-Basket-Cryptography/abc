@@ -89,9 +89,13 @@ python -B -m tools.verification.scrypt.check --negative-controls
 ```
 
 The runner checks deterministic regeneration with the pinned x86-64 Charon,
-Rust and Lean toolchains. Its negative controls include separately recompiled
-changes to a Salsa rotation and iteration count, the BlockMix destination and
-endianness, the ROMix walk, and the PBKDF2 iteration count.
+Rust and Lean toolchains. Its negative controls separately recompile changes
+to a Salsa rotation and iteration count, the BlockMix destination and
+endianness, the ROMix index and byte order, the PBKDF2 iteration count,
+and the constructor's cost predicate, workspace sum and slice limit.
+Pass `--objects DIRECTORY` to keep the verified Lean objects and generated
+module for downstream proofs. The directory is created after the replay
+and requested controls pass.
 
 ## Rust ROMix and public derivation
 
@@ -113,9 +117,30 @@ are rejected. The successful path applies the ROMix result to each lane
 and derives the requested bytes under the RFC PBKDF2-HMAC-SHA256 provider
 contract. [RFC 7914 §6](https://www.rfc-editor.org/rfc/rfc7914.html#section-6) · [RFC 8018 §5.2](https://www.rfc-editor.org/rfc/rfc8018.html#section-5.2) · [Derivation proof](ScryptDeriveSource.lean)
 
-The proof uses the x86-64 Rust slice and integer models, the restricted LLBC
-translation, the layout equations for a valid `Parameters` value, and
-successful PBKDF2 calls with their specified outputs. The implementation of
-`Parameters::new`, PBKDF2's internal source correspondence and error-side
-effects, compiler and hardware leakage, and workspace erasure have separate
-verification obligations. [RFC 7914 security considerations](https://www.rfc-editor.org/rfc/rfc7914.html#section-14) · [Windows source replay](../../../../../tools/verification/scrypt/source-receipt-windows-x64.json)
+## Rust parameter constructor
+
+The pinned public-root LLBC replay follows every `Parameters::new` return
+path. It lowers the ordered checks, checked products, checked additions
+including the actual `Option::and_then` closure, PBKDF2 length limit and
+signed-slice size bound. Lean proves the ordered error behavior, including
+that an over-limit PBKDF2 input is classified before the table check once the
+first two products fit. For x86-64 `usize` arguments, constructor success
+corresponds to the mathematical profile and produces the exact stride, lane
+extent, table extent and total workspace. The integer model treats the
+standard-library checks as fixed-width operations and proves the relation
+between the bit-mask power test, the trailing-zero count and the RFC cost
+exponent. The constructor-to-derive theorem uses this success result directly
+and retains the derivation's input and provider conditions.
+[RFC 7914 §6](https://www.rfc-editor.org/rfc/rfc7914.html#section-6) · [Parameter proof](ScryptParametersSource.lean) · [Windows source replay](../../../../../tools/verification/scrypt/source-receipt-windows-x64.json)
+
+## Concrete PBKDF2 composition
+
+`sourceDerive_concrete_refines` composes the checked constructor, ROMix, and
+the two calls to the actual Rust PBKDF2 provider. The theorem establishes the
+initial and final calls' admissible lengths. The second salt fits because ROMix
+preserves each lane's width and the constructor bounds the combined lanes.
+It returns the RFC 7914 bytes for accepted password, salt, workspace, and
+output lengths. The proof uses the x86-64 Rust slice and integer semantics and
+the pinned Charon and Aeneas models. Workspace erasure, hardware leakage, and
+the side effects of failed provider calls retain separate obligations.
+[Composition theorem](ScryptPreparedPbkdf2.lean) · [PBKDF2 source proof](../../pbkdf2-hmac-sha256/spec) · [RFC 7914 §§6 and 14](https://www.rfc-editor.org/rfc/rfc7914.html#section-6)
