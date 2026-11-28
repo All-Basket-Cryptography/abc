@@ -1,5 +1,7 @@
 # Native SDK portfolio replay
 
+[Tool index / 工具索引](../README.md)
+
 The inventory lists the 20 maintained profiles in each of the 11 SDK
 languages. The runner finds each non-Rust leaf's declared test commands in
 the module graph and runs the Rust crates in release mode. It records a

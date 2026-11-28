@@ -1,5 +1,7 @@
 # ABC C++ SDK research package
 
+[SHA-256 SDKs](../README.md) · [Algorithm guide / 演算法指南](../../README.md)
+
 The C++17 facade owns the C ABI v1 context through RAII. `abc::sha256_stream`
 is movable and has no copy operation. Moving transfers ownership. Accessing a
 moved-from stream throws `abc::error` with `ABC_ERROR_STATE`. `finalize()`

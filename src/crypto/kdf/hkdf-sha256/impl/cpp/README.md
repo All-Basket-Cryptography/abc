@@ -1,5 +1,7 @@
 # Portable C++17 HKDF-SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
+
 This research core implements extract, expand and derive using the native
 C++17 HMAC-SHA-256 core. Extract produces 32 bytes and an empty salt uses
 the RFC default. Expand accepts a PRK of 32 bytes or longer and derives

@@ -1,5 +1,7 @@
 # Poly1305 in C#
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+
 `Abc.Cryptography.Poly1305` exposes a 32-byte-key streaming `Poly1305Mac`
 and the one-shot `Poly1305Mac.Authenticate`. The 16-byte tag closes the
 streaming instance, and further calls throw. Each message requires a

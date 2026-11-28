@@ -1,5 +1,7 @@
 # X25519 in TypeScript
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
+
 The per-profile entry point is [`x25519.mts`](x25519.mts). The adapter delegates the cryptographic primitive to Node's linked OpenSSL.
 
 Derive a public key or shared secret from 32-byte inputs. The peer coordinate is masked and reduced modulo 2²⁵⁵−19. Low-order input yields a failed exchange. Bind the key exchange to the calling protocol.

@@ -1,5 +1,7 @@
 # Go Pure deterministic ML-DSA-65
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+
 The native research SDK uses the Go 1.27.4 standard-library
 `crypto/mldsa` implementation with the ML-DSA-65 parameter set.
 `PublicKey` derives a 1,952-byte public key from a 32-byte seed.

@@ -1,5 +1,7 @@
 # Python SHA-512
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
+
 `Sha512.update` absorbs one-dimensional byte buffers and `Sha512.digest`
 returns a non-destructive 64-byte snapshot. `Sha512.reset` starts an empty
 message. The function `sha512` returns a one-shot digest. The byte bound is

@@ -1,5 +1,7 @@
 # Portable Rust GHASH and authentication gate refinement
 
+[Tool index / 工具索引](../README.md)
+
 Charon extracts the portable Rust AES-256-GCM `seal_in_place` and
 `open_in_place` call graphs with evaluated Rust constants.
 The translator checks the dataflow inside `authenticate`, including AES

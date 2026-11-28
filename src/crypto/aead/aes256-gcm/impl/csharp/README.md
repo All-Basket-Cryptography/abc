@@ -1,5 +1,7 @@
 # AES-256-GCM C# SDK
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+
 The `Abc.Cryptography.Aes256Gcm` NuGet package targets .NET 10 and
 uses `System.Security.Cryptography.AesGcm` for authenticated
 encryption. The SDK fixes the key at 32 bytes, nonce at 12 bytes and

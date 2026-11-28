@@ -1,5 +1,7 @@
 # Portable Rust ChaCha20-Poly1305 source verification
 
+[Tool index / 工具索引](../README.md)
+
 The pinned Charon replay starts at `seal_in_place` and `open_in_place` and
 checks their private authentication, padding, length and error-mapping paths.
 The symbolic replay checks the payload bound, counter zero for the one-time
@@ -22,6 +24,12 @@ rejects a changed transcript length field, replacement of the OR accumulator
 by XOR, and a payload write in the tag-rejection path. `--objects` and
 `--model-output` make the checked derivations available to combined proof
 replays. [Windows replay](source-receipt-windows-x64.json)
+
+The [composition runner](../chacha20/aead.mjs) also verifies the wrapper with
+the actual extracted ChaCha20 and incremental Poly1305 providers. Use the
+[specification guide](../../../src/crypto/aead/chacha20-poly1305/spec/README.md)
+for the linked statements and the [Linux workflow](../../../.github/workflows/chacha20-model.yml)
+for the pinned combined replay.
 
 The functional replay trusts the pinned Rust-to-LLBC translation, this
 symbolic verifier, and its standard-library models for references, slicing,

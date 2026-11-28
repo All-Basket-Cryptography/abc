@@ -1,7 +1,44 @@
 schema_version = 1
 id = "repository-assurance"
 owner = "integration"
-owned_paths = [".gitattributes", ".gitignore", ".github", "README.md", "docs", "registry", "tools"]
+owned_paths = [
+    ".gitattributes", ".gitignore", ".github", "README.md", "docs", "registry", "tools",
+    "CITATION.cff", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "LICENSE", "NOTICE", "SECURITY.md",
+    "src/README.md",
+    "src/crypto/README.md",
+    "src/crypto/aead/README.md",
+    "src/crypto/agreement/README.md",
+    "src/crypto/agreement/ml-kem-768/README.md",
+    "src/crypto/agreement/ml-kem-768/impl/README.md",
+    "src/crypto/cipher/README.md",
+    "src/crypto/cipher/chacha20/README.md",
+    "src/crypto/cipher/chacha20/impl/README.md",
+    "src/crypto/hash/README.md",
+    "src/crypto/hash/keccak-p1600/README.md",
+    "src/crypto/hash/keccak-p1600/impl/README.md",
+    "src/crypto/hash/sha256/README.md",
+    "src/crypto/hash/sha256/impl/README.md",
+    "src/crypto/hash/sha256/sdk/README.md",
+    "src/crypto/hash/sha512/README.md",
+    "src/crypto/hash/sha512/impl/README.md",
+    "src/crypto/hash/shake256/README.md",
+    "src/crypto/hash/shake256/impl/README.md",
+    "src/crypto/kdf/README.md",
+    "src/crypto/kdf/hkdf-sha256/README.md",
+    "src/crypto/kdf/hkdf-sha256/impl/README.md",
+    "src/crypto/kdf/pbkdf2-hmac-sha256/README.md",
+    "src/crypto/kdf/pbkdf2-hmac-sha256/impl/README.md",
+    "src/crypto/mac/README.md",
+    "src/crypto/mac/hmac-sha256/README.md",
+    "src/crypto/mac/hmac-sha256/impl/README.md",
+    "src/crypto/providers/README.md",
+    "src/crypto/signature/README.md",
+    "src/crypto/signature/ed25519/README.md",
+    "src/crypto/signature/ed25519/impl/README.md",
+    "src/crypto/signature/ml-dsa-65/README.md",
+    "src/crypto/signature/ml-dsa-65/impl/README.md",
+    "src/runtime/README.md",
+]
 
 [tasks.registry]
 kind = "metadata"

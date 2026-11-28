@@ -1,5 +1,7 @@
 # Portable Go HKDF-SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+
 This research core implements [RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html)
 using the [native Go HMAC](../../../../mac/hmac-sha256/impl/go). The API has
 extract, expand, and derive operations. Expand returns a fresh byte slice,

@@ -1,5 +1,7 @@
 # SHA-256 specification
 
+[Rust implementation](../README.md) · [SHA-256 specification](../../../spec/README.md)
+
 `Sha256Spec.lean` models the byte-aligned API from the August 2015 edition of FIPS 180-4. The published PDF incorporates the 2014 editorial erratum to § 4.1.1 for SHA-1. The SHA-256 specification uses § 4.1.2. [NIST FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf)
 
 | Spec definition | Standard section | Scope |

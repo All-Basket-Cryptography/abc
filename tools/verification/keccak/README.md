@@ -1,5 +1,7 @@
 # Rust Keccak source refinement
 
+[Tool index / 工具索引](../README.md)
+
 The replay starts Charon at the Rust `absorb_rate_block` entry point and
 lowers its reachable Keccak-p[1600,24] implementation. It traverses the
 actual array, slice, enumerate and zip loops, checks all scalar index

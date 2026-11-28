@@ -1,5 +1,7 @@
 # C# ML-KEM-768
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+
 The SDK accepts a 64-byte private seed `d || z` and returns a
 1,184-byte public key. Encapsulation validates the public coefficients
 before producing a 1,088-byte ciphertext and 32-byte secret with

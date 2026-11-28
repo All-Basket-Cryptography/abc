@@ -1,5 +1,7 @@
 # C# scrypt
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+
 The managed .NET SDK accepts password and salt byte spans, cost `N`,
 block size `r`, lane count `p`, and output length in bytes. Its
 C# Salsa20/8, BlockMix, and ROMix use the independent C#

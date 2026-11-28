@@ -1,5 +1,7 @@
 # Swift scrypt
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
+
 `Scrypt.derive` implements RFC 7914 using the same-language PBKDF2 package,
 Salsa20/8, BlockMix and a reusable ROMix table. It accepts a byte-array
 password and salt, positive block and parallel factors, a power-of-two cost

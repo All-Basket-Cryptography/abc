@@ -1,5 +1,7 @@
 # Java Poly1305
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
+
 The standalone JDK 17 implementation authenticates byte arrays with a
 32-byte one-time key and returns a 16-byte tag. Use a fresh key for each
 message. The ChaCha20-Poly1305 construction derives a fresh Poly1305

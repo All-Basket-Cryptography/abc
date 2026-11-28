@@ -1,5 +1,7 @@
 # Portable C BLAKE2b
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
+
 Compile `abc_blake2b_c.c` as C11 and include `abc_blake2b_c.h`. The
 module implements sequential, unkeyed BLAKE2b with a 1–64-byte digest.
 The parameter word binds the digest size at initialization. The

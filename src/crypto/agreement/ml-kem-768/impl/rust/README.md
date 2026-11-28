@@ -1,5 +1,7 @@
 # ML-KEM-768 in Rust
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#rust)
+
 This standalone Cargo crate exposes the functions in [`src/lib.rs`](src/lib.rs). It delegates the primitive to RustCrypto ml-kem 0.3.4. The manifest pins direct dependency versions and the lockfile records the resolved closure and checksums.
 
 Use a 64-byte d∥z seed, a 1184-byte encapsulation key and a 1088-byte ciphertext. Encapsulation uses fresh provider randomness. A correctly sized altered ciphertext produces a 32-byte implicit-rejection secret.

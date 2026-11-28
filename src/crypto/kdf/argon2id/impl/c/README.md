@@ -1,5 +1,7 @@
 # C11 Argon2id v1.3
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
+
 Include `abc_argon2id_c.h` to derive a raw Argon2id tag through
 the OpenSSL default provider. The adapter supplies the original memory
 request, pass count, lane count, optional secret and associated data,

@@ -1,5 +1,7 @@
 # TypeScript SHA3-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
+
 `Sha3_256.update(input)` absorbs byte-oriented `Uint8Array` input.
 `digest()` returns an independently owned 32-byte hash and permits more updates.
 The shared TypeScript Keccak core uses a 136-byte rate and the

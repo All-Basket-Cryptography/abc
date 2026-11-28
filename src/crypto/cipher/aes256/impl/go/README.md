@@ -1,5 +1,7 @@
 # AES-256 in Go
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+
 `New` expands a 32-byte AES-256 key. The initialized cipher encrypts and
 decrypts 16-byte blocks without changing the key schedule. Two 64-bit words
 hold the state, with eight independent field elements in each word. Field

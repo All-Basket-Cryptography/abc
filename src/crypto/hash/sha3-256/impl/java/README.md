@@ -1,5 +1,7 @@
 # Java SHA3-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
+
 The native Java profile exposes `hash`, `update`, `digest` and `reset`. Digest
 snapshots leave the absorber available for further input. The same-language
 Keccak-p[1600,24] core uses the 136-byte rate and domain byte `0x06`.

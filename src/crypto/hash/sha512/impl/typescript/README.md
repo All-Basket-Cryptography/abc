@@ -1,5 +1,7 @@
 # TypeScript SHA-512
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
+
 The streaming FIPS 180-4 core runs directly in TypeScript. It accepts
 a `Uint8Array` and copies any uncompressed suffix. `digest()` returns a new
 64-byte result and leaves the stream open. `reset()` starts an empty stream.

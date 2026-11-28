@@ -1,5 +1,7 @@
 # Go ML-KEM-768
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+
 The SDK uses Go 1.24.9's native `crypto/mlkem` implementation for FIPS
 203 ML-KEM-768. The exported array sizes fix the public key at 1,184
 bytes, ciphertext at 1,088 bytes and shared secret at 32 bytes.

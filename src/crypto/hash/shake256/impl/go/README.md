@@ -1,5 +1,7 @@
 # Go SHAKE256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+
 `New` returns an absorber with `Write` and `Reset`. `Finalize` returns
 an independent `io.Reader` starting at offset zero and leaves the
 absorber available for further input. Each successful read fills its

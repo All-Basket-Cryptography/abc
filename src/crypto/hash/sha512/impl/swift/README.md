@@ -1,5 +1,7 @@
 # Swift SHA-512
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
+
 The `AbcSha512Swift` package implements byte-oriented FIPS 180-4
 SHA-512 in Swift. The digest is a 64-byte snapshot of a stream. Copies
 of a stream can be updated independently. The byte count uses two

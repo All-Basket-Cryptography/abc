@@ -1,5 +1,7 @@
 # Portable C# HMAC-SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+
 This research core implements full-tag HMAC in managed C# using the portable
 managed SHA-256 project. Provide a key span, append message spans with
 `Update`, and write a non-consuming 32-byte tag snapshot with `Digest`.

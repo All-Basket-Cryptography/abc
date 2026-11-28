@@ -1,5 +1,7 @@
 # Pure deterministic ML-DSA-65 in C
 
+[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+
 The C research API links to the original C implementation in AWS-LC 5.5.0
 from the cached `aws-lc-sys` 0.44.0 archive. ABC supplies buffer and context
 validation, Pure ML-DSA framing, and the deterministic mode. AWS-LC supplies

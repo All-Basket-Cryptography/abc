@@ -1,5 +1,7 @@
 # Java ChaCha20-Poly1305
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
+
 This JDK 17 implementation exposes detached authenticated encryption
 with 32-byte keys, 12-byte nonces, and 16-byte tags. Use a unique nonce
 for every encryption under a key. The SDK returns caller-owned arrays.

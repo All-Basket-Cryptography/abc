@@ -1,5 +1,7 @@
 # Keccak-p[1600,24] and 1088-bit-rate sponge model
 
+[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+
 The Lean model checks the 25 rotation offsets from the rho coordinate
 recurrence, the pi destination table and its inverse, and the 24 iota
 constants from the FIPS shift register. For arbitrary 1,600-bit input,

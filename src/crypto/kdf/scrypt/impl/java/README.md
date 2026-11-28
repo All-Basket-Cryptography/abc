@@ -1,5 +1,7 @@
 # Java scrypt
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
+
 The Java SDK implements Salsa20/8, BlockMix, and ROMix and calls
 the independent Java PBKDF2-HMAC-SHA-256 core for the two RFC
 derivation steps. Pass raw password and salt bytes, cost `N`, block

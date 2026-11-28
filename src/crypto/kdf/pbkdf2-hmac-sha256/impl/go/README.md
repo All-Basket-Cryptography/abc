@@ -1,5 +1,7 @@
 # Portable Go PBKDF2-HMAC-SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+
 This implementation derives arbitrary admissible output lengths using the
 native ABC Go HMAC. It snapshots the keyed state and the state after absorbing
 the salt, so a long password is hashed once and the salt prefix is processed

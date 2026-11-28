@@ -1,5 +1,7 @@
 # ML-KEM-768
 
+[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+
 The C research API uses the pinned AWS-LC 5.5.0 native C implementation of
 ML-KEM-768. It returns the 1,184-byte raw encapsulation key, 2,400-byte
 expanded decapsulation key, 1,088-byte ciphertext and 32-byte shared

@@ -1,5 +1,7 @@
 # C11 X25519
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
+
 Include `abc_x25519_c.h` to derive a raw 32-byte public key and
 shared secret through the OpenSSL default provider. The provider clamps
 the scalar, masks the top bit of the peer u-coordinate and accepts

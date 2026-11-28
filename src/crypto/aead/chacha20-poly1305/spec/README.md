@@ -1,5 +1,7 @@
 # IETF ChaCha20-Poly1305
 
+[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+
 This detached-tag research AEAD composes the ABC implementations of
 ChaCha20 and Poly1305. It derives a one-time MAC key from block zero, then
 uses counters 1 through `2^32 - 1` for payload blocks. Associated data and

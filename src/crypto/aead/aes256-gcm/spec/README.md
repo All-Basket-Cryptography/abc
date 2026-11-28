@@ -1,5 +1,7 @@
 # AES-256-GCM
 
+[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+
 The portable Rust research profile uses AES-256, fixed 96-bit nonces,
 and detached 128-bit tags. GHASH covers independently zero-padded
 associated data and ciphertext, followed by their original lengths in

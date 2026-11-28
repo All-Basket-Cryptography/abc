@@ -1,5 +1,7 @@
 # ChaCha20-Poly1305 in Go
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+
 This standalone module composes ABC's Go ChaCha20 and Poly1305 cores. The
 detached interface accepts a 32-byte key and 12-byte nonce, and uses a
 fixed 16-byte tag. `SealDetached` writes ciphertext to the equally long

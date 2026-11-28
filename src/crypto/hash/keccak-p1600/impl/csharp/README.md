@@ -1,5 +1,7 @@
 # C# Keccak-p[1600,24]
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+
 The shared native C# core implements all 24 rounds and the 136-byte
 byte-oriented sponge. It stores 64-bit lanes in `x + 5*y` order, uses
 little-endian words and applies the SHA3-256 or SHAKE256 domain during

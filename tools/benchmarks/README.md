@@ -1,5 +1,7 @@
 # Public-input SHA-256 benchmark
 
+[Tool index / 工具索引](../README.md) · [Research reproducibility](../../docs/guides/reproducibility.md)
+
 Run from the repository root with Node.js, Rust 1.92.0, and the native linker available. On Windows use the Visual Studio x64 developer environment.
 
 ```sh

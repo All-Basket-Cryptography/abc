@@ -1,5 +1,7 @@
 # Python Keccak-p[1600,24]
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
+
 `abc_keccak_p1600.py` provides the shared permutation and sponge for the
 native Python SHA3-256 and SHAKE256 modules. Each round computes theta, rho,
 pi, chi and iota on 25 lanes. Rotations explicitly maintain the 64-bit

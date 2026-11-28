@@ -1,45 +1,55 @@
 # All-Basket Cryptography
 
-ABC is a research monorepo for a source-traceable cryptography catalog, portable implementations, SDKs, and verification evidence. The [master plan](docs/plan/abc/ABC-MASTER-PLAN.zh-Hant.md) defines the full scope. [Progress](docs/status/progress.md) records the implemented slices and blockers.
+**English** · [繁體中文](docs/i18n/zh-Hant/README.md) · [Apache-2.0](LICENSE) · [Cite ABC](CITATION.cff)
 
-| Directory | Contents |
+All-Basket Cryptography (ABC) is an open-source research and engineering project for studying, implementing, and comparing cryptographic algorithms. Its maintained portfolio covers **20 profiles in 11 languages**. Each algorithm connects its standard and research literature to source implementations, package entry points where available, reproducible tests, and the exact scope of proof and performance evidence.
+
+Researchers can examine formal models, rerun source extraction and axiom audits, and cite an exact repository revision. Engineers can compare provider and platform choices, find language-specific integration contracts, and reproduce conformance and benchmark results before choosing a deployment path. The catalog also records historical and emerging algorithms whose integration is at an earlier stage. [Maintained portfolio](docs/plan/multi-language-qualification.md) · [Catalog scope](docs/catalog/README.md)
+
+## Start here
+
+| Goal | Where to start |
 | --- | --- |
-| `docs/` | Plans, design decisions, user guides, qualification results, governance, and security documentation. |
-| `src/crypto/` | Algorithms grouped by cryptographic class. Each algorithm keeps its shared specification, each language implementation, and each SDK entry point together. |
-| `src/lean/` and `src/runtime/` | Shared Lean definitions and application-level research profiles. |
-| `registry/` | Canonical records, JSON schemas, and machine-readable assurance policy. |
-| `tools/` | CLI, builds, verification, release engineering, compatibility consumers, benchmarks, and tool tests. |
-| `.github/` | GitHub Actions. |
+| Choose an algorithm for a specific task | [Algorithm families and selection](src/crypto/README.md) · [Integration and interoperability](docs/guides/integration.md) |
+| Find code in a particular language | [11 language entry points](docs/guides/languages.md) · [SHA-256 SDK packages](src/crypto/hash/sha256/sdk/README.md) |
+| Rerun a proof, interoperability check, or fuzz test | [Research reproducibility](docs/guides/reproducibility.md) · [Formal verification tools](tools/verification/README.md) |
+| Compare latency, throughput, and trade-offs | [Benchmark methods and commands](tools/benchmarks/README.md) · [Recorded portfolio measurements](docs/plan/portfolio-verification.md#measured-performance) |
+| Read or extend published references | [Algorithm and standards matrix](docs/plan/multi-language-qualification.md) · [Registry and source lineage](registry/README.md) · [Citation metadata](CITATION.cff) |
+| Check project direction or contribute | [Roadmap and evidence](docs/plan/README.md) · [Contribution guide](CONTRIBUTING.md) · [Security policy](SECURITY.md) |
 
-For example, [SHA-256](src/crypto/hash/sha256) keeps its [specification](src/crypto/hash/sha256/spec), [implementations](src/crypto/hash/sha256/impl), and [SDKs](src/crypto/hash/sha256/sdk) together. Rust users install the algorithm crate directly. The current SHA-256 SDKs use the Rust backend. Additional cores have their own test and verification scope.
+## Repository map
 
-The qualification matrix tracks 20 algorithm profiles across 11 languages and identifies each implementation, provider, and proof scope. [Qualification matrix](docs/plan/multi-language-qualification.md)
+| Directory | What you will find |
+| --- | --- |
+| [`docs/`](docs/README.md) | User and research guides, translations, project decisions, governance, evidence, and roadmap. |
+| [`src/`](src/README.md) | Category → algorithm → specification, implementation by language, and SDK when available. Also contains shared Lean definitions and runtime research profiles. |
+| [`registry/`](registry/README.md) | Canonical identities, literature and standards records, source provenance, evidence, and schemas. |
+| [`tools/`](tools/README.md) | Builds, verification and compatibility runners, packaging, and benchmarks. |
+| [GitHub Actions](.github/README.md) | Candidate, main, and release-related checks with separate trust boundaries. |
 
-Use Python 3.12 or newer and Git for the repository tools. The CLI lives in `tools/` and the shared Rust workspace lives in `tools/build/rust/`. Cargo 1.92.0 builds the research SHA-256 core. The npm package also needs Node, npm, and the `wasm32-unknown-unknown` target for this Rust release.
+For example, [SHA-256](src/crypto/hash/sha256/README.md) has a shared [specification](src/crypto/hash/sha256/spec/README.md), [original-language and provider-backed implementations by language](src/crypto/hash/sha256/impl/README.md), and [research SDK packages](src/crypto/hash/sha256/sdk/README.md) based on the Rust core. The implementation matrix records actual providers and supported combinations.
 
-```text
+## Local checkout
+
+From the repository root, use Git and Python 3.12 or newer for the project tooling. Install the language tools and pinned providers documented by the leaf you want to build. Rust builds use toolchain 1.92.0 for the shared workspace.
+
+```sh
 python -m tools.abc_cli doctor --json
 python -m tools.abc_cli registry validate --strict
 python -m tools.abc_cli status
 python -m tools.abc_cli plan --head WORKTREE --output .abc/plan.json
-python -m tools.abc_cli run --plan .abc/plan.json --output .abc/run
 python -m tools.abc_cli docs build
 cargo +1.92.0 test --manifest-path tools/build/rust/Cargo.toml --workspace --locked --offline
 ```
 
-Use a fresh run output directory for each evidence run. `WORKTREE` supports local development before the initial Git revision. To check a committed change, run from a clean checkout and specify `--base BASE --head HEAD --merge-base`. A plan with no usable base schedules the full required scope.
+The last command assumes the locked dependencies are available locally. Use the [Build guide](tools/build/README.md) for prerequisites and the [reproducibility guide](docs/guides/reproducibility.md) for a targeted verification run. Use the [release guide](tools/release/README.md) for SHA-256 research SDK build and clean-consumer commands.
 
-Run the Windows full plan from a Visual Studio x64 developer shell for native fuzzing and benchmarks. If the Cargo home is read-only, set `CARGO_HOME` to a writable location populated with the dependencies in the fuzz lockfiles. Set `ABC_JAVA_HOME` to a JDK 17 installation for the Java checks. The full gate remains unsuccessful while required formal tools are unavailable.
+## Assurance and citation
 
-```text
-python -m tools.abc_cli package --sdk rust --output dist
-python -m tools.abc_cli consumer-test --sdk rust --artifact dist/abc-sha256-0.1.0.crate
-python -m tools.abc_cli package --sdk npm --output dist
-python -m tools.abc_cli consumer-test --sdk npm --artifact dist/abc-cryptography-research-0.1.0.tgz
-```
+ABC records standards agreement, source refinement in Lean, conformance, independent differential testing, package behavior, and target-specific measurements as separate evidence. Inspect the exact revision, language, provider, features, and target attached to each result. The assurance policy currently designates no production-approved profiles. Platform qualification, operational key and nonce management, timing analysis, and a supported release decision remain separate work. [Evidence policy](docs/security/trust-and-source-policy.md) · [Qualification and open boundaries](docs/plan/portfolio-verification.md)
 
-Pass `--browser` with a Chromium executable to extend the npm consumer check to a browser. SDK packaging and consumer results are research evidence. The [assurance policy](docs/security/trust-and-source-policy.md) governs formal and release claims.
+Use [CITATION.cff](CITATION.cff) for the software citation. For results and comparisons, record the Git commit, algorithm profile, provider, target, compiler/runtime, and linked evidence. Cite the relevant standards and publications alongside ABC. [Citation and evidence guide](docs/guides/reproducibility.md)
 
-On Windows amd64, `python -m tools.abc_cli conformance --output dist/conformance` builds and runs all seven research consumers. Set `ABC_JAVA_HOME` to a JDK 17 directory for the JNI package. Use a fresh output directory for each run. See the [acceptance review](docs/status/acceptance.md) for current coverage and blockers.
+## License and participation
 
-`python -m tools.abc_cli release prepare --profile research --output dist/research` creates the Rust and npm research release set, SBOM, and provenance. `python -m tools.abc_cli release verify --manifest dist/research/release-set.json` independently rebuilds and compares the packaged bytes.
+First-party code and documentation are licensed under [Apache License, Version 2.0](LICENSE). Preserve applicable [notices and third-party terms](docs/governance/licensing.md). Contributions from research, industry, education, and independent practitioners are welcome. [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security reporting](SECURITY.md)

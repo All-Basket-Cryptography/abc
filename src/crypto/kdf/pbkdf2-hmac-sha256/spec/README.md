@@ -1,5 +1,7 @@
 # PBKDF2-HMAC-SHA-256
 
+[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+
 The RFC 8018 PBKDF2 construction uses HMAC-SHA-256 as its PRF. The API accepts
 raw password and salt bytes, a nonzero 32-bit iteration count, and a positive
 output length bounded by `(2^32 - 1) * 32` bytes. Callers own the output buffer.
