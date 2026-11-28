@@ -7,3 +7,8 @@ lean_sources = { ChaCha20StreamRefinement = "tools/verification/chacha20", ChaCh
 kind = "lint"
 command = ["node", "--check", "tools/verification/chacha20/check.mjs"]
 tools = ["node"]
+
+[tasks.aead-runner-syntax]
+kind = "lint"
+command = ["node", "--check", "tools/verification/chacha20/aead.mjs"]
+tools = ["node"]

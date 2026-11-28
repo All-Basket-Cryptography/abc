@@ -1,0 +1,24 @@
+schema_version = 1
+id = "chacha20-poly1305-rust-source-formal"
+owned_paths = ["tools/verification/chacha20-poly1305"]
+shared_inputs = [
+  "src/crypto/aead/chacha20-poly1305/impl/rust/Cargo.toml",
+  "src/crypto/aead/chacha20-poly1305/impl/rust/src/lib.rs",
+  "src/crypto/aead/chacha20-poly1305/spec/ChaCha20Poly1305Rfc.lean",
+  "src/crypto/aead/chacha20-poly1305/spec/ChaCha20Poly1305Source.lean",
+  "src/crypto/cipher/chacha20/impl/rust/Cargo.toml",
+  "src/crypto/cipher/chacha20/impl/rust/src/lib.rs",
+  "src/crypto/mac/poly1305/impl/rust/Cargo.toml",
+  "src/crypto/mac/poly1305/impl/rust/src/lib.rs",
+  "tools/build/rust/Cargo.toml",
+  "tools/build/rust/Cargo.lock",
+  "tools/verification/keccak/llbc.py",
+  "tools/verification/pbkdf2/llbc.py",
+  "tools/verification/probe/toolchain-candidate.json",
+]
+
+[tasks.refinement]
+kind = "formal"
+command = ["python", "-B", "-m", "tools.verification.chacha20-poly1305.check", "--check-mutants"]
+tools = ["python", "lean", "cargo", "rustc", "rustup", "charon"]
+timeout_seconds = 240

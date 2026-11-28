@@ -54,10 +54,19 @@ ciphertext written by CTR and returns its serialized tag.
 The composition uses Rust standard-library contracts for slice traversal,
 copying and byte conversion. It checks how `authenticate` derives the
 hash key and tag mask from the AES block provider and threads the GHASH
-state through AAD, ciphertext and the packed lengths. A source proof
-for the concrete AES provider remains open. Compiler
-timing, binary correspondence, key erasure, nonce allocation and
-cryptographic security games require separate evidence.
+state through AAD, ciphertext and the packed lengths. The provider link
+uses the source proofs for the portable Rust AES-256 constructor and
+block encryption. It proves the column-major byte correspondence for
+keys and blocks and checks the zero block and nonce/counter blocks that
+GCM supplies to AES. The linked seal and open theorems give the FIPS 197
+and SP 800-38D results for every fixed-width key, nonce and tag, and all
+slice lengths representable as `u64`. Admitted inputs round-trip and a
+mismatched tag preserves the entire ciphertext.
+
+The trusted boundary includes LLBC extraction, the Rust-to-Lean
+translators and their standard-library models. Compiler timing, binary
+correspondence, key erasure, nonce allocation and cryptographic security
+games require separate evidence.
 [Rust source refinement and replay](../../../../../tools/verification/aes256-gcm/README.md)
 
 Run the models with Lean 4.31.0. The 20 composition results report only

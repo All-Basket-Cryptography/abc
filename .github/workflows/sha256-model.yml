@@ -170,6 +170,9 @@ jobs:
             .abc/aes256-gcm-extraction/run-*/result.json
             .abc/aes256-gcm-extraction/run-*/*.log
             .abc/aes256-gcm-extraction/run-*/*/GhashLlbc.lean
+            .abc/aes256-gcm-extraction/run-*/aes-provider/run-*/result.json
+            .abc/aes256-gcm-extraction/run-*/aes-provider/run-*/*.log
+            .abc/aes256-gcm-extraction/run-*/aes-provider/run-*/*/Aes256*Llbc.lean
           if-no-files-found: warn
           retention-days: 7
       - name: Check SHA-256, HMAC, HKDF, PBKDF2 and the scrypt composition

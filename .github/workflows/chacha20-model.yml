@@ -4,7 +4,14 @@ on:
   pull_request:
     paths:
       - 'src/crypto/cipher/chacha20/**'
+      - 'src/crypto/aead/chacha20-poly1305/**'
+      - 'src/crypto/mac/poly1305/**'
       - 'tools/verification/chacha20/**'
+      - 'tools/verification/chacha20-poly1305/**'
+      - 'tools/verification/poly1305/**'
+      - 'tools/verification/keccak/llbc.py'
+      - 'tools/verification/pbkdf2/llbc.py'
+      - 'src/lean/Abc/Foundation/Encoding.lean'
       - 'tools/verification/probe/toolchain-candidate.json'
       - 'tools/build/rust/**'
       - '.github/workflows/chacha20-model.yml'
@@ -60,6 +67,12 @@ jobs:
         env:
           ABC_FORMAL_USE_MATHLIB_CACHE: '1'
         run: node tools/verification/chacha20/check.mjs
+      - name: Replay the concrete ChaCha20-Poly1305 composition
+        run: |
+          shopt -s nullglob
+          receipts=(.abc/chacha20-extraction/run-*/result.json)
+          test "${#receipts[@]}" -eq 1
+          node tools/verification/chacha20/aead.mjs "${receipts[0]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ always() }}
         with:
@@ -70,5 +83,12 @@ jobs:
             .abc/chacha20-extraction/run-*/*.llbc
             .abc/chacha20-extraction/run-*/first/**/*.lean
             .abc/chacha20-extraction/run-*/second/**/*.lean
+            .abc/chacha20-poly1305-extraction/run-*/result.json
+            .abc/chacha20-poly1305-extraction/run-*/*.log
+            .abc/chacha20-poly1305-extraction/run-*/*/ChaCha20Poly1305Llbc.lean
+            .abc/chacha20-aead-composition/run-*/result.json
+            .abc/chacha20-aead-composition/run-*/*.log
+            .abc/poly1305-extraction/run-*/result.json
+            .abc/poly1305-replay/run-*/result.json
           if-no-files-found: warn
           retention-days: 7

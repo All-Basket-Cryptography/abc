@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 from tempfile import mkdtemp
 
 from translate import ScalarLoop, ident, local_operand, meaningful, name_segments, require, translate
@@ -18,11 +19,19 @@ SCOPE = ROOT / "src/crypto/aead/aes256-gcm"
 CRATE = SCOPE / "impl/rust"
 SPEC = SCOPE / "spec/Aes256GcmComposition.lean"
 PROOF = HERE / "GhashSourceRefinement.lean"
+PROVIDER_PROOF = HERE / "Aes256GcmSourceRefinement.lean"
+AES = ROOT / "src/crypto/cipher/aes256"
+AES_TOOLS = HERE.with_name("aes256")
 PIN = ROOT / "tools/verification/probe/toolchain-candidate.json"
 SOURCES = [
-    PIN, SPEC, PROOF, HERE / "translate.py", Path(__file__).resolve(),
+    PIN, SPEC, PROOF, PROVIDER_PROOF, HERE / "translate.py", Path(__file__).resolve(),
     ROOT / "tools/build/rust/Cargo.toml", ROOT / "tools/build/rust/Cargo.lock",
     CRATE / "Cargo.toml", CRATE / "src/lib.rs",
+    AES / "impl/rust/Cargo.toml", AES / "impl/rust/src/lib.rs",
+    *(AES / "spec" / name for name in ("Aes256Byte.lean", "Aes256SboxTable.lean", "Aes256Block.lean",
+                                       "Aes256BlockSourceRefinement.lean")),
+    *(AES_TOOLS / name for name in ("check.py", "check_blocks.py", "block_llbc.py", "block_model.py", "translate.py",
+                                    "Aes256SourceRefinement.lean")),
 ]
 THEOREMS = {
     "Abc.Refine.Ghash.extracted_round_refines",
@@ -60,6 +69,11 @@ THEOREMS = {
     "Abc.Refine.Ghash.source_seal_with_models_refines",
     "Abc.Refine.Ghash.source_open_with_models_refines",
 }
+PROVIDER_THEOREMS = {f"Abc.Refine.Aes256Gcm.Portable.{name}" for name in (
+    "octets_words", "words_octets", "key_column_major", "blockFromAes_blockToAes", "blockToAes_blockFromAes",
+    "counter_column_major", "hash_key_zero_block", "rust_aes_refines_fips", "seal_in_place_refines",
+    "open_in_place_refines", "open_in_place_rejects_tag", "seal_open_roundtrip",
+)}
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 AXIOM_LINE = re.compile(r"^'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)$", re.M)
 REDUCTION = str(0xe1 << 120)
@@ -73,10 +87,10 @@ def inputs():
     return {file.relative_to(ROOT).as_posix(): digest(file) for file in SOURCES}
 
 
-def execute(directory, name, command, *, cwd=ROOT, env=None, check=True):
+def execute(directory, name, command, *, cwd=ROOT, env=None, check=True, timeout=240):
     command = list(map(str, command))
     result = subprocess.run(command, cwd=cwd, env=env, capture_output=True, text=True,
-                            encoding="utf-8", errors="replace", timeout=240)
+                            encoding="utf-8", errors="replace", timeout=timeout)
     trace = directory / f"{name}.log"
     trace.write_text(json.dumps(command) + "\n" + result.stdout + result.stderr, encoding="utf-8")
     if check and result.returncode:
@@ -88,9 +102,9 @@ def emit_model(path, llbc):
     path.write_text(translate(llbc), encoding="utf-8", newline="\n")
 
 
-def audit(output):
+def audit(output, expected=THEOREMS):
     rows = AXIOM_LINE.findall(output)
-    require(len(rows) == len(THEOREMS) and {name for name, _ in rows} == THEOREMS,
+    require(len(rows) == len(expected) and {name for name, _ in rows} == expected,
             "Missing or unexpected Lean audit")
     allowed = {}
     for name, axioms in rows:
@@ -111,6 +125,16 @@ def locate(term, value):
             yield from locate(child, value)
 
 
+def check_dependency(metadata):
+    (gcm,) = [package for package in metadata["packages"]
+              if Path(package["manifest_path"]).resolve() == (CRATE / "Cargo.toml").resolve()]
+    (aes,) = [dependency for dependency in gcm["dependencies"] if dependency["name"] == "abc-aes256"]
+    require(aes["path"] is not None and Path(aes["path"]).resolve() == (AES / "impl/rust").resolve()
+            and aes["source"] is None and aes["rename"] is None and aes["target"] is None
+            and aes["kind"] is None and not aes["optional"] and not aes["features"],
+            "AES-GCM does not use the replayed portable AES crate")
+
+
 def check(options, run):
     pins = json.loads(PIN.read_text(encoding="utf-8"))
     original_inputs = inputs()
@@ -127,6 +151,9 @@ def check(options, run):
     target = next(line.removeprefix("host: ") for line in rust.splitlines() if line.startswith("host: "))
     lean = exec_local("lean-version", [options.lean, "--version"]).stdout.strip()
     require(f"version {pins['lean'].split(':v')[-1]}," in lean, "Lean version does not match the repository pin")
+    dependencies = exec_local("cargo-dependency", ["cargo", "metadata", "--format-version", "1", "--no-deps",
+                                                   "--locked", "--offline"], cwd=CRATE)
+    check_dependency(json.loads(dependencies.stdout))
     selections = ["--preset=aeneas", "--consts", "values", "--start-from", "crate::open_in_place",
                   "--start-from", "crate::seal_in_place"]
     cargo = ["--locked", "--offline", "--lib", "--no-default-features", "--target", target]
@@ -159,7 +186,19 @@ def check(options, run):
     compile_module("compile-specification", SPEC, objects, [objects])
     compile_module("compile-extraction", generated, objects, [objects])
     provenance = audit(compile_module("compile-refinement", PROOF, objects, [objects]).stdout)
-    require(inputs() == original_inputs, "Source input changed during extraction or proof checking")
+
+    aes_directory = run / "aes-provider"
+    provider_replay = execute(run, "replay-aes-provider", [sys.executable, "-B", AES_TOOLS / "check.py", "--charon",
+                              options.charon, "--lean", options.lean, "--output", aes_directory], env=env, timeout=360)
+    aes = json.loads(provider_replay.stdout)
+    require(aes["status"] == "source_llbc_refinement_checked" and aes["target"] == target
+            and aes["charon"] == charon and aes["rust"] == rust.strip() and aes["lean"] == lean
+            and all(original_inputs.get(path) == hash_ for path, hash_ in aes["source_digests"].items()),
+            "AES provider replay disagrees on compiler, target or source inputs")
+    aes_run = Path(aes["path"])
+    aes_objects = aes_run / "objects"
+    proof_output = compile_module("compile-provider-link", PROVIDER_PROOF, objects, [objects, aes_objects])
+    provider_provenance = audit(proof_output.stdout, PROVIDER_THEOREMS)
 
     def test_negative(label, diagnostic, theorem):
         mutant = run / label
@@ -180,6 +219,7 @@ def check(options, run):
     seal_negative = None
     hash_tail_negative = None
     footer_wiring_negative = None
+    provider_negatives = {}
     if options.check_mutant:
         reduction = list(locate(llbc, ["U128", REDUCTION]))
         require(len(reduction) == 1, "Expected one extracted reduction literal")
@@ -296,7 +336,43 @@ def check(options, run):
         footer_args.reverse()
         footer_wiring_negative = test_negative("footer-wiring-mutant", "Tactic `rfl` failed:",
                                                "source_authenticate_wiring")
+        footer_args.reverse()
 
+        (provider,) = [function for function in closure.functions.values()
+                       if name_segments(function)[0] == ident("abc_aes256")
+                       and name_segments(function)[-1] == ident("encrypt")]
+        signature = provider["signature"]["inputs"]
+        original_input = signature[1]
+        signature[1] = signature[0]
+        try:
+            translate(llbc)
+        except ValueError as error:
+            require(str(error) == "AES provider does not match abc_aes256::Aes256 new/encrypt signatures",
+                    "Wrong provider binding mutation diagnostic")
+            log = run / "reject-provider-binding-mutant.log"
+            log.write_text(str(error) + "\n", encoding="utf-8", newline="\n")
+            provider_negatives["signature"] = {"status": "rejected", "stage": "llbc_validation", "log": log.name}
+        finally:
+            signature[1] = original_input
+        require("signature" in provider_negatives, "Accepted an AES call with a non-mutable block argument")
+
+        directory = run / "provider-byte-order-mutant"
+        directory.mkdir()
+        changed = directory / PROVIDER_PROOF.name
+        original = PROVIDER_PROOF.read_text(encoding="utf-8")
+        adapter = "words 4 (asTag block)"
+        require(original.count(adapter) == 1, "Expected one AES input-byte adapter")
+        changed.write_text(original.replace(adapter, "words 4 (asTag block).reverse"), encoding="utf-8", newline="\n")
+        rejected = compile_module("reject-provider-byte-order-mutant", changed, directory, [objects, aes_objects],
+                                  check=False)
+        audited = dict(AXIOM_LINE.findall(rejected.stdout))
+        require(rejected.returncode != 0
+                and "sorryAx" in audited.get("Abc.Refine.Aes256Gcm.Portable.blockFromAes_blockToAes", ""),
+                "Lean did not reject the reversed AES state adapter")
+        provider_negatives["byte_order"] = {"status": "rejected", "stage": "lean", "model_sha256": digest(changed),
+                                            "log": "reject-provider-byte-order-mutant.log"}
+
+    require(inputs() == original_inputs, "Source input changed during extraction or proof checking")
     return {
         "status": "source_llbc_refinement_checked", "target": target, "charon": charon,
         "rust": rust.strip(), "lean": lean, "selection": selections, "cargo": cargo,
@@ -309,6 +385,11 @@ def check(options, run):
         "seal_negative_check": seal_negative,
         "hash_tail_negative_check": hash_tail_negative,
         "footer_wiring_negative_check": footer_wiring_negative,
+        "provider_link": {"status": "source_aes_gcm_composition_checked",
+                          "aes_receipt": (aes_run / "result.json").relative_to(run).as_posix(),
+                          "aes_receipt_sha256": digest(aes_run / "result.json"),
+                          "aes_block_model_sha256": aes["block_refinement"]["first_lean_model_sha256"],
+                          "theorems": provider_provenance, "negative_checks": provider_negatives},
     }
 
 

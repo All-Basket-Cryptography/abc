@@ -87,7 +87,7 @@ private theorem pending_length (state : Poly1305) (ready : Ready state) :
   have length : state.pending.val.length = 16 := by simp
   simp only [pendingBytes, List.length_take, length, Nat.min_eq_left (Nat.le_of_lt ready.pendingFits)]
 
-private theorem final_residue_eq (state : Poly1305) (ready : Ready state) :
+theorem final_residue_eq (state : Poly1305) (ready : Ready state) :
     finalResidue state = commitTail (stateMultiplier state) (stateField state) (pendingBytes state) := by
   have pendingLen := pending_length state ready
   by_cases zero : state.buffered.val = 0
