@@ -17,13 +17,28 @@ caller output. The supporting theorems cover validation, one-based block
 indices, 32-byte PRF results, rolling XOR, cross-block truncation and
 long-password normalization. The axiom audit uses Lean 4.31.0.
 
+The source refinement replays the portable Rust derive closure from pinned
+x64 Charon LLBC. It checks the length gates before any output write,
+the one-based block index, the two input chunks of the first PRF, the
+successive PRF and XOR steps, and the copies into full or partial output
+chunks. Lean proves that all admitted calls return the RFC bytes and that the
+validation errors preserve the exact original output. The proof treats a
+positive Rust iteration count as one initial PRF followed by its remaining
+iterations. Its single-iteration corollary supplies the PBKDF2 result needed
+at both scrypt calls.
+[RFC 8018 § 5.2](https://www.rfc-editor.org/rfc/rfc8018.html#section-5.2) · [RFC 7914 § 6](https://www.rfc-editor.org/rfc/rfc7914.html#section-6)
+
 Portable Rust initializes the HMAC context once per derivation and copies the
 precompressed inner and outer contexts for each PRF. The HMAC feature
 `prepared-key` exposes the copy operation. The native tests exercise both
 key-state branches, published vectors and an independent OpenSSL-backed
-long-password vector. The exact Rust-to-Lean connection for the derive loop
-and context copying, caller work limits, secret erasure and target-specific
-timing evidence remain open.
+long-password vector. The source proof uses the checked Rust HMAC and SHA-256
+operations together with the separately extracted context-copy operation.
+The trusted boundary includes Rust-to-LLBC extraction, its PBKDF2 lowering,
+the HMAC/SHA-256 translation and the modeled standard-library operations.
+Caller work limits, secret erasure, machine code and target-specific timing
+are outside the functional proof.
+[Source replay](../../../../../tools/verification/pbkdf2/)
 
 The Rust test reproduces the published two-block PBKDF2 examples, including
 the 80,000-iteration example. [RFC 7914 § 11](https://www.rfc-editor.org/rfc/rfc7914.html#section-11) · [NIST SP 800-132](https://csrc.nist.gov/pubs/sp/800/132/final)

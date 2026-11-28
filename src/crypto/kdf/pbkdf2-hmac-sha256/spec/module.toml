@@ -1,7 +1,8 @@
 schema_version = 1
 id = "pbkdf2-hmac-sha256-spec"
 owned_paths = ["src/crypto/kdf/pbkdf2-hmac-sha256/spec"]
-lean_sources = { Pbkdf2Spec = "src/crypto/kdf/pbkdf2-hmac-sha256/spec" }
+lean_sources = { Pbkdf2Spec = "src/crypto/kdf/pbkdf2-hmac-sha256/spec", Pbkdf2HmacContract = "src/crypto/kdf/pbkdf2-hmac-sha256/spec", Pbkdf2SourceRefinement = "src/crypto/kdf/pbkdf2-hmac-sha256/spec", Pbkdf2PreparedProvider = "src/crypto/kdf/pbkdf2-hmac-sha256/spec" }
+lean_external_imports = { Pbkdf2Llbc = "tools/verification/pbkdf2/translate.py", HmacForkLlbc = "tools/verification/hmac-hkdf/prepared_key.py" }
 
 [tasks.check]
 kind = "formal"

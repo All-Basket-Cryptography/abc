@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '../../..');
 const sha256 = 'src/crypto/hash/sha256/impl/rust/formal';
+const pbkdf2Spec = 'src/crypto/kdf/pbkdf2-hmac-sha256/spec';
+const scryptSpec = 'src/crypto/kdf/scrypt/spec';
 const target = 'x86_64-unknown-linux-gnu';
 const cargo = ['--locked', '--offline', '--lib', '--no-default-features', '--target', target];
 const pins = JSON.parse(readFileSync(join(repo, 'tools/verification/probe/toolchain-candidate.json'), 'utf8'));
@@ -48,6 +50,10 @@ const claims = {
   HkdfRefinement: ['Abc.Refine.HkdfSha256.validate_expansion_refines'],
   HkdfApi: ['extract_refines', 'expand_refines', 'prk_as_bytes_refines', 'prk_expand_refines', 'derive_refines']
     .map((name) => `Abc.Refine.HkdfSha256.Implementation.${name}`),
+  Pbkdf2PreparedProvider: ['sourceFork_eq', 'sourceOps_contract']
+    .map((name) => `Abc.Refine.Pbkdf2.Prepared.${name}`),
+  ScryptPreparedPbkdf2: ['preparedPbkdf2_source_refines', 'sourceDerive_concrete_refines']
+    .map((name) => `Abc.Refine.Scrypt.Source.${name}`),
 };
 const permittedAxioms = new Set(['propext', 'Classical.choice', 'Quot.sound']);
 const hash = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
@@ -69,6 +75,18 @@ function validateTemplate(folder, file, names) {
   const declared = [...readFileSync(join(folder, file), 'utf8')
     .matchAll(/^axiom ([A-Za-z_][A-Za-z_0-9.]*)\b/gm)].map((declaration) => declaration[1]).sort();
   if (!same(declared, [...names].sort())) throw new Error(`Unexpected external declarations in ${file}`);
+}
+
+function modelDefinitions(folder, file) {
+  const text = readFileSync(join(folder, file), 'utf8')
+    .replace(/\nend Abc\.HmacSha256\.Extracted\s*$/, '\n');
+  const definitions = text.split(/(?=^\/-- )/m).slice(1).map((section) => {
+    const commentEnd = section.indexOf('-/');
+    if (commentEnd < 0) throw new Error(`Malformed generated declaration in ${file}`);
+    return section.slice(commentEnd + 2).trim();
+  });
+  if (!definitions.length) throw new Error(`No generated declarations in ${file}`);
+  return definitions;
 }
 
 function check(reportPath, aeneasRoot) {
@@ -93,6 +111,10 @@ function check(reportPath, aeneasRoot) {
     'tools/build/rust/Cargo.toml', 'tools/build/rust/Cargo.lock', 'tools/verification/probe/toolchain-candidate.json',
     'src/crypto/hash/sha256/impl/rust/Cargo.toml',
     'src/crypto/hash/sha256/impl/rust/src/lib.rs',
+    'tools/verification/hmac-hkdf/check.mjs', 'tools/verification/hmac-hkdf/prepared_key.py',
+    'tools/verification/keccak/llbc.py',
+    `${pbkdf2Spec}/Pbkdf2Spec.lean`, `${pbkdf2Spec}/Pbkdf2HmacContract.lean`,
+    `${pbkdf2Spec}/Pbkdf2PreparedProvider.lean`, `${scryptSpec}/ScryptPreparedPbkdf2.lean`,
   ].concat(constructions.flatMap(({ crate, spec, namespace, proofs }) => [
     `${crate}/src/lib.rs`, `${crate}/Cargo.toml`,
     ...proofs.map((name) => `${name.endsWith('Spec') ? spec : `${crate}/formal`}/${name}.lean`),
@@ -165,6 +187,63 @@ function check(reportPath, aeneasRoot) {
       compile(generated, `${subdir}/Funs.lean`);
       for (const proof of proofs) compile(proof.endsWith('Spec') ? join(repo, spec) : join(crateRoot, 'formal'), `${proof}.lean`);
     }
+
+    const hmac = constructions[0];
+    const hmacCrate = join(repo, hmac.crate);
+    const subdir = hmac.namespace.replaceAll('.', '/');
+    const shaLlbc = join(dirname(shaReport), 'first.llbc');
+    if (hash(shaLlbc) !== readJson(shaReport).first.llbc) throw new Error('SHA-256 Clone input changed');
+    const prepared = result.preparedKey = { features: ['prepared-key'] };
+    for (const pass of ['first', 'second']) {
+      const label = `prepared-${pass}`;
+      const llbc = join(work, `${label}.llbc`);
+      const out = join(work, label);
+      mkdirSync(out);
+      const env = { RUSTUP_TOOLCHAIN: pins.rust, CARGO_NET_OFFLINE: 'true',
+        CARGO_TARGET_DIR: join(work, `cargo-${label}`) };
+      run(`${label}-charon`, charon, ['cargo', '--preset=aeneas', '--dest-file', llbc,
+        '--', ...cargo, '--features', 'prepared-key'], hmacCrate, env);
+      run(`${label}-aeneas`, aeneas, [...result.model.hmac.aeneasArgs, '-dest', out, llbc], hmacCrate);
+      const files = ['Types.lean', 'Funs.lean'].map((file) => `${subdir}/${file}`);
+      for (const file of files) {
+        const available = new Set(modelDefinitions(out, file));
+        const original = modelDefinitions(join(work, 'hmac-first'), file);
+        if (original.some((declaration) => !available.has(declaration))) {
+          throw new Error(`The prepared-key feature changed a checked HMAC declaration in ${file}`);
+        }
+      }
+      const fork = join(out, 'HmacForkLlbc.lean');
+      run(`${label}-fork`, 'python3', ['-B', '-m', 'tools.verification.hmac-hkdf.prepared_key',
+        llbc, shaLlbc, target, fork], repo);
+      prepared[pass] = { llbc: hash(llbc), fork: hash(fork),
+        model: Object.fromEntries(files.map((file) => [file, hash(join(out, file))])) };
+    }
+    if (prepared.first.fork !== prepared.second.fork || !same(prepared.first.model, prepared.second.model)) {
+      throw new Error('Independent prepared HMAC extraction disagrees');
+    }
+    compile(join(work, 'prepared-first'), 'HmacForkLlbc.lean');
+    for (const proof of ['Pbkdf2Spec', 'Pbkdf2HmacContract', 'Pbkdf2PreparedProvider']) {
+      compile(join(repo, pbkdf2Spec), `${proof}.lean`);
+    }
+
+    const pbkdf2Objects = join(work, 'pbkdf2-objects');
+    const pbkdf2Model = join(work, 'Pbkdf2Llbc.lean');
+    const pbkdf2Replay = readJson(join(JSON.parse(run('pbkdf2-source', 'python3',
+      ['-B', '-m', 'tools.verification.pbkdf2.check', '--charon', charon, '--check-mutants',
+        '--objects', pbkdf2Objects, '--model-output', pbkdf2Model], repo)).path, 'result.json'));
+    if (pbkdf2Replay.status !== 'source_symbolic_replay_and_lean_refinement_checked' ||
+        hash(pbkdf2Model) !== pbkdf2Replay.first.lean_model_sha256) {
+      throw new Error('PBKDF2 source replay did not supply the checked model');
+    }
+    result.pbkdf2 = pbkdf2Replay;
+    const configuredScrypt = process.env.ABC_SCRYPT_SOURCE_OBJECTS;
+    const scryptObjects = configuredScrypt ? resolve(repo, configuredScrypt) : join(work, 'scrypt-objects');
+    if (!configuredScrypt) {
+      run('scrypt-source', 'python3', ['-B', '-m', 'tools.verification.scrypt.check',
+        '--charon', charon, '--objects', scryptObjects], repo);
+    }
+    leanEnvironment.LEAN_PATH = [objectRoot, pbkdf2Objects, scryptObjects, dependencyPath].join(delimiter);
+    compile(join(repo, scryptSpec), 'ScryptPreparedPbkdf2.lean');
 
     const declarations = Object.values(claims).flat();
     const audit = [

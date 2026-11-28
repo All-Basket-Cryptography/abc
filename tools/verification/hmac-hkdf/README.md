@@ -1,4 +1,4 @@
-# HMAC and HKDF model checking
+# HMAC, HKDF and prepared PBKDF2 model checking
 
 The checker extracts the portable Rust SHA-256, HMAC-SHA-256, and HKDF-SHA-256 crate models and checks their correspondence to the Lean specifications. The HMAC external modules bind the imported SHA-256 state and operations directly to the checked SHA-256 model. The HKDF external modules bind the HMAC state and operations to the checked HMAC model and map the two HMAC error constructors into HKDF's generated enum.
 
@@ -11,6 +11,22 @@ node tools/verification/hmac-hkdf/check.mjs
 ```
 
 The command accepts an optional path to a SHA-256 extraction `result.json` and reruns the SHA-256 proof checker against it. It extracts both construction crates twice in fresh Cargo target directories, compares the generated Lean files, and validates the external declaration names. It then compiles the original generated modules, the tracked bindings, and the proof modules. The transcript, source digests, and axiom audits appear under `.abc/hmac-hkdf-extraction/`. [Advisory workflow](../../../.github/workflows/sha256-model.yml)
+
+The runner also extracts HMAC twice with `prepared-key` enabled and checks
+that all previously proved type and function declarations remain present
+with the same bodies. It interprets the active `fork` and the actual
+SHA-256 `Clone` implementation, including both arrays and both scalar
+fields. Lean proves that the copied context keeps both verified hash
+states. The adapter supplies source-linked construction, update, copy,
+and finalization to the portable PBKDF2 proof. [Prepared-state optimization in RFC 2104](https://www.rfc-editor.org/rfc/rfc2104.html#section-4)
+
+The same command runs the PBKDF2 source replay and imports the positive
+scrypt objects to check the concrete RFC 7914 composition. Set
+`ABC_SCRYPT_SOURCE_OBJECTS` to the output of
+`python -B -m tools.verification.scrypt.check --negative-controls --objects DIRECTORY`
+to reuse that verified object directory. The hosted workflow does this in
+the prior step. Without the setting, the command generates the positive
+objects itself. [PBKDF2 source runner](../pbkdf2) · [scrypt composition](../../../src/crypto/kdf/scrypt/spec)
 
 ## Local extraction evidence
 

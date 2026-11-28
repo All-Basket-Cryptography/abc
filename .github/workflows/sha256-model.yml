@@ -21,6 +21,7 @@ on:
       - 'src/crypto/cipher/chacha20/impl/java/*.lean'
       - 'src/crypto/kdf/pbkdf2-hmac-sha256/spec/**'
       - 'src/crypto/kdf/pbkdf2-hmac-sha256/impl/rust/**'
+      - 'tools/verification/pbkdf2/**'
       - 'src/crypto/kdf/scrypt/spec/**'
       - 'src/crypto/kdf/scrypt/impl/rust/**'
       - 'tools/verification/scrypt/**'
@@ -151,7 +152,7 @@ jobs:
           python3 -B tools/verification/aes256/check.py --check-mutants
           python3 -B tools/verification/aes256-gcm/check.py --check-mutant
           python3 -B -m tools.verification.scrypt.check --negative-controls \
-            --output .abc/scrypt-salsa-llbc.json
+            --output .abc/scrypt-salsa-llbc.json --objects .abc/scrypt-source-objects
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ always() }}
         with:
@@ -171,9 +172,10 @@ jobs:
             .abc/aes256-gcm-extraction/run-*/*/GhashLlbc.lean
           if-no-files-found: warn
           retention-days: 7
-      - name: Check SHA-256, HMAC and HKDF refinements
+      - name: Check SHA-256, HMAC, HKDF, PBKDF2 and the scrypt composition
         env:
           ABC_FORMAL_USE_MATHLIB_CACHE: '1'
+          ABC_SCRYPT_SOURCE_OBJECTS: .abc/scrypt-source-objects
         run: node tools/verification/hmac-hkdf/check.mjs .abc/sha256-extraction/run-*/result.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ always() }}
@@ -199,5 +201,9 @@ jobs:
             .abc/hmac-hkdf-extraction/run-*/*.llbc
             .abc/hmac-hkdf-extraction/run-*/hmac-*/**/*.lean
             .abc/hmac-hkdf-extraction/run-*/hkdf-*/**/*.lean
+            .abc/hmac-hkdf-extraction/run-*/prepared-*/**/*.lean
+            .abc/hmac-hkdf-extraction/run-*/Pbkdf2Llbc.lean
+            .abc/pbkdf2-extraction/run-*/result.json
+            .abc/pbkdf2-extraction/run-*/*.log
           if-no-files-found: warn
           retention-days: 7

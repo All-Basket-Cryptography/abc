@@ -1,0 +1,115 @@
+{
+  "status": "source_symbolic_replay_and_lean_refinement_checked",
+  "target": "x86_64-pc-windows-msvc",
+  "rust": "rustc 1.100.0-nightly (8fa1c96cf 2026-08-17)\nbinary: rustc\ncommit-hash: 8fa1c96cfd489e4c27654c144ae871ce2c4db6c6\ncommit-date: 2026-08-17\nhost: x86_64-pc-windows-msvc\nrelease: 1.100.0-nightly\nLLVM version: 23.1.0",
+  "charon": "0.1.254 (b104e24fea7d721b71e6c39fd70f26ff20bc0980)",
+  "lean": "Lean (version 4.31.0, x86_64-w64-windows-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+  "selection": [
+    "--preset=aeneas",
+    "--consts",
+    "values",
+    "--start-from",
+    "crate::derive"
+  ],
+  "cargo": [
+    "--locked",
+    "--offline",
+    "--no-default-features",
+    "--lib",
+    "--target",
+    "x86_64-pc-windows-msvc"
+  ],
+  "dependency_features": {
+    "abc-hmac-sha256": [
+      "prepared-key"
+    ]
+  },
+  "source_digests": {
+    "tools/verification/probe/toolchain-candidate.json": "6953b42492bff08a40479725fec7ce922002bfdbe715afcaedf4f817f7621249",
+    "src/lean/Abc/Foundation/Encoding.lean": "1e4e51f3430cd6262cabedc9b6a7db80bb8e6f2a4f12af64a842f5e4ef7c32e9",
+    "src/crypto/hash/sha256/spec/Sha256Spec.lean": "04012e74d70e990bee5723057151f28edc67597d1e3d23a4291352edc90cdd56",
+    "src/crypto/mac/hmac-sha256/spec/HmacSpec.lean": "8d7d413d8bebed8b318221183ecb6e4bcc619424dbdbf89fbab03ee47c29c834",
+    "src/crypto/kdf/pbkdf2-hmac-sha256/spec/Pbkdf2Spec.lean": "657ff54df23aff1cf3b69cec682cd24f2757c1bf16bc6cad3d7f3cc3a189b95b",
+    "src/crypto/kdf/pbkdf2-hmac-sha256/spec/Pbkdf2HmacContract.lean": "c7a51a03f743a0d23b528c631e4a0bbe9220ddf130a2a5722a91b169ea7a6a46",
+    "src/crypto/kdf/pbkdf2-hmac-sha256/spec/Pbkdf2SourceRefinement.lean": "a18717d283acde8d81362c2560e897596a17383cc1be611a1e2f29f89a901d57",
+    "tools/verification/pbkdf2/llbc.py": "fc6783c2c002bf5104bbdf6dccfb7e3c13e1d0350327b9976d99dceefbfc38af",
+    "tools/verification/pbkdf2/translate.py": "ab2c1a1f7cae6c315815338555b1bc6d85a7bc95cce0509a40fc0b496fca777f",
+    "tools/verification/pbkdf2/check.py": "e33f41eb6eaeb0bf008fa043c5d8c7ba88c57a53ebfd36a6018fb773c2bac313",
+    "tools/verification/keccak/llbc.py": "a71a02fd13ee906be1d484a334c5c3f82ff2eb32e9c03a5ed3343d0b3425a75f",
+    "tools/build/rust/Cargo.toml": "9e8dd7579ad780836ce80f3a00639b171926d3435e15e3eb274c4fd67eb0d8f4",
+    "tools/build/rust/Cargo.lock": "a3ee8405943bef38fef4f8127d96032013d10bc082ae0cb6ff9ccbd855178b5c",
+    "src/crypto/kdf/pbkdf2-hmac-sha256/impl/rust/Cargo.toml": "9cc638d23b359fbab34a9db7d21da5bf6b5f1086d99d94b1af9b7e40ff4c66b9",
+    "src/crypto/kdf/pbkdf2-hmac-sha256/impl/rust/src/lib.rs": "82ed11c0f018d0f626014776a86e7afc5ca87f1b1dcce675a7216864801a6515",
+    "src/crypto/mac/hmac-sha256/impl/rust/Cargo.toml": "746d062a6822c854ec6f1c7b0bf6ed2e56c9b0664334d3e055a1bf1f9435bb5c",
+    "src/crypto/mac/hmac-sha256/impl/rust/src/lib.rs": "8be080b1fb4ff4a4b7e04474778265f0626bf2cad0d049af8cbf041466db55e6",
+    "src/crypto/hash/sha256/impl/rust/Cargo.toml": "b6b2ac3d25cc1f5d5c7e1196aa8af93fa6f4011e65c1bc726e1058cb70a946be",
+    "src/crypto/hash/sha256/impl/rust/src/lib.rs": "40b2cdf783ff5bfe430a3fb3717b8838570b736552152041ab17b6f5dfef621d"
+  },
+  "first": {
+    "llbc_sha256": "a023867a74ac91cff16a7b81159fbb8b5848ebf912dcf518d130a91530e9dad6",
+    "lean_model_sha256": "1f274ed1f2f2eaadfc6e558fb4863259c83ff0cc6a17e835c58a4c1344b9727d"
+  },
+  "second": {
+    "llbc_sha256": "ece551f9ab21c52aeba58c53232538b2e26a6ec47b58e5380199de05445b95ac",
+    "lean_model_sha256": "1f274ed1f2f2eaadfc6e558fb4863259c83ff0cc6a17e835c58a4c1344b9727d"
+  },
+  "theorems": {
+    "Abc.Refine.Pbkdf2.source_validate_refines": [
+      "propext"
+    ],
+    "Abc.Refine.Pbkdf2.source_index_refines": [],
+    "Abc.Refine.Pbkdf2.source_u32_index_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.Pbkdf2.source_prf_refines": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.Pbkdf2.source_rounds_refine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.Pbkdf2.source_block_refines": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.Pbkdf2.source_derive_success": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abc.Refine.Pbkdf2.source_derive_rejects": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.Pbkdf2.source_derive_refines": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abc.Refine.Pbkdf2.source_one_iteration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "negative_checks": {
+    "salt-limit": {
+      "status": "rejected_by_lean",
+      "llbc_sha256": "161fc16601a2d2a11a4dd5204a606a8930ccd93aed53f02083113131f04d697e",
+      "lean_model_sha256": "60e6a298cf570e965de8d5e08b6c97d863cdcea0ce539786b20ff7bca6d59e13",
+      "log": "reject-salt-limit.log"
+    },
+    "block-index": {
+      "status": "rejected_by_symbolic_replay",
+      "llbc_sha256": "ed656fc58d8524a8f5b5f8d11fd217b616221b90e4ccd80e8b8a8a93f19d5188",
+      "log": "reject-block-index.log"
+    },
+    "round-xor": {
+      "status": "rejected_by_symbolic_replay",
+      "llbc_sha256": "22494e307c1e8b38d8c0d6ba24154a4e495d4201f9abe63a603f0c6eac41481e",
+      "log": "reject-round-xor.log"
+    }
+  }
+}
