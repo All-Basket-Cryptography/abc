@@ -20,6 +20,7 @@ on:
       - 'src/crypto/cipher/chacha20/spec/**'
       - 'src/crypto/cipher/chacha20/impl/java/*.lean'
       - 'src/crypto/kdf/pbkdf2-hmac-sha256/spec/**'
+      - 'src/crypto/kdf/pbkdf2-hmac-sha256/impl/rust/**'
       - 'src/crypto/kdf/scrypt/spec/**'
       - 'src/crypto/kdf/scrypt/impl/rust/**'
       - 'tools/verification/scrypt/**'
@@ -164,6 +165,7 @@ jobs:
             .abc/aes256-extraction/run-*/result.json
             .abc/aes256-extraction/run-*/*.log
             .abc/aes256-extraction/run-*/*/Aes256Llbc.lean
+            .abc/aes256-extraction/run-*/*/Aes256BlockLlbc.lean
             .abc/aes256-gcm-extraction/run-*/result.json
             .abc/aes256-gcm-extraction/run-*/*.log
             .abc/aes256-gcm-extraction/run-*/*/GhashLlbc.lean

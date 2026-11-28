@@ -1,5 +1,5 @@
 {
-  "status": "scrypt_salsa8_and_blockmix_source_checked",
+  "status": "scrypt_rust_derive_source_checked",
   "target": "x86_64-pc-windows-msvc",
   "charon": "0.1.254 (b104e24fea7d721b71e6c39fd70f26ff20bc0980)",
   "charon_executable_sha256": "38ec811d2402a6ada748665486111192de9cfb5c3571d57aeb94f57b62b3ab02",
@@ -10,29 +10,35 @@
     "src/lean/lean-toolchain": "efac0b94923b2d8b6840cd35be9177ad0fc5ab2332f4f4311c98712cee92fdee",
     "src/crypto/kdf/scrypt/impl/rust/src/lib.rs": "049953eae2d5ea347bf5f2f4cd1f00aba63662964663f87fc382f5d2e6da0424",
     "src/crypto/kdf/scrypt/impl/rust/Cargo.toml": "e560272cb4818326a56e7b6bfbbc9dadbb4b6be7ac143a2db98f47fd56745113",
+    "src/crypto/kdf/pbkdf2-hmac-sha256/impl/rust/Cargo.toml": "9cc638d23b359fbab34a9db7d21da5bf6b5f1086d99d94b1af9b7e40ff4c66b9",
+    "src/crypto/kdf/pbkdf2-hmac-sha256/impl/rust/src/lib.rs": "82ed11c0f018d0f626014776a86e7afc5ca87f1b1dcce675a7216864801a6515",
     "tools/build/rust/Cargo.toml": "9e8dd7579ad780836ce80f3a00639b171926d3435e15e3eb274c4fd67eb0d8f4",
     "tools/build/rust/Cargo.lock": "a3ee8405943bef38fef4f8127d96032013d10bc082ae0cb6ff9ccbd855178b5c",
     "tools/verification/keccak/llbc.py": "a71a02fd13ee906be1d484a334c5c3f82ff2eb32e9c03a5ed3343d0b3425a75f",
-    "tools/verification/scrypt/check.py": "0f36d4bbd3ed7509285365fa3730b044839c9c90e987e920fa186518426a8eef",
-    "tools/verification/scrypt/salsa_llbc.py": "1eb6d596fa292b481890c7275416a8f9028a9ed8b735a1587f84403540585cec",
+    "tools/verification/scrypt/check.py": "3b35477040a4ffa62e5bd3b489a1d80ab4cadaf4b9198816cdf5f8d8153fc798",
+    "tools/verification/scrypt/salsa_llbc.py": "9562d854a4a5dc4502fcfb256c628c5596c0919a35fc315f2d2c992d3d3bdfdf",
     "tools/verification/scrypt/blockmix_llbc.py": "3a8f32029109121766e2353c3ba65b80f91b0f0e8247d486938015ec291eaa5b",
+    "tools/verification/scrypt/romix_llbc.py": "ec644651d3b8acbd50d555a6abab3d9852ec34af774b35c9c9d37c3e0fa64b4b",
+    "tools/verification/scrypt/derive_llbc.py": "7c9a5d2b17eeaa11772a641f579d19d4233d8f26b6f49e1aa473d3783d156e50",
     "src/crypto/kdf/scrypt/spec/ScryptBounds.lean": "5d3e07c376403dc6f5a9778532c6acff193449b2acbd288b6db1d3998b05fc58",
     "src/crypto/kdf/scrypt/spec/ScryptFunctional.lean": "fd18091e8a130b7bb9dc6cd85329a3a0700e7ba19795c6ff382363ef4d3c2e80",
     "src/crypto/kdf/scrypt/spec/ScryptAlternating.lean": "e3c08f810626b7b344b7b30c3cc2509ebc83a093b862f0b9a8b3863b8cc4b7ad",
     "src/crypto/kdf/scrypt/spec/ScryptSalsaSource.lean": "8ea3741e4a810741be5672d258ab9342ed14068a8c1ce0cdc93fc025021f0615",
-    "src/crypto/kdf/scrypt/spec/ScryptBlockMixSource.lean": "c6336017e0965c8eda5e9087b7ac87b6ab45ad38f76443b99e5e3519da265471"
+    "src/crypto/kdf/scrypt/spec/ScryptBlockMixSource.lean": "c6336017e0965c8eda5e9087b7ac87b6ab45ad38f76443b99e5e3519da265471",
+    "src/crypto/kdf/scrypt/spec/ScryptRomixSource.lean": "68627f9d9339d8ba80820cf63161f0eea27d9479e8c2044d64010f99a55cd78a",
+    "src/crypto/kdf/scrypt/spec/ScryptDeriveSource.lean": "96c0293711a387a9efb7ba7b23522809745748fe3bace852ef742790c6a31fc0"
   },
   "extractions": [
     {
-      "sha256": "85737c105ae1a16b1a08022835fa11ff7b669549ca9735e49c1082d1c2cc7b97",
+      "sha256": "f9b4b2eb3503a8fd87a3c6d99dcf8e5928ac7fb9dd70b13d3acd5881b4974cf4",
       "used_default_sysroot_fallback": true
     },
     {
-      "sha256": "9187f63ba222a7297206d00902a7dab8d3aec7471cfd32fb30efff3a8c7c20e0",
+      "sha256": "5f20254e99030ceb7d1a35d943b90a4ad75857d1f76d8bf2638062a764818430",
       "used_default_sysroot_fallback": true
     }
   ],
-  "generated_lean_sha256": "c30b2d784d769f8b8976c4f79b4976deaac445e60f6adc19db9f835a3dfd3f30",
+  "generated_lean_sha256": "3fc9d79b3fd84b989399d57f644b8bcf3166a474b465c79de46f454832be5048",
   "audited_theorems": {
     "sourceDoubleRound_refines": [
       "propext",
@@ -86,32 +92,98 @@
     "sourceBlockMixBytes_refines": [
       "propext",
       "Quot.sound"
+    ],
+    "sourceRomixIndex_refines": [
+      "propext"
+    ],
+    "sourceRomixRead_refines": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sourceRomixRowOffset_refines": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sourceRomixRow_in_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sourceRomix_refines": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sourceRomix_buffer_lengths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sourceRomix_lane_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sourceDeriveInitialIterations_eq": [],
+    "sourceDeriveFinalIterations_eq": [],
+    "sourceDeriveMaxOutput_eq": [],
+    "sourceDeriveParameters_eq": [],
+    "sourceDerive_rejects_output": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sourceDerive_rejects_workspace": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sourceDerive_refines": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "negative_controls": {
     "rotation": {
       "rust_sha256": "73d01f99461b00a25cad62c63dfa62fc0c7cd660b30bf984aaffaedb79ec4303",
-      "llbc_sha256": "594dc9a902d589369f683463b605b178d6298294c7e6764c25a94be0c4fa4928",
-      "lean_sha256": "6b3edbda80370c7e4a2bbecdce178dfb6142503c9912a1c5288c4526a45355b5",
+      "llbc_sha256": "8a9da4c2ac0f994630b166c4bce196d051d2ac9264a14455fbffb349c7f188af",
+      "lean_sha256": "49620c1236eede810ea6fce086d0a395de11c1ebcb81e7ac8b1565578c7f9399",
       "rejected_theorem": "sourceDoubleRound_refines"
     },
     "round_count": {
       "rust_sha256": "2492f3566da56b5beb2a59fcea300dec3e9340dc88f18ba2bd0219183b4514f0",
-      "llbc_sha256": "78706d71b2e21fe31c06427d1007fee140d14d2cc2922e6486cd0f9604fdb1b4",
-      "lean_sha256": "0c2ecb4bb2733b41d253dc1fbdfecf7c2eaadf9b8424c0c3d91c99c889ab7efb",
+      "llbc_sha256": "4d9fd8f65eeae6213c473807204d2203ad2b236beea091dc2fff382295dde88c",
+      "lean_sha256": "c9fa6a35ccbffcdb532904a646dc384ce201b48b05f4be033f05793e2d521647",
       "rejected_theorem": "sourceSalsa8_refines"
     },
     "blockmix_destination": {
       "rust_sha256": "02860cdbdf1141d9232e10a7b941d485cfeb0428c987b1d5d26b3fa8bc28e589",
-      "llbc_sha256": "a57355d0cd11d1f0cd547cb0f5c35821aa0cdb1e8c58299df948a17cf02787c4",
-      "lean_sha256": "d2072467e7aaab7780c82839fbfa65febcb4aade0022cfacb8e0cf2e10da4554",
+      "llbc_sha256": "f03309750b0d558fe1b58b120fdcf6fd4bc9f550d869f8d390c331e3ba28b855",
+      "lean_sha256": "df4b776d2f4b8ebbb6ef08f95e1fcea9810fa499f88deb680ffa0d43a896963f",
       "rejected_theorem": "sourceBlockMixTraversal_refines"
     },
     "blockmix_serialization": {
       "rust_sha256": "52ea9bce4fc6794b6ef5e65967717cabbdda53853b25e7d13930267c694442c6",
-      "llbc_sha256": "074ee3ae5cf1a3b842d1ecb30c97125fb2676d002381700f7c933c2d64f040d3",
-      "lean_sha256": "0fad08878e422c5526c5b92ffedf9b9e39889d9fddb83e9f4108152bbfa8bb92",
+      "llbc_sha256": "2ab40020309677ca0737358a4e2328d396d4bca9474e5a36248cbc88730bb1de",
+      "lean_sha256": "ba636451dc56dcc7bc44f8b16336dac9e63ce02e95d8158e94b7e2e576216c7b",
       "rejected_theorem": "sourceBlockMixSerialize_refines"
+    },
+    "romix_mask": {
+      "rust_sha256": "18c9dcee0c92e6835d3158789ab8df505cb3881589776145f1ba9ff1e0b480bf",
+      "llbc_sha256": "1f83fb377dc90480700648f038149659ac9e8f4f0210500cce96b67419280db8",
+      "lean_sha256": "7cd4cd265ec098c27bfdc4049347ea504bdcbf2de5346733e9549f6861e67f70",
+      "rejected_theorem": "sourceRomixIndex_refines"
+    },
+    "romix_endian": {
+      "rust_sha256": "ec2660140cdaaf84451f2b04abe6a8f8973f349c92a58c038a618692735b723d",
+      "llbc_sha256": "3dfb35b33aaed9160d8e9523d3cd556f8d31452f0bb012964102c5f444a61d59",
+      "lean_sha256": "05799fd05c7e6adb0d21aea7c1c2ac4a87d23ad36c05497136ec4625f008c10a",
+      "rejected_theorem": "sourceRomixRead_refines"
+    },
+    "derive_iterations": {
+      "rust_sha256": "bc8cd04f2dcf61d870b4c4412bbf55fb9d40a8213bf4588d7ef9b2c47fd69258",
+      "llbc_sha256": "79898b7e2673fc2e5e9c60083ef4d544fb4db12850cd378615f9813fe2a906e5",
+      "lean_sha256": "a961622a4acabccc4b044474f438b21286b0530471a34c007df3fcab50d7c6b2",
+      "rejected_theorem": "sourceDeriveInitialIterations_eq"
     }
   }
 }

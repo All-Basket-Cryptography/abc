@@ -1758,5 +1758,182 @@
       "required_job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46117292819/job/140894009736",
       "required_result": "independent-review-required"
     }
+  },
+  "aes256_scrypt_refinement_wave": {
+    "date_asia_taipei": "2026-11-29",
+    "runtime_baseline_revision": "d462ffee9b44a8319db85a5d51edc8911bc7dea3",
+    "algorithm_profiles": 20,
+    "languages": 11,
+    "verified_cells": 220,
+    "windows_x64": {
+      "language_profiles": {
+        "c": 20,
+        "cpp": 20,
+        "csharp": 20,
+        "go": 20,
+        "java": 20,
+        "javascript": 20,
+        "kotlin": 20,
+        "python": 20,
+        "rust": 20,
+        "typescript": 20
+      },
+      "verified_cells": 200,
+      "suite_commands": 207,
+      "replayed_cells_after_proof_manifest_updates": [
+        "c/kdf/scrypt",
+        "c/cipher/aes256",
+        "c/aead/aes256-gcm",
+        "cpp/kdf/scrypt",
+        "cpp/cipher/aes256",
+        "cpp/aead/aes256-gcm",
+        "csharp/kdf/scrypt",
+        "csharp/cipher/aes256",
+        "csharp/aead/aes256-gcm",
+        "java/kdf/scrypt",
+        "java/cipher/aes256",
+        "java/aead/aes256-gcm",
+        "javascript/cipher/aes256",
+        "javascript/aead/aes256-gcm",
+        "kotlin/kdf/scrypt",
+        "kotlin/cipher/aes256",
+        "kotlin/aead/aes256-gcm",
+        "python/cipher/aes256",
+        "python/aead/aes256-gcm",
+        "rust/kdf/scrypt",
+        "rust/cipher/aes256",
+        "rust/aead/aes256-gcm",
+        "typescript/cipher/aes256",
+        "typescript/aead/aes256-gcm"
+      ],
+      "result_sha256": "36c32ffb17e29d850b49a5ec62a783c6c3e245998ff0a216a813d85fdbf9f353",
+      "changed_log_rejected": true
+    },
+    "macos_arm64": {
+      "swift": "6.1.2",
+      "profile_jobs": [
+        {
+          "profiles": [
+            "aes256",
+            "aes256-gcm"
+          ],
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175830418/job/141074147104"
+        },
+        {
+          "profiles": [
+            "blake2b"
+          ],
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175834709/job/141074158156"
+        },
+        {
+          "profiles": [
+            "x25519",
+            "ed25519"
+          ],
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175837683/job/141074167695"
+        },
+        {
+          "profiles": [
+            "hmac-sha256"
+          ],
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175841085/job/141074178207"
+        },
+        {
+          "profiles": [
+            "ml-kem-768"
+          ],
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175844674/job/141074189283"
+        },
+        {
+          "profiles": [
+            "ml-dsa-65"
+          ],
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175844674/job/141074189474"
+        },
+        {
+          "profiles": [
+            "ecdsa-p256-sha256"
+          ],
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175844674/job/141074189552"
+        },
+        {
+          "profiles": [
+            "argon2id"
+          ],
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175844674/job/141074189570"
+        },
+        {
+          "profiles": [
+            "chacha20",
+            "poly1305",
+            "chacha20-poly1305"
+          ],
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175848995/job/141074202717"
+        },
+        {
+          "profiles": [
+            "scrypt"
+          ],
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175852395/job/141074213482"
+        },
+        {
+          "profiles": [
+            "sha256"
+          ],
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175856131/job/141074225655"
+        },
+        {
+          "profiles": [
+            "sha3-256"
+          ],
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175859784/job/141074237506"
+        },
+        {
+          "profiles": [
+            "shake256"
+          ],
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175859784/job/141074237613"
+        },
+        {
+          "profiles": [
+            "sha512"
+          ],
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175863874/job/141074248589"
+        },
+        {
+          "profiles": [
+            "pbkdf2-hmac-sha256"
+          ],
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175867482/job/141074260594"
+        },
+        {
+          "profiles": [
+            "hkdf-sha256"
+          ],
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175867482/job/141074260794"
+        }
+      ],
+      "supplemental_jobs": [
+        {
+          "name": "Swift 6.1.2 macOS keccak-p1600",
+          "job": "https://github.com/All-Basket-Cryptography/abc/actions/runs/46175859784/job/141074237298"
+        }
+      ]
+    },
+    "node_supplement": {
+      "test_groups": 164,
+      "log_sha256": "b2acd57f158719cc51d2aef1133acc10ad95f7bc70b52555a5bec5c1a3b06e45"
+    },
+    "native_c_post_quantum_supplement": {
+      "receipt_sha256": "cada3baa44b04a5f1a510e9c1a02fba2cffb681b01ee76413fc9bc7737633cb9",
+      "aws_lc": "5.5.0",
+      "openssl": "OpenSSL 3.5.4 30 Sep 2025",
+      "ml_kem_acvp": 8,
+      "ml_kem_interop": 8,
+      "ml_kem_implicit_rejection": 8,
+      "ml_kem_public_api": 4,
+      "ml_dsa_acvp": 4,
+      "ml_dsa_openssl_comparisons": 12
+    }
   }
 }

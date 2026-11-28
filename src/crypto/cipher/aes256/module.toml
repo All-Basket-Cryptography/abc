@@ -2,7 +2,8 @@ schema_version = 1
 id = "aes256-rust"
 owned_paths = ["src/crypto/cipher/aes256"]
 cargo_manifests = ["src/crypto/cipher/aes256/impl/rust/Cargo.toml"]
-lean_sources = { Aes256Byte = "src/crypto/cipher/aes256/spec" }
+lean_sources = { Aes256Byte = "src/crypto/cipher/aes256/spec", Aes256Block = "src/crypto/cipher/aes256/spec", Aes256SboxTable = "src/crypto/cipher/aes256/spec", Aes256BlockSourceRefinement = "src/crypto/cipher/aes256/spec" }
+lean_external_imports = { Aes256BlockLlbc = "tools/verification/aes256/block_model.py" }
 
 [tasks.test]
 kind = "test"

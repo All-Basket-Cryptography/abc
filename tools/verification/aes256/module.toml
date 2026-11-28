@@ -2,10 +2,14 @@ schema_version = 1
 id = "aes256-rust-field-formal"
 owned_paths = ["tools/verification/aes256"]
 lean_sources = { Aes256SourceRefinement = "tools/verification/aes256" }
-lean_external_imports = { Aes256Llbc = "tools/verification/aes256/translate.py" }
+lean_external_imports = { Aes256Llbc = "tools/verification/aes256/translate.py", Aes256BlockLlbc = "tools/verification/aes256/block_model.py" }
 shared_inputs = [
   "src/crypto/cipher/aes256/impl/rust/src/lib.rs",
   "src/crypto/cipher/aes256/impl/rust/Cargo.toml",
+  "src/crypto/cipher/aes256/spec/Aes256Byte.lean",
+  "src/crypto/cipher/aes256/spec/Aes256SboxTable.lean",
+  "src/crypto/cipher/aes256/spec/Aes256Block.lean",
+  "src/crypto/cipher/aes256/spec/Aes256BlockSourceRefinement.lean",
   "tools/build/rust/Cargo.toml",
   "tools/build/rust/Cargo.lock",
   "tools/verification/probe/toolchain-candidate.json",
@@ -15,4 +19,4 @@ shared_inputs = [
 kind = "formal"
 command = ["python", "-B", "tools/verification/aes256/check.py", "--check-mutants"]
 tools = ["python", "charon", "lean", "cargo", "rustc", "rustup"]
-timeout_seconds = 240
+timeout_seconds = 360
