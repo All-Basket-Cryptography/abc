@@ -15,12 +15,12 @@ and the [per-language runtime replay](../status/portfolio-replay.json).
 | SHA-512 | The source-derived byte API agrees with FIPS 180-4 for one-shot input and arbitrary finite x86-64 slice traces. Checked paths cover initialization, accepted byte/block updates, rejection without state changes, final padding, digest serialization and the public one-shot wrapper. Three recompiled Rust controls are rejected. [Source replay](../../tools/verification/sha512/README.md) · [FIPS 180-4](https://doi.org/10.6028/NIST.FIPS.180-4) | The restricted LLBC translation, standard-library operations and reviewed compression iterator driver are trusted. Compiled leakage and correspondence outside the portable x64 Rust path remain open. |
 | ChaCha20 | The extracted public Rust stream API terminates and agrees with the RFC byte model and the ABC exhaustion rule for every typed input. Five new Lean statements check the little-endian word XOR and partial-tail model used by JavaScript and TypeScript, including arithmetic and write bounds. [Rust replay](../../tools/verification/chacha20) · [Word-output model](../../src/crypto/cipher/chacha20/spec/ChaCha20WordOutput.lean) · [RFC 8439 § 2.4](https://www.rfc-editor.org/rfc/rfc8439.html#section-2.4) | The word-output proof assumes the 32-bit and little-endian runtime primitives. ECMAScript source correspondence and compiled leakage remain open. |
 | SHA3-256 and SHAKE256 | The extracted Rust SHA3-256 digest and SHAKE256 byte APIs agree with the FIPS 202 bit sponge. SHAKE256 checks initialization, incremental absorption, finalization, cursor and output for every finite input and read partition, and the public `xof` result. The wrapper replay audits 24 statements and rejects seven recompiled Rust changes. [Source replay](../../tools/verification/keccak) · [FIPS 202](https://doi.org/10.6028/NIST.FIPS.202) | The proofs trust the restricted lowering, x86-64 primitive semantics, and Rust standard-library models. Other languages and compiled leakage retain separate obligations. |
-| AES-256 | Five Lean statements connect the extracted portable Rust `mul_x`, field square and forward MixColumns to the FIPS field and column models. The byte laws hold for all 256 inputs, and MixColumns holds for arbitrary four-byte columns. Three changed extractions are rejected. [Source replay](../../tools/verification/aes256) · [FIPS 197](https://csrc.nist.gov/pubs/fips/197/final) | The S-box, key schedule and full encryption and decryption rounds retain source obligations. |
+| AES-256 | Lean connects the portable Rust S-box and its inverse, every word of the 60-word key schedule, and both complete 14-round block operations to FIPS 197 for arbitrary 256-bit keys and 128-bit blocks. The replay also checks the existing byte and column theorems. [Source replay](../../tools/verification/aes256) · [FIPS 197 §§4–5](https://doi.org/10.6028/NIST.FIPS.197-upd1) | The restricted Rust lowering and primitive and standard-library operations are trusted. Compiled leakage, key erasure, and other implementations retain separate qualification. |
 | AES-256-GCM | Thirty-four Lean statements check the Rust length gates, CTR, GHASH, and seal and open. The extracted `authenticate` body carries the actual AES context, AAD and ciphertext in order, distinct footer lengths, and nonce and counter through to the tag bytes. Eleven altered extractions are rejected. [Source replay](../../tools/verification/aes256-gcm) · [SP 800-38D](https://doi.org/10.6028/NIST.SP.800-38D) | The composition assumes the correctness of the concrete AES-256 provider and checked Rust primitive and standard-library contracts. Compiled leakage needs separate evidence. |
 | HMAC-SHA-256 | Lean proves the prepared inner and outer prefix state model preserves RFC 2104 outputs on arbitrary admissible chunk partitions and preserves the context after a rejected update. The one-shot function and reusable contexts share the pad normalization and tag logic in both JavaScript and TypeScript. [Prepared-state proof](../../src/crypto/mac/hmac-sha256/spec/HmacPrepared.lean) · [RFC 2104 § 4](https://www.rfc-editor.org/rfc/rfc2104.html#section-4) | The proof uses the byte-level SHA-256 state model. ECMAScript source refinement, JIT leakage and key-state erasure remain open. |
 | Poly1305 | Twenty-nine Lean statements cover the Rust public constructor, streaming update, finalization and one-shot authenticator. The update consumes every full block and preserves the exact short suffix, and the one-shot tag agrees with the RFC integer for arbitrary key and message bytes. The chunk-boundary proof connects successive valid updates. [Source replay](../../tools/verification/poly1305) · [RFC 8439 § 2.5](https://www.rfc-editor.org/rfc/rfc8439.html#section-2.5) | The checked model assumes the pinned Aeneas source translation and its Rust library models. Other languages, compiled leakage and host memory handling have separate obligations. |
 | Common ECMAScript input boundary | Three Lean statements prove admission and exact byte footprint of fixed and tracking views in the ECMAScript slot model. The updated intrinsic handlers are exercised through all 20 JavaScript and TypeScript profiles. [Input model and tests](../../src/crypto/inputs) · [ECMAScript typed arrays](https://tc39.es/ecma262/multipage/indexed-collections.html#sec-typedarray-objects) | The model assumes the specified intrinsic behavior and synchronous storage stability. Direct ECMAScript source and runtime correspondence remain open. |
-| scrypt | Lean proves the extracted Salsa20/8 and BlockMix functions agree with RFC 7914 for all admitted lane sizes. The BlockMix proof checks the last-block seed, each little-endian load and XOR, output bytes, and the unique even- or odd-half destination. Four independently recompiled Rust changes are rejected. [Source replay and proof](../../src/crypto/kdf/scrypt/spec) · [RFC 7914 §§ 3–4](https://www.rfc-editor.org/rfc/rfc7914.html#section-3) | Exact Rust ROMix control flow and public `derive`, PBKDF2 correspondence, erasure and failure paths remain open. |
+| scrypt | Lean connects the extracted Rust Salsa20/8, BlockMix and two-pass ROMix to RFC 7914. The public `derive` proof composes the original workspaces, sequential lane loop and both single-iteration PBKDF2-HMAC-SHA256 calls, with verified early output and workspace rejections. [Source replay and proof](../../src/crypto/kdf/scrypt/spec) · [RFC 7914 §§3–6](https://www.rfc-editor.org/rfc/rfc7914.html#section-3) | The successful derivation uses a valid parameter layout and an explicit PBKDF2 output contract. The constructor, provider error effects, erasure and target leakage retain separate obligations. |
 | ML-KEM-768 | Lean checks integral rounding, decode bounds and recompression of every valid wire value. The sharp cyclic coefficient errors are 104 for 4-bit compression and 2 for 10-bit compression. [Coefficient proofs](../../src/crypto/agreement/ml-kem-768/spec) · [FIPS 203](https://doi.org/10.6028/NIST.FIPS.203) | Provider correspondence for coefficient operations and the full key encapsulation refinement remain open. |
 
 ## Earlier functional results
@@ -67,6 +67,10 @@ listed above.
   properties of HMAC. [IACR ePrint 2010/264](https://eprint.iacr.org/2010/264.pdf)
 - McGrew and Viega analyze GCM as authenticated encryption with universal
   hashing over a binary field. [IACR ePrint 2004/193](https://eprint.iacr.org/2004/193.pdf)
+- The 2023 FIPS 197 update specifies the field arithmetic, AES-256's key
+  expansion and the separate forward and inverse block algorithms in §§4–5.
+  Its examples give the intermediate word and block conventions used by
+  the proof and native checks. [FIPS 197 and NIST AES-256 examples](https://csrc.nist.gov/pubs/fips/197/final)
 - Bernstein derives the polynomial authentication bounds behind Poly1305 in
   the Poly1305-AES construction. RFC 8439 specifies the one-time authenticator
   and the ChaCha20-derived key used in this portfolio.
@@ -76,8 +80,23 @@ listed above.
   and the random-permutation security model that underlies Keccak.
   [Cryptographic sponge functions](https://keccak.team/sponge_duplex.html)
 - Percival motivates scrypt's ROMix with the sequential memory-hard
-  cost model. The buffer proof follows RFC 7914's two-pass procedure.
-  [Original scrypt paper](https://www.tarsnap.com/scrypt/scrypt.pdf) · [RFC 7914 § 5](https://www.rfc-editor.org/rfc/rfc7914.html#section-5)
+  cost model. RFC 7914 §5 specifies the two-pass procedure and §6 specifies
+  the PBKDF2 calls and lane order. RFC 8018 defines the PBKDF2 provider.
+  [Original scrypt paper](https://www.tarsnap.com/scrypt/scrypt.pdf) · [RFC 7914 §§5–6](https://www.rfc-editor.org/rfc/rfc7914.html#section-5) · [RFC 8018 §5.2](https://www.rfc-editor.org/rfc/rfc8018.html#section-5.2)
+
+## AES-256 and scrypt proof revision runtime replay
+
+The fresh Windows x64 replay passed 200 combinations with 207 suite commands.
+After installing the lockfile dependencies, the JavaScript, TypeScript and
+Python lanes each passed all 20 profiles. Node also passed 164 test groups.
+The saved Windows matrix was revalidated against current input and log
+digests, and deliberately changing a saved log was detected. The native
+C post-quantum supplement rebuilt AWS-LC and passed both C provider suites
+against OpenSSL 3.5.4.
+
+The 11 macOS workflows checked 20 Swift profiles in 16 profile jobs, with a
+separate Keccak-p1600 job. They ran Swift 6.1.2 on macOS arm64 at the runtime
+input revision recorded with the Windows evidence. [Runtime replay and job links](../status/portfolio-replay.json)
 
 ## Rust Poly1305 streaming update
 

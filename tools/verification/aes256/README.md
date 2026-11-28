@@ -1,4 +1,4 @@
-# Portable Rust AES-256 field and MixColumns verification
+# Portable Rust AES-256 source refinement
 
 Charon extracts the locked portable AES-256 crate. The translator emits Lean
 from the `mul_x`, `square` and `mix_column` LLBC bodies. It checks fixed-width
@@ -17,11 +17,27 @@ python -B tools/verification/aes256/check.py --check-mutants
 cargo +1.92.0 test --release --locked --offline --manifest-path tools/build/rust/Cargo.toml -p abc-aes256
 ```
 
-The runner checks toolchain pins, requires two independently generated Lean
-models to agree, audits the theorem axioms and writes a source digest receipt.
-The negative controls change the reduction constant, the square's spread
-mask and the order of the first two output bytes in a MixColumns column.
-The checked target is Windows x64 MSVC. [Replay receipt](source-receipt-windows-x64.json)
+The same pinned extraction also interprets the finite normal paths of Rust
+`Aes256::new`, `encrypt` and `decrypt` over symbolic bytes. The interpreter
+executes the actual bounded range, array and slice operations, checks index
+bounds and compares the full output terms with the emitted key expansion and
+round compositions. The byte multiplication, inversion, S-boxes and both
+ShiftRows directions emit terms from their LLBC bodies. MixColumns uses the
+field proof above. The complete refinement theorems quantify over every
+32-byte key and every 16-byte block, including the in-place write for both
+directions. Lean also proves decryption after encryption returns the input.
+[FIPS 197, Sections 5.1–5.3](https://csrc.nist.gov/pubs/fips/197/final)
 
-The S-box source, key schedule, encryption and decryption round loops,
-compiler-level timing and erasure require separate proof work.
+The trusted boundary includes the pinned Rust-to-LLBC extraction, the Python
+interpreter and symbolic comparison, and its standard library models for
+iterators, reference and array operations, and big-endian words. Lean checks
+the generated model against the FIPS model. Compiler-level timing, machine
+code, erasure and Rust provenance semantics are outside this functional scope.
+
+The runner requires both extractions to produce identical Lean terms and
+audits theorem axioms. The field controls change reduction, the square's
+spread mask and MixColumns output order. Four additional controls extract
+real Rust changes. Lean rejects the changed S-box constant. Symbolic replay
+rejects the changed schedule Rcon, encryption direction and decryption
+parity wiring. The block receipt records the Windows x64 MSVC replay.
+[Complete replay](block-source-receipt-windows-x64.json) · [Earlier field replay](source-receipt-windows-x64.json)

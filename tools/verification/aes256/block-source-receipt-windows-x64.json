@@ -1,0 +1,164 @@
+{
+  "status": "source_llbc_refinement_checked",
+  "target": "x86_64-pc-windows-msvc",
+  "rust": "rustc 1.100.0-nightly (8fa1c96cf 2026-08-17)\nbinary: rustc\ncommit-hash: 8fa1c96cfd489e4c27654c144ae871ce2c4db6c6\ncommit-date: 2026-08-17\nhost: x86_64-pc-windows-msvc\nrelease: 1.100.0-nightly\nLLVM version: 23.1.0",
+  "charon": "0.1.254 (b104e24fea7d721b71e6c39fd70f26ff20bc0980)",
+  "lean": "Lean (version 4.31.0, x86_64-w64-windows-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+  "selection": [
+    "--preset=aeneas",
+    "--consts",
+    "values",
+    "--start-from",
+    "crate"
+  ],
+  "cargo": [
+    "--locked",
+    "--offline",
+    "--no-default-features",
+    "--lib",
+    "--target",
+    "x86_64-pc-windows-msvc"
+  ],
+  "source_digests": {
+    "tools/verification/probe/toolchain-candidate.json": "6953b42492bff08a40479725fec7ce922002bfdbe715afcaedf4f817f7621249",
+    "tools/verification/aes256/Aes256SourceRefinement.lean": "3b08c331151c87108d59a1bb7c785deef6648c39cf924e0e1118333b60b1fb29",
+    "tools/verification/aes256/translate.py": "7c43bdbb4378adada784032fec695669bfee05d5b6c5ed42269a9cc21217af7b",
+    "tools/verification/aes256/check.py": "3f3d0e834ef1de56ec708421a2d4ad21d9dce3c5d0d342d235fd5ad5e12423f3",
+    "src/crypto/cipher/aes256/impl/rust/Cargo.toml": "6e8fe1b462a21fcb105c7dc04fe08e6bfd5fceceb49bab14017d2f80f14ac671",
+    "src/crypto/cipher/aes256/impl/rust/src/lib.rs": "d41eb0be25e3e779d6b5be5855b419ce1a516bc11cf7336fe45595ee7ed61599",
+    "tools/build/rust/Cargo.toml": "9e8dd7579ad780836ce80f3a00639b171926d3435e15e3eb274c4fd67eb0d8f4",
+    "tools/build/rust/Cargo.lock": "a3ee8405943bef38fef4f8127d96032013d10bc082ae0cb6ff9ccbd855178b5c",
+    "tools/verification/aes256/check_blocks.py": "c7ea25f429b9e8e36a7679baf299594432addb4baeb3ec2ed3c537dfc38fab9b",
+    "tools/verification/aes256/block_llbc.py": "383934d2dd636ba1c53e59920002e080f65bef86eb4f6d536674c58e6f5e4163",
+    "tools/verification/aes256/block_model.py": "5df4e504172dfcdf5709f5e4d6ed12367929e81ae05bf02bb7b2ee7a7c285960",
+    "src/crypto/cipher/aes256/spec/Aes256Byte.lean": "0b7be2a23dfd5632c70ae8e8dfa7490a6a82a62afdb414378eb50703d947d701",
+    "src/crypto/cipher/aes256/spec/Aes256SboxTable.lean": "3246bf4de7c236d937449dd0b2c32efb0350c888431fc99014eccd86e97e0fcf",
+    "src/crypto/cipher/aes256/spec/Aes256Block.lean": "2186ca58b33580bae0b3f9765571006354498ba228d5e359c84bbf286a0e0107",
+    "src/crypto/cipher/aes256/spec/Aes256BlockSourceRefinement.lean": "dbfd71c0cc2b473cfc32af677ff62147b5572ddadd3a055468ba74446c82d7a2"
+  },
+  "first": {
+    "llbc_sha256": "b54451247f0c1f453eefcac39bed160d2e88e97d617c4572210d4cce24b10e9c",
+    "lean_model_sha256": "72177f117ebc06f060b48e08d96d2366214609adb9476d67004447d5f4ffa2ac"
+  },
+  "second": {
+    "llbc_sha256": "b06f534301d43d6dcb57a8ac5a02346617ec32280609ebaf2dd2ad550758b092",
+    "lean_model_sha256": "72177f117ebc06f060b48e08d96d2366214609adb9476d67004447d5f4ffa2ac"
+  },
+  "theorems": {
+    "Abc.Refine.Aes256.source_mul_x_refines_fips": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.Aes256.source_square_refines_field": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.Aes256.source_field_examples": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.Aes256.source_mix_column_refines_fips": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.Aes256.source_mix_column_example": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "negative_checks": {
+    "reduction": {
+      "status": "rejected",
+      "model_sha256": "491612c74592b6931dd60bcf60a25717bd5f373a8837d6b32c1b6008ef141c93",
+      "log": "reject-reduction.log"
+    },
+    "spread": {
+      "status": "rejected",
+      "model_sha256": "e1115186dc90f5eff029438d0332d3090430a6e834b6b530d515cdeb9ba1adb3",
+      "log": "reject-spread.log"
+    },
+    "column-order": {
+      "status": "rejected",
+      "model_sha256": "10561c789cc7522bd4f748d9c87b8860ae424584feed859b154a2a661d1621a0",
+      "log": "reject-column-order.log"
+    }
+  },
+  "block_refinement": {
+    "status": "source_symbolic_replay_and_lean_refinement_checked",
+    "first_lean_model_sha256": "a5e43dfc8a1660095c16a032740956f151cb69e75aa21bc1d7d610d9a3a40de4",
+    "second_lean_model_sha256": "a5e43dfc8a1660095c16a032740956f151cb69e75aa21bc1d7d610d9a3a40de4",
+    "theorems": {
+      "Abc.Refine.Aes256.Block.source_sbox_refines_fips": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256.Block.source_inverseSbox_refines_fips": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256.Block.source_shiftRows_refines_fips": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256.Block.source_inverseShiftRows_refines_fips": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256.Block.source_mixColumn_refines_fips": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256.Block.source_inverseMixColumn_refines_fips": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256.Block.source_schedule_refines_fips": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256.Block.source_encrypt_rounds_refine": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256.Block.source_decrypt_rounds_refine": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256.Block.source_encrypt_refines_fips": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256.Block.source_decrypt_refines_fips": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256.Block.source_decrypt_encrypt": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "negative_checks": {
+      "sbox-affine": {
+        "status": "rejected_by_lean",
+        "llbc_sha256": "300e95a8b1f5445c4650adf66fb7bab6f8104baa080a45106500d8114badfbc9",
+        "model_sha256": "1e30aa1d366a703efde1fa596672a54b023b2c376669ab2b000a0e569a79b53c",
+        "log": "reject-sbox-affine.log"
+      },
+      "schedule-rcon": {
+        "status": "rejected_by_symbolic_replay",
+        "llbc_sha256": "2129d108ba60940263de1eed878eff8cc13f673069d770b4598303d523bce92d",
+        "log": "reject-schedule-rcon.log"
+      },
+      "encrypt-direction": {
+        "status": "rejected_by_symbolic_replay",
+        "llbc_sha256": "7bb1c58aebe1a61c24e9ad3310599f3ee767618d4bca2d7ab635919cee47298f",
+        "log": "reject-encrypt-direction.log"
+      },
+      "decrypt-parity": {
+        "status": "rejected_by_symbolic_replay",
+        "llbc_sha256": "1d5cff140d9de8c7162ad740dc8b4282670c4bc5ee0cdf9c4c771ac8d1f0bf97",
+        "log": "reject-decrypt-parity.log"
+      }
+    }
+  }
+}

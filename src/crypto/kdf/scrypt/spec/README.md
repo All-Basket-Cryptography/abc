@@ -88,11 +88,34 @@ cover every slot and that the stored bytes equal RFC 7914 BlockMix.
 python -B -m tools.verification.scrypt.check --negative-controls
 ```
 
-The runner expects the pinned x86-64 Charon and Lean toolchains and
-performs two extractions. Lean rejects the separately recompiled models
-with a changed rotation, fewer rounds, a shifted BlockMix destination or
-big-endian output bytes. The proof relies on the restricted normal-path
-LLBC lowering and Rust's primitive and iterator semantics. The Rust ROMix
-driver and public `derive` still need source correspondence. The higher-level
-construction proof uses the alternating ROMix model and a PBKDF2
-provider contract. [Replay record](../../../../../tools/verification/scrypt/source-receipt-windows-x64.json)
+The runner checks deterministic regeneration with the pinned x86-64 Charon,
+Rust and Lean toolchains. Its negative controls include separately recompiled
+changes to a Salsa rotation and iteration count, the BlockMix destination and
+endianness, the ROMix walk, and the PBKDF2 iteration count.
+
+## Rust ROMix and public derivation
+
+The ROMix proof connects the two actual Rust loops to RFC 7914 §5. It checks
+that each table row captures the current lane before BlockMix, reads the low
+64 bits of Integerify in little-endian order, bounds the masked table lookup,
+and restores the final value to the caller's original lane. The model tracks
+the physical lane, table, and scratch separately. The proof preserves their
+lengths across both loops, allowing the next lane to reuse the same table and
+scratch storage. [RFC 7914 §5](https://www.rfc-editor.org/rfc/rfc7914.html#section-5) · [ROMix proof](ScryptRomixSource.lean)
+
+The public `derive` replay follows the actual output and workspace checks,
+the two workspace splits, both PBKDF2 calls, and the loop that visits
+consecutive complete lanes. It checks both iteration counts and verifies the
+argument roles and propagation of provider errors. Lean proves that an
+output length of zero or above the RFC maximum is rejected before the
+workspace check, and that valid output lengths with insufficient workspace
+are rejected. The successful path applies the ROMix result to each lane
+and derives the requested bytes under the RFC PBKDF2-HMAC-SHA256 provider
+contract. [RFC 7914 §6](https://www.rfc-editor.org/rfc/rfc7914.html#section-6) · [RFC 8018 §5.2](https://www.rfc-editor.org/rfc/rfc8018.html#section-5.2) · [Derivation proof](ScryptDeriveSource.lean)
+
+The proof uses the x86-64 Rust slice and integer models, the restricted LLBC
+translation, the layout equations for a valid `Parameters` value, and
+successful PBKDF2 calls with their specified outputs. The implementation of
+`Parameters::new`, PBKDF2's internal source correspondence and error-side
+effects, compiler and hardware leakage, and workspace erasure have separate
+verification obligations. [RFC 7914 security considerations](https://www.rfc-editor.org/rfc/rfc7914.html#section-14) · [Windows source replay](../../../../../tools/verification/scrypt/source-receipt-windows-x64.json)

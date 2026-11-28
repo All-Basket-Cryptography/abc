@@ -1,7 +1,15 @@
 schema_version = 1
 id = "scrypt-source-verification"
 owned_paths = ["tools/verification/scrypt"]
-shared_inputs = ["src/lean/lean-toolchain", "tools/verification/probe/toolchain-candidate.json", "tools/build/rust/Cargo.toml", "tools/build/rust/Cargo.lock", "tools/verification/keccak/llbc.py"]
+shared_inputs = [
+    "src/crypto/kdf/pbkdf2-hmac-sha256/impl/rust/Cargo.toml",
+    "src/crypto/kdf/pbkdf2-hmac-sha256/impl/rust/src/lib.rs",
+    "src/lean/lean-toolchain",
+    "tools/verification/probe/toolchain-candidate.json",
+    "tools/build/rust/Cargo.toml",
+    "tools/build/rust/Cargo.lock",
+    "tools/verification/keccak/llbc.py",
+]
 dependencies = [{ module = "scrypt-rust", type = "imports" }]
 
 [tasks.salsa-source-refinement]

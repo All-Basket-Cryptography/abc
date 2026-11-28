@@ -1,4 +1,4 @@
-"""Replay the pinned Rust AES-256 byte-field source refinement."""
+"""Replay the pinned Rust AES-256 field and complete block source refinements."""
 
 import argparse
 from hashlib import sha256
@@ -9,6 +9,7 @@ import re
 import subprocess
 from tempfile import mkdtemp
 
+from check_blocks import INPUTS as BLOCK_INPUTS, check_blocks
 from translate import ByteOperations, require, statements, translate
 
 
@@ -19,7 +20,7 @@ CRATE = AES / "impl/rust"
 PROOF = HERE / "Aes256SourceRefinement.lean"
 PIN = ROOT / "tools/verification/probe/toolchain-candidate.json"
 INPUTS = [PIN, PROOF, HERE / "translate.py", Path(__file__).resolve(), CRATE / "Cargo.toml", CRATE / "src/lib.rs",
-          ROOT / "tools/build/rust/Cargo.toml", ROOT / "tools/build/rust/Cargo.lock"]
+          ROOT / "tools/build/rust/Cargo.toml", ROOT / "tools/build/rust/Cargo.lock", *BLOCK_INPUTS]
 THEOREMS = {f"Abc.Refine.Aes256.{name}" for name in
             ("source_mul_x_refines_fips", "source_square_refines_field", "source_field_examples",
              "source_mix_column_refines_fips", "source_mix_column_example")}
@@ -86,7 +87,7 @@ def check(options, run):
         return llbc, model, {"llbc_sha256": digest(raw), "lean_model_sha256": digest(model)}
 
     llbc, model, first = extract("first")
-    _, _, second = extract("second")
+    repeated, repeated_model, second = extract("second")
     require(first["lean_model_sha256"] == second["lean_model_sha256"], "Non-reproducible Lean model")
     objects = run / "objects"
     objects.mkdir()
@@ -101,6 +102,8 @@ def check(options, run):
     require(len(rows) == len(THEOREMS) and {name for name, _ in rows} == THEOREMS, "Unexpected AES axiom coverage")
     axioms = {name: [part.strip() for part in values.split(",") if part.strip()] for name, values in rows}
     require(all(set(values) <= ALLOWED for values in axioms.values()), "Unapproved AES proof axiom")
+    block = check_blocks(options, run, execute, compile_module, objects, CRATE, selection, target,
+                         [(model.parent, llbc), (repeated_model.parent, repeated)], digest, AXIOM, ALLOWED)
 
     negative = {}
     def reject(label, theorem):
@@ -131,7 +134,7 @@ def check(options, run):
     require(inputs() == source, "Source inputs changed during replay")
     return {"status": "source_llbc_refinement_checked", "target": target, "rust": rust, "charon": charon, "lean": lean,
             "selection": selection, "cargo": build, "source_digests": source, "first": first, "second": second,
-            "theorems": axioms, "negative_checks": negative}
+            "theorems": axioms, "negative_checks": negative, "block_refinement": block}
 
 
 def main():
