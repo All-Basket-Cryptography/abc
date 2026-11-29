@@ -5,6 +5,27 @@ let package = Package(
     name: "AbcCrypto",
     platforms: [.macOS(.v13)],
     products: [
+        .library(name: "AbcAes128Cfb8", targets: ["AbcAes128Cfb8"]),
+        .library(name: "AbcAes192Cfb8", targets: ["AbcAes192Cfb8"]),
+        .library(name: "AbcAes256Cfb8", targets: ["AbcAes256Cfb8"]),
+        .library(name: "AbcAes128Cfb128", targets: ["AbcAes128Cfb128"]),
+        .library(name: "AbcAes192Cfb128", targets: ["AbcAes192Cfb128"]),
+        .library(name: "AbcAes256Cfb128", targets: ["AbcAes256Cfb128"]),
+        .library(name: "AbcAes128Ofb", targets: ["AbcAes128Ofb"]),
+        .library(name: "AbcAes192Ofb", targets: ["AbcAes192Ofb"]),
+        .library(name: "AbcAes256Ofb", targets: ["AbcAes256Ofb"]),
+        .library(name: "AbcAes128CbcCs1", targets: ["AbcAes128CbcCs1"]),
+        .library(name: "AbcAes192CbcCs1", targets: ["AbcAes192CbcCs1"]),
+        .library(name: "AbcAes256CbcCs1", targets: ["AbcAes256CbcCs1"]),
+        .library(name: "AbcAes128CbcCs2", targets: ["AbcAes128CbcCs2"]),
+        .library(name: "AbcAes192CbcCs2", targets: ["AbcAes192CbcCs2"]),
+        .library(name: "AbcAes256CbcCs2", targets: ["AbcAes256CbcCs2"]),
+        .library(name: "AbcAes128CbcCs3", targets: ["AbcAes128CbcCs3"]),
+        .library(name: "AbcAes192CbcCs3", targets: ["AbcAes192CbcCs3"]),
+        .library(name: "AbcAes256CbcCs3", targets: ["AbcAes256CbcCs3"]),
+        .library(name: "AbcAes128Gmac", targets: ["AbcAes128Gmac"]),
+        .library(name: "AbcAes192Gmac", targets: ["AbcAes192Gmac"]),
+        .library(name: "AbcAes256Gmac", targets: ["AbcAes256Gmac"]),
         .library(name: "AbcRsa2048Pkcs1Sha256", targets: ["AbcRsa2048Pkcs1Sha256"]),
         .library(name: "AbcRsa2048Pkcs1Sha384", targets: ["AbcRsa2048Pkcs1Sha384"]),
         .library(name: "AbcRsa2048Pkcs1Sha512", targets: ["AbcRsa2048Pkcs1Sha512"]),
@@ -133,6 +154,7 @@ let package = Package(
         .library(name: "AbcKbkdfKmac256", targets: ["AbcKbkdfKmac256"]),
     ],
     dependencies: [
+        .package(path: "../internal/providers/aes-mode-extensions"),
         .package(path: "../internal/providers/signature-verification"),
         .package(path: "../internal/providers/interop"),
         .package(path: "../internal/providers/aes-modes"),
@@ -143,6 +165,69 @@ let package = Package(
         .package(path: "../internal/providers/key-derivation"),
     ],
     targets: [
+        .target(name: "AbcAes128Cfb8", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes128-cfb8/impl/swift"),
+        .target(name: "AbcAes192Cfb8", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes192-cfb8/impl/swift"),
+        .target(name: "AbcAes256Cfb8", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes256-cfb8/impl/swift"),
+        .target(name: "AbcAes128Cfb128", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes128-cfb128/impl/swift"),
+        .target(name: "AbcAes192Cfb128", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes192-cfb128/impl/swift"),
+        .target(name: "AbcAes256Cfb128", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes256-cfb128/impl/swift"),
+        .target(name: "AbcAes128Ofb", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes128-ofb/impl/swift"),
+        .target(name: "AbcAes192Ofb", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes192-ofb/impl/swift"),
+        .target(name: "AbcAes256Ofb", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes256-ofb/impl/swift"),
+        .target(name: "AbcAes128CbcCs1", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes128-cbc-cs1/impl/swift"),
+        .target(name: "AbcAes192CbcCs1", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes192-cbc-cs1/impl/swift"),
+        .target(name: "AbcAes256CbcCs1", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes256-cbc-cs1/impl/swift"),
+        .target(name: "AbcAes128CbcCs2", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes128-cbc-cs2/impl/swift"),
+        .target(name: "AbcAes192CbcCs2", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes192-cbc-cs2/impl/swift"),
+        .target(name: "AbcAes256CbcCs2", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes256-cbc-cs2/impl/swift"),
+        .target(name: "AbcAes128CbcCs3", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes128-cbc-cs3/impl/swift"),
+        .target(name: "AbcAes192CbcCs3", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes192-cbc-cs3/impl/swift"),
+        .target(name: "AbcAes256CbcCs3", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "cipher/aes256-cbc-cs3/impl/swift"),
+        .target(name: "AbcAes128Gmac", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "mac/aes128-gmac/impl/swift"),
+        .target(name: "AbcAes192Gmac", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "mac/aes192-gmac/impl/swift"),
+        .target(name: "AbcAes256Gmac", dependencies: [
+            .product(name: "AbcAesModeExtensions", package: "aes-mode-extensions"),
+        ], path: "mac/aes256-gmac/impl/swift"),
         .target(name: "AbcRsa2048Pkcs1Sha256", dependencies: [
             .product(name: "AbcSignatureVerification", package: "signature-verification"),
         ], path: "signature/rsa2048-pkcs1-sha256/impl/swift"),

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="AesModeExtensionsProvider.cs" />
+    <Compile Include="../../../../crypto/cipher/aes128-cfb8/impl/csharp/Aes128Cfb8.cs" />
+    <Compile Include="../../../../crypto/cipher/aes192-cfb8/impl/csharp/Aes192Cfb8.cs" />
+    <Compile Include="../../../../crypto/cipher/aes256-cfb8/impl/csharp/Aes256Cfb8.cs" />
+    <Compile Include="../../../../crypto/cipher/aes128-cfb128/impl/csharp/Aes128Cfb128.cs" />
+    <Compile Include="../../../../crypto/cipher/aes192-cfb128/impl/csharp/Aes192Cfb128.cs" />
+    <Compile Include="../../../../crypto/cipher/aes256-cfb128/impl/csharp/Aes256Cfb128.cs" />
+    <Compile Include="../../../../crypto/cipher/aes128-ofb/impl/csharp/Aes128Ofb.cs" />
+    <Compile Include="../../../../crypto/cipher/aes192-ofb/impl/csharp/Aes192Ofb.cs" />
+    <Compile Include="../../../../crypto/cipher/aes256-ofb/impl/csharp/Aes256Ofb.cs" />
+    <Compile Include="../../../../crypto/cipher/aes128-cbc-cs1/impl/csharp/Aes128CbcCs1.cs" />
+    <Compile Include="../../../../crypto/cipher/aes192-cbc-cs1/impl/csharp/Aes192CbcCs1.cs" />
+    <Compile Include="../../../../crypto/cipher/aes256-cbc-cs1/impl/csharp/Aes256CbcCs1.cs" />
+    <Compile Include="../../../../crypto/cipher/aes128-cbc-cs2/impl/csharp/Aes128CbcCs2.cs" />
+    <Compile Include="../../../../crypto/cipher/aes192-cbc-cs2/impl/csharp/Aes192CbcCs2.cs" />
+    <Compile Include="../../../../crypto/cipher/aes256-cbc-cs2/impl/csharp/Aes256CbcCs2.cs" />
+    <Compile Include="../../../../crypto/cipher/aes128-cbc-cs3/impl/csharp/Aes128CbcCs3.cs" />
+    <Compile Include="../../../../crypto/cipher/aes192-cbc-cs3/impl/csharp/Aes192CbcCs3.cs" />
+    <Compile Include="../../../../crypto/cipher/aes256-cbc-cs3/impl/csharp/Aes256CbcCs3.cs" />
+    <Compile Include="../../../../crypto/mac/aes128-gmac/impl/csharp/Aes128Gmac.cs" />
+    <Compile Include="../../../../crypto/mac/aes192-gmac/impl/csharp/Aes192Gmac.cs" />
+    <Compile Include="../../../../crypto/mac/aes256-gmac/impl/csharp/Aes256Gmac.cs" />
+  </ItemGroup>
+</Project>

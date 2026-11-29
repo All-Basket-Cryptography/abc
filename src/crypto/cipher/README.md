@@ -17,6 +17,12 @@ round structure, compiler behavior and hardware acceleration.
 | AES-KW · [128](aes128-kw/README.md) · [192](aes192-kw/README.md) · [256](aes256-kw/README.md) | Integrity-checked wrapping for aligned key data | RFC 3394, with no external IV or padding |
 | AES-KWP · [128](aes128-kwp/README.md) · [192](aes192-kwp/README.md) · [256](aes256-kwp/README.md) | Integrity-checked wrapping for variable-length key data | RFC 5649 length field and zero padding |
 | AES-XTS · [128](aes128-xts/README.md) · [256](aes256-xts/README.md) | Sector-oriented encryption with two independent keys and a 16-byte tweak | Storage confidentiality with ciphertext stealing |
+| AES-CFB8 · [128](aes128-cfb8/README.md) · [192](aes192-cfb8/README.md) · [256](aes256-cfb8/README.md) | One-byte feedback and arbitrary byte length | Fixed format with a 16-byte IV and separate authentication |
+| AES-CFB128 · [128](aes128-cfb128/README.md) · [192](aes192-cfb128/README.md) · [256](aes256-cfb128/README.md) | Full-block feedback and block-aligned input | Fixed format with a 16-byte IV and separate authentication |
+| AES-OFB · [128](aes128-ofb/README.md) · [192](aes192-ofb/README.md) · [256](aes256-ofb/README.md) | Output feedback with a partial final block | Fixed format with a 16-byte IV and separate authentication |
+| AES-CBC-CS1 · [128](aes128-cbc-cs1/README.md) · [192](aes192-cbc-cs1/README.md) · [256](aes256-cbc-cs1/README.md) | Ciphertext stealing with the short piece before the full block | Fixed format with a 16-byte IV and separate authentication |
+| AES-CBC-CS2 · [128](aes128-cbc-cs2/README.md) · [192](aes192-cbc-cs2/README.md) · [256](aes256-cbc-cs2/README.md) | Ciphertext stealing with the short piece after the full block for an unaligned message | Fixed format with a 16-byte IV and separate authentication |
+| AES-CBC-CS3 · [128](aes128-cbc-cs3/README.md) · [192](aes192-cbc-cs3/README.md) · [256](aes256-cbc-cs3/README.md) | Ciphertext stealing with unconditional reordering when at least two ciphertext blocks are present | Fixed format with a 16-byte IV and separate authentication |
 
 For application records use a protocol-defined
 [AEAD](../aead/README.md). For a primitive integration, confirm the key and

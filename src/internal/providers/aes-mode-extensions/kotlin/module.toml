@@ -1,0 +1,27 @@
+schema_version = 1
+id = "aes-mode-extensions-kotlin"
+owner = "integration"
+owned_paths = [
+    "src/internal/providers/aes-mode-extensions/kotlin",
+    "src/crypto/cipher/aes128-cfb8/impl/kotlin",
+    "src/crypto/cipher/aes192-cfb8/impl/kotlin",
+    "src/crypto/cipher/aes256-cfb8/impl/kotlin",
+    "src/crypto/cipher/aes128-cfb128/impl/kotlin",
+    "src/crypto/cipher/aes192-cfb128/impl/kotlin",
+    "src/crypto/cipher/aes256-cfb128/impl/kotlin",
+    "src/crypto/cipher/aes128-ofb/impl/kotlin",
+    "src/crypto/cipher/aes192-ofb/impl/kotlin",
+    "src/crypto/cipher/aes256-ofb/impl/kotlin",
+    "src/crypto/cipher/aes128-cbc-cs1/impl/kotlin",
+    "src/crypto/cipher/aes192-cbc-cs1/impl/kotlin",
+    "src/crypto/cipher/aes256-cbc-cs1/impl/kotlin",
+    "src/crypto/cipher/aes128-cbc-cs2/impl/kotlin",
+    "src/crypto/cipher/aes192-cbc-cs2/impl/kotlin",
+    "src/crypto/cipher/aes256-cbc-cs2/impl/kotlin",
+    "src/crypto/cipher/aes128-cbc-cs3/impl/kotlin",
+    "src/crypto/cipher/aes192-cbc-cs3/impl/kotlin",
+    "src/crypto/cipher/aes256-cbc-cs3/impl/kotlin",
+    "src/crypto/mac/aes128-gmac/impl/kotlin",
+    "src/crypto/mac/aes192-gmac/impl/kotlin",
+    "src/crypto/mac/aes256-gmac/impl/kotlin",
+]

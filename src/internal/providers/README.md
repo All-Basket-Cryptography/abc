@@ -11,6 +11,7 @@
 | [Extended profiles](extended/README.md) | Shared cores, language-specific build instructions, and vectors for 20 profiles. |
 | [AES AEAD profiles](aes-aead/README.md) | Shared cores and vectors for AES-192-GCM and AES-128/192/256-CCM. |
 | [AES mode profiles](aes-modes/README.md) | Shared providers and vectors for CBC, CTR, CMAC, SIV, KW, KWP, and XTS. |
+| [AES mode extensions](aes-mode-extensions/README.md) | Shared CFB, OFB, CBC-CS and GMAC providers and vectors. |
 | [Cryptographic interoperability](interop/README.md) | Shared digest, HMAC, OTP and KDF implementations and conformance vectors. |
 | [Signature verification](signature-verification/README.md) | Shared RSA and ECDSA public-key providers, proof models and conformance corpus. |
 | [XChaCha profiles](xchacha/README.md) | Shared HChaCha20 implementations and conformance vectors for XChaCha20 and XChaCha20-Poly1305. |

@@ -40,3 +40,4 @@ to select a profile or the reproducibility guide to rerun its evidence.
 | AES mode profiles | [CBC, CTR, CMAC, SIV, KW, KWP and XTS](../../docs/plan/aes-modes-qualification.md) |
 | Interoperability profiles | [Hash, HMAC, OTP and KDF profiles](../../docs/plan/interop-qualification.md) |
 | Signature verification profiles | [RSA PKCS #1 v1.5, RSA-PSS and ECDSA](../../docs/plan/signature-verification-qualification.md) |
+| Additional AES mode profiles | [CFB8, CFB128, OFB, CBC-CS1/2/3 and GMAC](../../docs/plan/aes-mode-extensions-qualification.md) |
