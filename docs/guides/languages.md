@@ -54,6 +54,10 @@ Build and test [extended profiles](../../src/internal/providers/extended/go/READ
 
 Use the Go version and module workflow recorded by the leaf. A provider may require an isolated module or cache.
 
+To import the 26 algorithm packages from an existing Go module outside the
+checkout, run `go work init . /path/to/abc/src/crypto` from your module
+directory, then use the import path shown in the algorithm's Go guide.
+
 - Authenticated encryption — [AES-256-GCM](../../src/crypto/aead/aes256-gcm/impl/go/README.md), [ChaCha20-Poly1305](../../src/crypto/aead/chacha20-poly1305/impl/go/README.md)
 - Key agreement — [ML-KEM-768](../../src/crypto/agreement/ml-kem-768/impl/go/README.md), [X25519](../../src/crypto/agreement/x25519/impl/go/README.md)
 - Ciphers — [AES-256](../../src/crypto/cipher/aes256/impl/go/README.md), [ChaCha20](../../src/crypto/cipher/chacha20/impl/go/README.md)

@@ -30,6 +30,8 @@ jobs:
         with:
           go-version: '1.27.4'
           cache: false
+      - name: Install the Python cryptographic provider
+        run: python -m pip install cryptography==50.0.2
       - name: Install the pinned Rust toolchain
         run: rustup toolchain install 1.92.0 --profile minimal
       - name: Test the Rust library workspace
@@ -48,6 +50,7 @@ jobs:
         run: |
           for suite in extended aes_aead xchacha; do
             go test -C src/crypto -count=1 "../../tools/compatibility/portfolio/go/${suite}_test.go"
+            go test -C "src/internal/providers/${suite//_/-}/go" -count=1 .
           done
       - name: Test portable Python implementations
         shell: bash
