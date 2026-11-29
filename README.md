@@ -2,7 +2,7 @@
 
 **English** · [繁體中文](docs/i18n/zh-Hant/README.md) · [Apache-2.0](LICENSE) · [Cite ABC](CITATION.cff)
 
-All-Basket Cryptography (ABC) is an open-source research and engineering project for studying, implementing, and comparing cryptographic algorithms. It has an [original 20-profile portfolio](docs/plan/multi-language-qualification.md) and [20 extended profiles](docs/plan/extended-qualification.md) with entry points in 11 languages. Each algorithm connects its standard and research literature to source implementations, package entry points where available, reproducible tests, and the exact scope of proof and performance evidence.
+All-Basket Cryptography (ABC) is an open-source research and engineering project for studying, implementing, and comparing cryptographic algorithms. Its 44 profiles have entry points in 11 languages across the [original portfolio](docs/plan/multi-language-qualification.md), [extended portfolio](docs/plan/extended-qualification.md), and [AES-CCM and AES-192-GCM portfolio](docs/plan/aes-aead-qualification.md). Each algorithm connects its standard and research literature to source implementations, package entry points where available, reproducible tests, and the exact scope of proof and performance evidence.
 
 Researchers can examine formal models, rerun source extraction and axiom audits, and cite an exact repository revision. Engineers can compare provider and platform choices, find language-specific integration contracts, and reproduce conformance and benchmark results before choosing a deployment path. The catalog also records historical and emerging algorithms whose integration is at an earlier stage. [Maintained portfolio](docs/plan/multi-language-qualification.md) · [Catalog scope](docs/catalog/README.md)
 

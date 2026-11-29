@@ -1,0 +1,10 @@
+schema_version = 1
+id = "aes-aead-c"
+owned_paths = ["src/crypto/providers/aes-aead/c"]
+shared_inputs = ["src/crypto/providers/aes-aead/vectors.txt","src/crypto/providers/extended/c/check.py","src/crypto/kdf/argon2id/impl/c/openssl_support.py"]
+
+[tasks.conformance]
+kind = "test"
+command = ["python","-B","src/crypto/providers/aes-aead/c/check.py","--language","c","--ubsan"]
+tools = ["python","clang"]
+timeout_seconds = 360

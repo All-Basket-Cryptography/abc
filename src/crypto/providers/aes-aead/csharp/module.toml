@@ -1,0 +1,10 @@
+schema_version = 1
+id = "aes-aead-csharp"
+owned_paths = ["src/crypto/providers/aes-aead/csharp"]
+shared_inputs = ["src/crypto/providers/aes-aead/vectors.txt","src/crypto/providers/csharp/check.py","src/crypto/providers/csharp/provider.toml","src/crypto/providers/csharp/global.json"]
+
+[tasks.conformance]
+kind = "test"
+command = ["python","-B","src/crypto/providers/aes-aead/csharp/check.py"]
+tools = ["python","dotnet"]
+timeout_seconds = 360

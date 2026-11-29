@@ -4,7 +4,7 @@
 
 | Family | Supported tasks and maintained profiles |
 | --- | --- |
-| [Authenticated encryption](aead/README.md) | Protect confidentiality and integrity with AES-256-GCM or ChaCha20-Poly1305. |
+| [Authenticated encryption](aead/README.md) | Protect confidentiality and integrity with the AES-GCM, AES-CCM, and ChaCha20-Poly1305 profiles. |
 | [Block and stream ciphers](cipher/README.md) | Study or implement protocol-defined constructions using AES-256 and ChaCha20. Protocols that need authenticated messages usually select an AEAD. |
 | [Hashes and XOFs](hash/README.md) | SHA-256, SHA-512, SHA3-256, SHAKE256, and BLAKE2b. Keccak-p[1600,24] is the shared auxiliary permutation. |
 | [Message authentication](mac/README.md) | HMAC-SHA-256 and one-time Poly1305. |
