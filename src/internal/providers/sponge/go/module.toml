@@ -1,0 +1,33 @@
+schema_version = 1
+id = "sponge-go"
+owned_paths = [
+    "src/internal/providers/sponge/go",
+    "src/crypto/hash/cshake128/impl/go",
+    "src/crypto/hash/cshake256/impl/go",
+    "src/crypto/mac/kmac128/impl/go",
+    "src/crypto/mac/kmacxof128/impl/go",
+    "src/crypto/mac/kmac256/impl/go",
+    "src/crypto/mac/kmacxof256/impl/go",
+    "src/crypto/hash/tuplehash128/impl/go",
+    "src/crypto/hash/tuplehashxof128/impl/go",
+    "src/crypto/hash/tuplehash256/impl/go",
+    "src/crypto/hash/tuplehashxof256/impl/go",
+    "src/crypto/hash/parallelhash128/impl/go",
+    "src/crypto/hash/parallelhashxof128/impl/go",
+    "src/crypto/hash/parallelhash256/impl/go",
+    "src/crypto/hash/parallelhashxof256/impl/go",
+    "src/crypto/hash/turboshake128/impl/go",
+    "src/crypto/hash/turboshake256/impl/go",
+    "src/crypto/hash/kt128/impl/go",
+    "src/crypto/hash/kt256/impl/go",
+    "src/crypto/hash/ascon-hash256/impl/go",
+    "src/crypto/hash/ascon-xof128/impl/go",
+]
+shared_inputs = ["src/internal/providers/sponge/vectors.txt","src/crypto/go.mod","tools/compatibility/portfolio/go/sponge_test.go"]
+dependencies = [{ module = "keccak-p1600-go", type = "calls" }]
+
+[tasks.conformance]
+kind = "test"
+command = ["go","test","-C","src/crypto","-count=1","-v","../../tools/compatibility/portfolio/go/sponge_test.go"]
+tools = ["go"]
+timeout_seconds = 360

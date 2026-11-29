@@ -50,8 +50,17 @@ pub fn absorb_rate_block(state: &mut [u64; 25], block: &[u8; RATE_BYTES]) {
 }
 
 pub fn keccak_p1600(state: &mut [u64; 25]) {
+    permute(state, &ROUND_CONSTANTS);
+}
+
+/// Applies the last twelve Keccak-p[1600] rounds.
+pub fn keccak_p1600_12(state: &mut [u64; 25]) {
+    permute(state, &ROUND_CONSTANTS[12..]);
+}
+
+fn permute(state: &mut [u64; 25], constants: &[u64]) {
     // The flattened lane index is x + 5y.
-    for constant in ROUND_CONSTANTS {
+    for &constant in constants {
         let mut parity = [0; 5];
         for row in state.as_chunks::<5>().0 {
             for (column, lane) in parity.iter_mut().zip(row) {

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../crypto/hash/keccak-p1600/impl/csharp/Abc.Cryptography.KeccakP1600.csproj" />
+    <Compile Include="SpongeProfiles.cs" />
+    <Compile Include="Ascon.cs" />
+    <Compile Include="../../../../crypto/hash/cshake128/impl/csharp/CShake128.cs" />
+    <Compile Include="../../../../crypto/hash/cshake256/impl/csharp/CShake256.cs" />
+    <Compile Include="../../../../crypto/mac/kmac128/impl/csharp/Kmac128.cs" />
+    <Compile Include="../../../../crypto/mac/kmac256/impl/csharp/Kmac256.cs" />
+    <Compile Include="../../../../crypto/mac/kmacxof128/impl/csharp/KmacXof128.cs" />
+    <Compile Include="../../../../crypto/mac/kmacxof256/impl/csharp/KmacXof256.cs" />
+    <Compile Include="../../../../crypto/hash/tuplehash128/impl/csharp/TupleHash128.cs" />
+    <Compile Include="../../../../crypto/hash/tuplehash256/impl/csharp/TupleHash256.cs" />
+    <Compile Include="../../../../crypto/hash/tuplehashxof128/impl/csharp/TupleHashXof128.cs" />
+    <Compile Include="../../../../crypto/hash/tuplehashxof256/impl/csharp/TupleHashXof256.cs" />
+    <Compile Include="../../../../crypto/hash/parallelhash128/impl/csharp/ParallelHash128.cs" />
+    <Compile Include="../../../../crypto/hash/parallelhash256/impl/csharp/ParallelHash256.cs" />
+    <Compile Include="../../../../crypto/hash/parallelhashxof128/impl/csharp/ParallelHashXof128.cs" />
+    <Compile Include="../../../../crypto/hash/parallelhashxof256/impl/csharp/ParallelHashXof256.cs" />
+    <Compile Include="../../../../crypto/hash/turboshake128/impl/csharp/TurboShake128.cs" />
+    <Compile Include="../../../../crypto/hash/turboshake256/impl/csharp/TurboShake256.cs" />
+    <Compile Include="../../../../crypto/hash/kt128/impl/csharp/Kt128.cs" />
+    <Compile Include="../../../../crypto/hash/kt256/impl/csharp/Kt256.cs" />
+    <Compile Include="../../../../crypto/hash/ascon-hash256/impl/csharp/AsconHash256.cs" />
+    <Compile Include="../../../../crypto/hash/ascon-xof128/impl/csharp/AsconXof128.cs" />
+  </ItemGroup>
+</Project>

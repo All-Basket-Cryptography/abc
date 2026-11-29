@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "abc:construction:parallelhashxof128",
+  "record_type": "construction",
+  "name": "ParallelHashXOF128",
+  "sources": [
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/185/final",
+      "locator": "Section 6.3.1"
+    },
+    {
+      "path": "src/crypto/hash/parallelhashxof128/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "hash-xof",
+  "family_ref": "abc:family:sha-3",
+  "catalog_state": "indexed",
+  "lifecycle": "standardized",
+  "variant_refs": [
+    "abc:construction:parallelhash128"
+  ],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [],
+  "standard_refs": [
+    "abc:standard:nist-sp-800-185-2016",
+    "abc:standard:fips-202-2015"
+  ],
+  "finding_refs": [],
+  "use_cases": [
+    "Block-based hashing of large messages with independent leaf calculations."
+  ],
+  "limitations": [
+    "The ABC profile uses byte-aligned inputs and outputs.",
+    "Block size must be positive. It is part of the encoded transcript and affects the result.",
+    "The transcript encodes a zero output length so longer requests extend the same stream."
+  ],
+  "assumptions": [
+    "Interoperating implementations agree on the byte block size, the mode and the customization string."
+  ],
+  "quantum_model": "unspecified",
+  "component_refs": [
+    "abc:algorithm:cshake128",
+    "abc:algorithm:shake128"
+  ]
+}

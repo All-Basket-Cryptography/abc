@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "abc:implementation:kmacxof256-portable",
+  "record_type": "implementation",
+  "name": "KMACXOF256 in eleven ABC source implementations",
+  "sources": [
+    {
+      "path": "src/crypto/mac/kmacxof256/impl/c/kmacxof256.h"
+    },
+    {
+      "path": "src/crypto/mac/kmacxof256/impl/cpp/kmacxof256.hpp"
+    },
+    {
+      "path": "src/crypto/mac/kmacxof256/impl/csharp/KmacXof256.cs"
+    },
+    {
+      "path": "src/crypto/mac/kmacxof256/impl/go/kmacxof256.go"
+    },
+    {
+      "path": "src/crypto/mac/kmacxof256/impl/java/KmacXof256.java"
+    },
+    {
+      "path": "src/crypto/mac/kmacxof256/impl/javascript/index.mjs"
+    },
+    {
+      "path": "src/crypto/mac/kmacxof256/impl/kotlin/KmacXof256.kt"
+    },
+    {
+      "path": "src/crypto/mac/kmacxof256/impl/python/abc_kmacxof256.py"
+    },
+    {
+      "path": "src/crypto/mac/kmacxof256/impl/rust/src/lib.rs"
+    },
+    {
+      "path": "src/crypto/mac/kmacxof256/impl/swift/AbcKmacXof256.swift"
+    },
+    {
+      "path": "src/crypto/mac/kmacxof256/impl/typescript/index.mts"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "subject_ref": "abc:construction:kmacxof256",
+  "origin": "first-party",
+  "revision": "0.1.0-research",
+  "path": "src/crypto/mac/kmacxof256/impl",
+  "languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "features": [
+    "byte-aligned",
+    "one-shot"
+  ],
+  "external_calls": [],
+  "target_refs": [],
+  "provider": "ABC portable source",
+  "maintenance": {
+    "state": "unknown"
+  },
+  "license": "Apache-2.0"
+}

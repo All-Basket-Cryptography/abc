@@ -1,0 +1,156 @@
+name: ABC sponge profile verification
+
+on:
+  pull_request:
+    paths: &sponge_paths
+      - '.github/workflows/sponge-profiles.yml'
+      - 'src/internal/providers/sponge/**'
+      - 'src/crypto/hash/keccak-p1600/**'
+      - 'src/crypto/hash/cshake*/**'
+      - 'src/crypto/hash/tuplehash*/**'
+      - 'src/crypto/hash/parallelhash*/**'
+      - 'src/crypto/hash/turboshake*/**'
+      - 'src/crypto/hash/kt[12]*/**'
+      - 'src/crypto/hash/ascon-*/**'
+      - 'src/crypto/mac/kmac*/**'
+      - 'src/crypto/go.mod'
+      - 'src/crypto/Package.swift'
+      - 'tools/compatibility/portfolio/sponge*.py'
+      - 'tools/compatibility/portfolio/go/sponge_test.go'
+      - 'tools/compatibility/portfolio/swift/**'
+      - 'tools/benchmarks/sponge.py'
+  push:
+    branches: [main]
+    paths: *sponge_paths
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    name: Sponge profiles · ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: native
+            languages: c cpp go rust
+          - group: scripting
+            languages: javascript typescript python
+          - group: jvm
+            languages: java kotlin
+          - group: dotnet
+            languages: csharp
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.14'
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        if: matrix.group == 'native'
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - name: Install the pinned Rust toolchain
+        if: matrix.group == 'native'
+        run: rustup toolchain install 1.92.0 --profile minimal
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903
+        if: matrix.group == 'scripting'
+        with:
+          node-version: '24.12.0'
+          package-manager-cache: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        if: matrix.group == 'jvm'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Kotlin 2.1.21
+        if: matrix.group == 'jvm'
+        run: |
+          curl --fail --location --retry 3 \
+            --output "$RUNNER_TEMP/kotlin.zip" \
+            https://github.com/JetBrains/kotlin/releases/download/v2.1.21/kotlin-compiler-2.1.21.zip
+          unzip -q "$RUNNER_TEMP/kotlin.zip" -d "$RUNNER_TEMP/abc-kotlin"
+          printf 'ABC_KOTLIN_HOME=%s\n' "$RUNNER_TEMP/abc-kotlin/kotlinc" >> "$GITHUB_ENV"
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        if: matrix.group == 'dotnet'
+        with:
+          global-json-file: src/internal/providers/csharp/global.json
+      - name: Verify public algorithms against standards vectors
+        env:
+          LANGUAGES: ${{ matrix.languages }}
+        run: |
+          read -r -a lanes <<< "$LANGUAGES"
+          python -B -m tools.compatibility.portfolio.sponge \
+            --languages "${lanes[@]}" --output "$RUNNER_TEMP/sponge/conformance"
+      - name: Measure the 20 public algorithms at three sizes
+        env:
+          LANGUAGES: ${{ matrix.languages }}
+        run: |
+          read -r -a lanes <<< "$LANGUAGES"
+          python -B -m tools.benchmarks.sponge --languages "${lanes[@]}" --output "$RUNNER_TEMP/sponge/benchmarks"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: abc-sponge-${{ matrix.group }}
+          path: ${{ runner.temp }}/sponge/
+          if-no-files-found: error
+          retention-days: 14
+
+  swift:
+    name: Sponge profiles · Swift 6.1.2
+    runs-on: macos-15
+    timeout-minutes: 12
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.14'
+      - name: Select the Swift build directory
+        run: printf 'ABC_ARTIFACT_DIR=%s\n' "$RUNNER_TEMP/abc-build" >> "$GITHUB_ENV"
+      - name: Verify SwiftPM algorithm libraries from an independent package
+        run: python -B -m tools.compatibility.portfolio.sponge --languages swift --output "$RUNNER_TEMP/sponge/conformance"
+      - name: Measure the 20 Swift algorithms at three sizes
+        run: python -B -m tools.benchmarks.sponge --languages swift --output "$RUNNER_TEMP/sponge/benchmarks"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: abc-sponge-swift
+          path: ${{ runner.temp }}/sponge/
+          if-no-files-found: error
+          retention-days: 14
+
+  lean:
+    name: Sponge profiles · Lean 4.31.0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        run: |
+          archive="$RUNNER_TEMP/lean-4.31.0-linux.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" \
+            https://github.com/leanprover/lean4/releases/download/v4.31.0/lean-4.31.0-linux.tar.zst
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          printf '%s\n' "$RUNNER_TEMP/lean-4.31.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Check sponge refinement and known answers
+        shell: bash
+        run: python3 -B src/internal/providers/sponge/spec/check.py | tee "$RUNNER_TEMP/sponge-proofs.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: abc-sponge-lean
+          path: ${{ runner.temp }}/sponge-proofs.log
+          if-no-files-found: error
+          retention-days: 14

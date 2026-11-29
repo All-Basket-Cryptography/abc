@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "abc:algorithm:ascon-hash256",
+  "record_type": "algorithm",
+  "name": "Ascon-Hash256",
+  "sources": [
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/232/final",
+      "locator": "Section 5.1 and Appendix A.3"
+    },
+    {
+      "path": "src/crypto/hash/ascon-hash256/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "hash-xof",
+  "family_ref": "abc:family:ascon",
+  "catalog_state": "indexed",
+  "lifecycle": "standardized",
+  "variant_refs": [],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [],
+  "standard_refs": [
+    "abc:standard:nist-sp-800-232-2025"
+  ],
+  "finding_refs": [],
+  "use_cases": [
+    "Fixed-width hashing in constrained environments that require Ascon-Hash256."
+  ],
+  "limitations": [
+    "The ABC profile uses byte-aligned inputs and outputs.",
+    "The algorithm produces a fixed 32-byte digest and uses the little-endian conventions of final SP 800-232."
+  ],
+  "assumptions": [
+    "Interoperating implementations use the same published Ascon profile."
+  ],
+  "quantum_model": "unspecified"
+}

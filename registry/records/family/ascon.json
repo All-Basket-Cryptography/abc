@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "abc:family:ascon",
+  "record_type": "family",
+  "name": "Ascon hashing and extendable output",
+  "sources": [
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/232/final",
+      "locator": "Sections 3 and 5"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "hash-xof",
+  "description": "Hash and extendable-output functions defined over the Ascon permutation in final SP 800-232."
+}

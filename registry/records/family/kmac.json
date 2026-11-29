@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "abc:family:kmac",
+  "record_type": "family",
+  "name": "KMAC",
+  "sources": [
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/185/final",
+      "locator": "Section 4"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "mac-prf",
+  "description": "Keyed cSHAKE-based authentication and pseudorandom functions with fixed-length and extendable-output modes."
+}

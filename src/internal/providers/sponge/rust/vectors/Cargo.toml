@@ -1,0 +1,33 @@
+[package]
+name = "abc-sponge-vectors"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
+
+[[bin]]
+name = "abc-sponge-kat"
+path = "src/main.rs"
+
+[dependencies]
+abc-cshake128 = { path = "../../../../../crypto/hash/cshake128/impl/rust" }
+abc-cshake256 = { path = "../../../../../crypto/hash/cshake256/impl/rust" }
+abc-kmac128 = { path = "../../../../../crypto/mac/kmac128/impl/rust" }
+abc-kmacxof128 = { path = "../../../../../crypto/mac/kmacxof128/impl/rust" }
+abc-kmac256 = { path = "../../../../../crypto/mac/kmac256/impl/rust" }
+abc-kmacxof256 = { path = "../../../../../crypto/mac/kmacxof256/impl/rust" }
+abc-tuplehash128 = { path = "../../../../../crypto/hash/tuplehash128/impl/rust" }
+abc-tuplehashxof128 = { path = "../../../../../crypto/hash/tuplehashxof128/impl/rust" }
+abc-tuplehash256 = { path = "../../../../../crypto/hash/tuplehash256/impl/rust" }
+abc-tuplehashxof256 = { path = "../../../../../crypto/hash/tuplehashxof256/impl/rust" }
+abc-parallelhash128 = { path = "../../../../../crypto/hash/parallelhash128/impl/rust" }
+abc-parallelhashxof128 = { path = "../../../../../crypto/hash/parallelhashxof128/impl/rust" }
+abc-parallelhash256 = { path = "../../../../../crypto/hash/parallelhash256/impl/rust" }
+abc-parallelhashxof256 = { path = "../../../../../crypto/hash/parallelhashxof256/impl/rust" }
+abc-turboshake128 = { path = "../../../../../crypto/hash/turboshake128/impl/rust" }
+abc-turboshake256 = { path = "../../../../../crypto/hash/turboshake256/impl/rust" }
+abc-kt128 = { path = "../../../../../crypto/hash/kt128/impl/rust" }
+abc-kt256 = { path = "../../../../../crypto/hash/kt256/impl/rust" }
+abc-ascon-hash256 = { path = "../../../../../crypto/hash/ascon-hash256/impl/rust" }
+abc-ascon-xof128 = { path = "../../../../../crypto/hash/ascon-xof128/impl/rust" }

@@ -6,6 +6,9 @@
   "sources": [
     {
       "url": "https://csrc.nist.gov/pubs/fips/202/final"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/185/final"
     }
   ],
   "owner": {
@@ -13,5 +16,5 @@
     "contacts": []
   },
   "primary_function": "hash-xof",
-  "description": "Keccak-based functions standardized in FIPS 202."
+  "description": "Keccak hash and extendable-output functions specified in FIPS 202 and SP 800-185."
 }

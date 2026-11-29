@@ -15,6 +15,8 @@ enum class Domain : std::uint8_t { sha3 = 0x06, shake = 0x1f };
 
 // Apply the 24-round permutation to lanes ordered by x + 5*y.
 void permute(State& state) noexcept;
+// Apply the last twelve Keccak-p[1600] rounds, as used by TurboSHAKE.
+void permute12(State& state) noexcept;
 
 class Reader {
 public:

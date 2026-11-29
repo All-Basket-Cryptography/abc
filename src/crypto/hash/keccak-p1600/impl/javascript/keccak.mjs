@@ -1,4 +1,4 @@
-// FIPS 202 Keccak-p[1600,24] in low/high 32-bit words, lane x + 5*y.
+// FIPS 202 Keccak-p[1600,n] in low/high 32-bit words, lane x + 5*y.
 import { asUint8Array, asUint32Array } from '../../../../../internal/inputs/bytes.mjs';
 
 export const RATE = 136;
@@ -47,8 +47,8 @@ function makeScratch() {
   return { moved: new Uint32Array(50), parity: new Uint32Array(10), theta: new Uint32Array(10) };
 }
 
-function permuteWords(lanes, { moved, parity, theta }) {
-  for (let round = 0; round < 48; round += 2) {
+function permuteWords(lanes, { moved, parity, theta }, roundStart = 0) {
+  for (let round = roundStart; round < 48; round += 2) {
     for (let i = 0; i < 10; i += 1) {
       parity[i] = lanes[i] ^ lanes[i + 10] ^ lanes[i + 20] ^ lanes[i + 30] ^ lanes[i + 40];
     }
@@ -88,78 +88,104 @@ export function permute(lanes) {
   permuteWords(words, makeScratch());
 }
 
-function absorb(state, input, offset, scratch) {
-  for (let i = 0; i < RATE / 4; i += 1) state[i] ^= input.getUint32(offset + 4 * i, true);
-  permuteWords(state, scratch);
+function absorb(state, input, offset, scratch, rate, roundStart) {
+  for (let i = 0; i < rate / 4; i += 1) state[i] ^= input.getUint32(offset + 4 * i, true);
+  permuteWords(state, scratch, roundStart);
 }
 
 function inputView(bytes) {
   return new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 }
 
-export class Sponge {
+export class ByteSponge {
   #state = new Uint32Array(50);
   #scratch = makeScratch();
-  #tail = new Uint8Array(RATE);
+  #tail;
+  #rate;
+  #roundStart;
   #used = 0;
+
+  constructor(rate, rounds) {
+    if (rate !== 136 && rate !== 168) throw new RangeError('Unsupported Keccak rate');
+    if (rounds !== 12 && rounds !== 24) throw new RangeError('Unsupported Keccak round count');
+    this.#rate = rate;
+    this.#roundStart = 2 * (24 - rounds);
+    this.#tail = new Uint8Array(rate);
+  }
 
   update(input) {
     input = asUint8Array(input);
     const view = inputView(input);
     let offset = 0;
     if (this.#used !== 0) {
-      offset = Math.min(input.length, RATE - this.#used);
+      offset = Math.min(input.length, this.#rate - this.#used);
       this.#tail.set(input.subarray(0, offset), this.#used);
       this.#used += offset;
-      if (this.#used < RATE) return;
-      absorb(this.#state, inputView(this.#tail), 0, this.#scratch);
+      if (this.#used < this.#rate) return;
+      absorb(this.#state, inputView(this.#tail), 0, this.#scratch, this.#rate, this.#roundStart);
     }
-    while (input.length - offset >= RATE) {
-      absorb(this.#state, view, offset, this.#scratch);
-      offset += RATE;
+    while (input.length - offset >= this.#rate) {
+      absorb(this.#state, view, offset, this.#scratch, this.#rate, this.#roundStart);
+      offset += this.#rate;
     }
     this.#tail.set(input.subarray(offset));
     this.#used = input.length - offset;
   }
 
   reader(domain) {
-    if (domain !== 0x06 && domain !== 0x1f) throw new RangeError('Unsupported Keccak domain');
+    if (!Number.isInteger(domain) || domain < 1 || domain > 0x7f) throw new RangeError('Unsupported Keccak domain');
     const state = this.#state.slice();
-    const final = new Uint8Array(RATE);
+    const final = new Uint8Array(this.#rate);
     final.set(this.#tail.subarray(0, this.#used));
     final[this.#used] = domain;
-    final[RATE - 1] |= 0x80;
-    absorb(state, inputView(final), 0, this.#scratch);
-    return new Reader(state);
+    final[this.#rate - 1] |= 0x80;
+    absorb(state, inputView(final), 0, this.#scratch, this.#rate, this.#roundStart);
+    return new Reader(state, this.#rate, this.#roundStart);
+  }
+}
+
+export class Sponge extends ByteSponge {
+  constructor() {
+    super(RATE, 24);
+  }
+
+  reader(domain) {
+    if (domain !== 0x06 && domain !== 0x1f) throw new RangeError('Unsupported Keccak domain');
+    return super.reader(domain);
   }
 }
 
 class Reader {
   #state;
-  #encoded = new Uint8Array(RATE);
+  #encoded;
+  #rate;
+  #roundStart;
   #cursor = 0;
   #scratch;
 
-  constructor(state) {
+  constructor(state, rate, roundStart) {
     this.#state = state;
+    this.#rate = rate;
+    this.#roundStart = roundStart;
+    this.#encoded = new Uint8Array(rate);
     this.#encode();
   }
 
   #encode() {
     const output = inputView(this.#encoded);
-    for (let i = 0; i < RATE / 4; i += 1) output.setUint32(4 * i, this.#state[i], true);
+    for (let i = 0; i < this.#rate / 4; i += 1) output.setUint32(4 * i, this.#state[i], true);
   }
 
   readInto(output) {
     output = asUint8Array(output);
     for (let offset = 0; offset < output.length;) {
-      if (this.#cursor === RATE) {
+      if (this.#cursor === this.#rate) {
         this.#scratch ??= makeScratch();
-        permuteWords(this.#state, this.#scratch);
+        permuteWords(this.#state, this.#scratch, this.#roundStart);
         this.#encode();
         this.#cursor = 0;
       }
-      const count = Math.min(RATE - this.#cursor, output.length - offset);
+      const count = Math.min(this.#rate - this.#cursor, output.length - offset);
       output.set(this.#encoded.subarray(this.#cursor, this.#cursor + count), offset);
       this.#cursor += count;
       offset += count;

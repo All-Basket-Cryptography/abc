@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "abc:standard:nist-sp-800-232-2025",
+  "record_type": "standard",
+  "name": "Ascon-Based Lightweight Cryptography Standards for Constrained Devices",
+  "sources": [
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/232/final"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "version": "NIST SP 800-232 (August 2025)",
+  "authors": [
+    "Meltem Sönmez Turan",
+    "Kerry A. McKay",
+    "Donghoon Chang",
+    "Jinkeon Kang",
+    "John Kelsey"
+  ],
+  "publisher": "NIST",
+  "published": "2025-08",
+  "sections": [
+    "Section 3",
+    "Sections 5.1–5.2",
+    "Appendix A.3"
+  ],
+  "errata_urls": [
+    "https://csrc.nist.gov/pubs/sp/800/232/final"
+  ],
+  "citation_refs": [],
+  "doi": "10.6028/NIST.SP.800-232",
+  "accessed": "2026-11-29",
+  "license": "See NIST publication and rights information at the linked source.",
+  "redistribution": "link-only"
+}

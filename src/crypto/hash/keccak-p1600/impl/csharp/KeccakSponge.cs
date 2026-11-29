@@ -4,7 +4,7 @@ using System.Numerics;
 
 namespace Abc.Cryptography;
 
-/// <summary>Keccak-p[1600,24] and the byte-oriented 1088-bit-rate sponge.</summary>
+/// <summary>Byte-oriented Keccak-p[1600] sponge with rates used by the SHAKE family.</summary>
 public sealed class KeccakSponge
 {
     public const int RateBytes = 136;
@@ -29,8 +29,25 @@ public sealed class KeccakSponge
     ];
 
     private readonly ulong[] lanes = new ulong[25];
-    private readonly byte[] pending = new byte[RateBytes];
+    private readonly byte[] pending;
+    private readonly int rate;
+    private readonly int rounds;
     private int used;
+
+    public KeccakSponge() : this(RateBytes, 24)
+    {
+    }
+
+    public KeccakSponge(int rate, int rounds)
+    {
+        if (rate is not (136 or 168))
+            throw new ArgumentOutOfRangeException(nameof(rate));
+        if (rounds is not (12 or 24))
+            throw new ArgumentOutOfRangeException(nameof(rounds));
+        this.rate = rate;
+        this.rounds = rounds;
+        pending = new byte[rate];
+    }
 
     public void Reset()
     {
@@ -43,20 +60,20 @@ public sealed class KeccakSponge
     {
         if (used != 0)
         {
-            int count = Math.Min(input.Length, RateBytes - used);
+            int count = Math.Min(input.Length, rate - used);
             input[..count].CopyTo(pending.AsSpan(used));
             used += count;
-            if (used < RateBytes)
+            if (used < rate)
                 return;
 
             Absorb(lanes, pending);
             input = input[count..];
         }
 
-        while (input.Length >= RateBytes)
+        while (input.Length >= rate)
         {
-            Absorb(lanes, input[..RateBytes]);
-            input = input[RateBytes..];
+            Absorb(lanes, input[..rate]);
+            input = input[rate..];
         }
         input.CopyTo(pending);
         used = input.Length;
@@ -69,26 +86,42 @@ public sealed class KeccakSponge
         return digest;
     }
 
-    public Reader ShakeReader() => new(FinalizeLanes(0x1f));
+    public Reader ShakeReader() => new(FinalizeLanes(0x1f), rate, rounds);
+
+    public byte[] Squeeze(byte suffix, int length)
+    {
+        if (suffix is < 1 or > 127)
+            throw new ArgumentOutOfRangeException(nameof(suffix));
+        var reader = new Reader(FinalizeLanes(suffix), rate, rounds);
+        try
+        {
+            return reader.Read(length);
+        }
+        finally
+        {
+            reader.Clear();
+        }
+    }
 
     private ulong[] FinalizeLanes(byte suffix)
     {
-        Span<byte> block = stackalloc byte[RateBytes];
+        Span<byte> block = stackalloc byte[rate];
         block.Clear();
         pending.AsSpan(0, used).CopyTo(block);
         block[used] = suffix;
         block[^1] |= 0x80;
         ulong[] snapshot = (ulong[])lanes.Clone();
         Absorb(snapshot, block);
+        block.Clear();
         return snapshot;
     }
 
-    private static void Absorb(Span<ulong> state, ReadOnlySpan<byte> block)
+    private void Absorb(Span<ulong> state, ReadOnlySpan<byte> block)
     {
-        for (int lane = 0; lane < RateBytes / 8; lane++)
+        for (int lane = 0; lane < rate / 8; lane++)
             state[lane] ^= BinaryPrimitives.ReadUInt64LittleEndian(block[(8 * lane)..]);
 
-        Permute(state);
+        Permute(state, rounds);
     }
 
     private static void Encode(ReadOnlySpan<ulong> state, Span<byte> block)
@@ -98,15 +131,20 @@ public sealed class KeccakSponge
     }
 
     /// <summary>Apply the 24 rounds to lanes in x + 5*y order.</summary>
-    public static void Permute(Span<ulong> state)
+    public static void Permute(Span<ulong> state) => Permute(state, 24);
+
+    /// <summary>Apply the last 12 or all 24 Keccak-p[1600] rounds.</summary>
+    public static void Permute(Span<ulong> state, int rounds)
     {
+        if (rounds is not (12 or 24))
+            throw new ArgumentOutOfRangeException(nameof(rounds));
         if (state.Length != 25)
             throw new ArgumentException("Keccak-p[1600] requires 25 lanes", nameof(state));
 
         Span<ulong> parity = stackalloc ulong[5];
         Span<ulong> theta = stackalloc ulong[5];
         Span<ulong> shuffled = stackalloc ulong[25];
-        foreach (ulong round in Iota)
+        for (int round = Iota.Length - rounds; round < Iota.Length; round++)
         {
             for (int x = 0; x < 5; x++)
                 parity[x] = state[x] ^ state[x + 5] ^ state[x + 10] ^ state[x + 15] ^ state[x + 20];
@@ -130,21 +168,30 @@ public sealed class KeccakSponge
                 state[row + 3] = d ^ (~e & a);
                 state[row + 4] = e ^ (~a & b);
             }
-            state[0] ^= round;
+            state[0] ^= Iota[round];
         }
     }
 
-    /// <summary>A SHAKE256 snapshot with an independent output cursor.</summary>
+    /// <summary>A sponge snapshot with an independent output cursor.</summary>
     public sealed class Reader
     {
         private readonly ulong[] lanes;
-        private readonly byte[] block = new byte[RateBytes];
+        private readonly byte[] block;
+        private readonly int rounds;
         private int offset;
 
-        internal Reader(ulong[] lanes)
+        internal Reader(ulong[] lanes, int rate, int rounds)
         {
             this.lanes = lanes;
+            this.rounds = rounds;
+            block = new byte[rate];
             Encode(lanes, block);
+        }
+
+        internal void Clear()
+        {
+            lanes.AsSpan().Clear();
+            block.AsSpan().Clear();
         }
 
         public byte[] Read(int length)
@@ -159,13 +206,13 @@ public sealed class KeccakSponge
         {
             while (!destination.IsEmpty)
             {
-                if (offset == RateBytes)
+                if (offset == block.Length)
                 {
-                    Permute(lanes);
+                    Permute(lanes, rounds);
                     Encode(lanes, block);
                     offset = 0;
                 }
-                int count = Math.Min(destination.Length, RateBytes - offset);
+                int count = Math.Min(destination.Length, block.Length - offset);
                 block.AsSpan(offset, count).CopyTo(destination);
                 offset += count;
                 destination = destination[count..];

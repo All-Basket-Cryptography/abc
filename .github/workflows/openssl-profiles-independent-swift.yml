@@ -27,12 +27,22 @@ on:
       - 'src/crypto/agreement/x25519/impl/swift/**'
       - '.github/workflows/openssl-profiles-independent-swift.yml'
   workflow_dispatch:
+    inputs:
+      suite:
+        description: Profile suite
+        type: choice
+        options: [openssl, sponge]
+        default: openssl
 
 permissions:
   contents: read
 
 jobs:
+  sponge-candidate:
+    if: github.event_name == 'workflow_dispatch' && inputs.suite == 'sponge'
+    uses: ./.github/workflows/sponge-profiles.yml
   native-swift:
+    if: github.event_name != 'workflow_dispatch' || inputs.suite != 'sponge'
     name: Swift 6.1.2 macOS ${{ matrix.profile }}
     runs-on: macos-15
     timeout-minutes: 10
@@ -78,6 +88,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
   extended-swift:
+    if: github.event_name != 'workflow_dispatch' || inputs.suite != 'sponge'
     name: Swift 6.1.2 macOS extended portfolio
     runs-on: macos-15
     timeout-minutes: 10
@@ -107,6 +118,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
   aes-aead-swift:
+    if: github.event_name != 'workflow_dispatch' || inputs.suite != 'sponge'
     name: Swift 6.1.2 macOS AES-CCM and AES-192-GCM
     runs-on: macos-15
     timeout-minutes: 10
@@ -137,6 +149,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
   xchacha-swift:
+    if: github.event_name != 'workflow_dispatch' || inputs.suite != 'sponge'
     name: Swift 6.1.2 macOS XChaCha profiles
     runs-on: macos-15
     timeout-minutes: 10

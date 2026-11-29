@@ -47,6 +47,8 @@ typedef struct {
 
 /* The state points to 25 writable lanes ordered by x + 5*y. */
 ABC_KECCAK_C_API void abc_keccak_p1600_c_permute(uint64_t state[ABC_KECCAK_C_LANES]);
+/* Applies the last twelve Keccak-p[1600] rounds. */
+ABC_KECCAK_C_API void abc_keccak_p1600_c_permute12(uint64_t state[ABC_KECCAK_C_LANES]);
 
 ABC_KECCAK_C_API int abc_keccak_c_init(abc_keccak_c_sponge *sponge);
 ABC_KECCAK_C_API int abc_keccak_c_absorb(abc_keccak_c_sponge *sponge, const uint8_t *input, size_t length);

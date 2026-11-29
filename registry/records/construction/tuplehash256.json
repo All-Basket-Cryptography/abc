@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "abc:construction:tuplehash256",
+  "record_type": "construction",
+  "name": "TupleHash256",
+  "sources": [
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/185/final",
+      "locator": "Section 5.3"
+    },
+    {
+      "path": "src/crypto/hash/tuplehash256/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "hash-xof",
+  "family_ref": "abc:family:sha-3",
+  "catalog_state": "indexed",
+  "lifecycle": "standardized",
+  "variant_refs": [
+    "abc:construction:tuplehashxof256"
+  ],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [],
+  "standard_refs": [
+    "abc:standard:nist-sp-800-185-2016",
+    "abc:standard:fips-202-2015"
+  ],
+  "finding_refs": [],
+  "use_cases": [
+    "Hashing ordered structured records when field boundaries and empty elements are significant."
+  ],
+  "limitations": [
+    "The ABC profile uses byte-aligned inputs and outputs.",
+    "Changing the tuple order or merging fields changes the encoded input.",
+    "The transcript encodes the requested output length, so truncating a longer result is a different operation."
+  ],
+  "assumptions": [
+    "The protocol fixes a canonical tuple representation and specifies the output length."
+  ],
+  "quantum_model": "unspecified",
+  "component_refs": [
+    "abc:algorithm:cshake256"
+  ]
+}

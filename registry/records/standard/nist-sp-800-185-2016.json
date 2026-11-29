@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "abc:standard:nist-sp-800-185-2016",
+  "record_type": "standard",
+  "name": "SHA-3 Derived Functions: cSHAKE, KMAC, TupleHash and ParallelHash",
+  "sources": [
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/185/final"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "version": "NIST SP 800-185 (December 2016)",
+  "authors": [
+    "John Kelsey",
+    "Shu-jen Chang",
+    "Ray Perlner"
+  ],
+  "publisher": "NIST",
+  "published": "2016-12",
+  "sections": [
+    "Sections 2.3 and 3–6",
+    "Section 8.4"
+  ],
+  "errata_urls": [
+    "https://csrc.nist.gov/pubs/sp/800/185/final"
+  ],
+  "citation_refs": [
+    "abc:standard:fips-202-2015"
+  ],
+  "doi": "10.6028/NIST.SP.800-185",
+  "accessed": "2026-11-29",
+  "license": "See NIST publication and rights information at the linked source.",
+  "redistribution": "link-only"
+}

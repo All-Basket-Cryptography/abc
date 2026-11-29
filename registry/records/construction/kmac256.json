@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "abc:construction:kmac256",
+  "record_type": "construction",
+  "name": "KMAC256",
+  "sources": [
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/185/final",
+      "locator": "Section 4.3"
+    },
+    {
+      "path": "src/crypto/mac/kmac256/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "mac-prf",
+  "family_ref": "abc:family:kmac",
+  "catalog_state": "indexed",
+  "lifecycle": "standardized",
+  "variant_refs": [
+    "abc:construction:kmacxof256"
+  ],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [],
+  "standard_refs": [
+    "abc:standard:nist-sp-800-185-2016",
+    "abc:standard:fips-202-2015"
+  ],
+  "finding_refs": [],
+  "use_cases": [
+    "Keyed message authentication and pseudorandom output in protocols that specify the KMAC profile."
+  ],
+  "limitations": [
+    "The ABC profile uses byte-aligned inputs and outputs.",
+    "The ABC API computes the output for caller-selected byte lengths, including zero as allowed by the function definition.",
+    "The transcript encodes the requested output length, so truncating a longer result is a different operation."
+  ],
+  "assumptions": [
+    "Choose the secret key and tag lengths for the intended security strength. Verification requires a constant-time tag comparison."
+  ],
+  "quantum_model": "unspecified",
+  "component_refs": [
+    "abc:algorithm:cshake256"
+  ]
+}

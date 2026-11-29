@@ -1,4 +1,4 @@
-use abc_poly1305::{Poly1305, authenticate};
+use abc_poly1305::{authenticate, Poly1305};
 
 #[test]
 fn rfc8439_known_answer_for_every_split() {

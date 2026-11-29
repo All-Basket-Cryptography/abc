@@ -1,0 +1,34 @@
+schema_version = 1
+id = "sponge-swift"
+owned_paths = [
+    "src/internal/providers/sponge/swift",
+    "src/internal/providers/sponge/Package.swift",
+    "src/crypto/hash/cshake128/impl/swift",
+    "src/crypto/hash/cshake256/impl/swift",
+    "src/crypto/mac/kmac128/impl/swift",
+    "src/crypto/mac/kmac256/impl/swift",
+    "src/crypto/mac/kmacxof128/impl/swift",
+    "src/crypto/mac/kmacxof256/impl/swift",
+    "src/crypto/hash/tuplehash128/impl/swift",
+    "src/crypto/hash/tuplehash256/impl/swift",
+    "src/crypto/hash/tuplehashxof128/impl/swift",
+    "src/crypto/hash/tuplehashxof256/impl/swift",
+    "src/crypto/hash/parallelhash128/impl/swift",
+    "src/crypto/hash/parallelhash256/impl/swift",
+    "src/crypto/hash/parallelhashxof128/impl/swift",
+    "src/crypto/hash/parallelhashxof256/impl/swift",
+    "src/crypto/hash/turboshake128/impl/swift",
+    "src/crypto/hash/turboshake256/impl/swift",
+    "src/crypto/hash/kt128/impl/swift",
+    "src/crypto/hash/kt256/impl/swift",
+    "src/crypto/hash/ascon-hash256/impl/swift",
+    "src/crypto/hash/ascon-xof128/impl/swift",
+]
+shared_inputs = ["src/internal/providers/sponge/vectors.txt","src/crypto/hash/keccak-p1600/impl/swift","src/crypto/Package.swift","tools/compatibility/portfolio/swift"]
+
+[tasks.conformance]
+kind = "test"
+command = ["swift","run","--package-path","tools/compatibility/portfolio/swift","--scratch-path",".abc/swift-sponge","--configuration","release","abc-sponge-kat","src/internal/providers/sponge/vectors.txt"]
+tools = ["swift"]
+timeout_seconds = 360
+target = "macos-arm64"

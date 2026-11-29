@@ -1,0 +1,33 @@
+schema_version = 1
+id = "sponge-typescript"
+owned_paths = [
+    "src/internal/providers/sponge/typescript",
+    "src/crypto/hash/cshake128/impl/typescript",
+    "src/crypto/hash/cshake256/impl/typescript",
+    "src/crypto/mac/kmac128/impl/typescript",
+    "src/crypto/mac/kmac256/impl/typescript",
+    "src/crypto/mac/kmacxof128/impl/typescript",
+    "src/crypto/mac/kmacxof256/impl/typescript",
+    "src/crypto/hash/tuplehash128/impl/typescript",
+    "src/crypto/hash/tuplehash256/impl/typescript",
+    "src/crypto/hash/tuplehashxof128/impl/typescript",
+    "src/crypto/hash/tuplehashxof256/impl/typescript",
+    "src/crypto/hash/parallelhash128/impl/typescript",
+    "src/crypto/hash/parallelhash256/impl/typescript",
+    "src/crypto/hash/parallelhashxof128/impl/typescript",
+    "src/crypto/hash/parallelhashxof256/impl/typescript",
+    "src/crypto/hash/turboshake128/impl/typescript",
+    "src/crypto/hash/turboshake256/impl/typescript",
+    "src/crypto/hash/kt128/impl/typescript",
+    "src/crypto/hash/kt256/impl/typescript",
+    "src/crypto/hash/ascon-hash256/impl/typescript",
+    "src/crypto/hash/ascon-xof128/impl/typescript",
+]
+shared_inputs = ["src/internal/providers/sponge/vectors.txt", "src/internal/providers/sponge/check-ecmascript.mjs"]
+dependencies = [{ module = "keccak-p1600-typescript", type = "calls" }]
+
+[tasks.conformance]
+kind = "test"
+command = ["node","src/internal/providers/sponge/check-ecmascript.mjs","typescript","src/internal/providers/sponge/vectors.txt"]
+tools = ["node"]
+timeout_seconds = 120

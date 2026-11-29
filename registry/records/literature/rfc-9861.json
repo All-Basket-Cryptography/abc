@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "abc:literature:rfc-9861",
+  "record_type": "literature",
+  "name": "KangarooTwelve and TurboSHAKE",
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9861.html"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "version": "RFC 9861 (IRTF Informational)",
+  "authors": [
+    "B. Viguier",
+    "D. Wong (editor)",
+    "G. Van Assche (editor)",
+    "Q. Dang (editor)",
+    "J. Daemen (editor)"
+  ],
+  "publisher": "RFC Editor",
+  "published": "2025-10",
+  "sections": [
+    "Sections 2–3",
+    "Sections 5 and 7",
+    "Appendix A"
+  ],
+  "errata_urls": [
+    "https://www.rfc-editor.org/info/rfc9861/"
+  ],
+  "citation_refs": [
+    "abc:standard:fips-202-2015",
+    "abc:standard:nist-sp-800-185-2016"
+  ],
+  "accessed": "2026-11-29",
+  "license": "RFC publication terms and copyright notice.",
+  "redistribution": "link-only"
+}

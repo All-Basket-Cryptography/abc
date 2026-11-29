@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "abc:family:keccak-p1600-12",
+  "record_type": "family",
+  "name": "Reduced-round Keccak sponge functions",
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9861.html",
+      "locator": "Sections 2–3"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "hash-xof",
+  "description": "TurboSHAKE and KangarooTwelve at the 128-bit and 256-bit security targets use the last twelve rounds of Keccak-p[1600]."
+}
