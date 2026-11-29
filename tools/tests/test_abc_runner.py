@@ -1,7 +1,6 @@
 """Exercise actual processes, authentication, and final receipt checking."""
 
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -42,15 +41,15 @@ class RunnerTest(unittest.TestCase):
     def test_storage_paths_are_only_forwarded_with_local_opt_in(self):
         project = str(self.root)
         cache = str(self.root / "pip")
-        with patch.dict(os.environ, {"ABC_DATA_ROOT": project, "PIP_CACHE_DIR": cache,
-                                     "ABC_UNUSED_VALUE": "ignored"}, clear=True):
+        with patch("tools.verification.abc_runner.os") as runner_os:
+            runner_os.environ = {"ABC_DATA_ROOT": project, "PIP_CACHE_DIR": cache, "ABC_UNUSED_VALUE": "ignored"}
             local = _environment("local")
             self.assertEqual(local["PIP_CACHE_DIR"], cache)
             self.assertEqual(local["ABC_DATA_ROOT"], project)
             self.assertNotIn("ABC_UNUSED_VALUE", local)
             self.assertNotIn("PIP_CACHE_DIR", _environment("untrusted-pr"))
             self.assertNotIn("ABC_DATA_ROOT", _environment("untrusted-pr"))
-        with patch.dict(os.environ, {"PIP_CACHE_DIR": cache}, clear=True):
+            del runner_os.environ["ABC_DATA_ROOT"]
             self.assertNotIn("PIP_CACHE_DIR", _environment("local"))
 
     def setUp(self):
