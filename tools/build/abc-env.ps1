@@ -76,7 +76,10 @@ param(
         $env:RUSTUP_TOOLCHAIN = '1.92.0'
     }
     $leanBin = Join-Path $storage 'formal-tools/windows/lean-4.31.0-windows/bin'
-    if ((Test-Path -LiteralPath (Join-Path $leanBin 'lean.exe')) -and $leanBin -notin ($env:Path -split ';')) {
-        $env:Path = "$leanBin;$env:Path"
+    if (Test-Path -LiteralPath (Join-Path $leanBin 'lean.exe')) {
+        # Lean's bundled Clang is for Lean builds. Keep the existing native
+        # compiler/toolchain first when selecting tools for other languages.
+        $pathEntries = @($env:Path -split ';' | Where-Object { $_ -and $_ -ne $leanBin })
+        $env:Path = ($pathEntries + $leanBin) -join ';'
     }
 } $DataRoot
