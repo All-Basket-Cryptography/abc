@@ -20,9 +20,11 @@ python -B src/internal/providers/aes-mode-extensions/spec/check.py
 ```
 
 Use `--proofs-only` for theorem checking, or `--vectors PATH` for another
-fixture file with the same five-column format. The Lean replay selects short
-CAVP cases at all key widths, the six RFC 3962 ciphertext-stealing examples,
-16-, 17-, and 32-byte CTS inputs, and rejected inputs up to 160 bytes.
+fixture file with the same five-column format. The default Lean replay
+checks 119 cases across all 21 profiles. The 29 positive cases include
+short CAVP cases, an actual 17-byte steal for each CTS profile, the six
+RFC 3962 ciphertext-stealing lengths, and 0- and 16-byte GMAC inputs.
+The other 90 cases exercise rejected key, IV, nonce, and input lengths.
 The SDK runners execute the entire corpus. The checker rejects incomplete
 proofs and audits the transitive axioms printed by Lean.
 

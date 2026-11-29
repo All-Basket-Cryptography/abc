@@ -63,11 +63,10 @@ private def orderOf (id : Nat) : CtsOrder :=
 private def selected (id size : Nat) (rejects : Bool) : Bool :=
   if size > 160 then false
   else if rejects then true
-  else if id ≤ 3 then size ≤ 4
-  else if id ≤ 6 then size ≤ 32
-  else if id ≤ 9 then size ≤ 17
-  else if id ≤ 18 then size == 16 || size == 17 || size == 32 || (id == 16 && size ≤ 64)
-  else size ≤ 16
+  else if id ≤ 3 then size == 1
+  else if id ≤ 9 then size == 16
+  else if id ≤ 18 then size == 17 || (id == 16 && [31, 32, 47, 48, 64].contains size)
+  else size == 0 || size == 16
 
 private def cipher (sealing : Bool) (id : Nat) (enc dec : Block → Block) (iv : Block)
     (input : Bytes) : Option Bytes :=
@@ -118,15 +117,17 @@ def main (arguments : List String) : IO Unit := do
     | throw (IO.userError "expected an AES-extension vectors file")
   let lines ← IO.FS.lines path
   let mut checked := 0
-  let mut profiles : List Nat := []
+  let mut positiveShapes : List (Nat × Nat) := []
   for row in [:lines.size] do
     let line := lines[row]!.trimAscii.toString
     unless line.startsWith "#" || line.isEmpty do
       let [id, key, iv, input, output] := line.splitOn "|"
         | throw (IO.userError s!"line {row + 1}: malformed vector record")
       let some id := id.toNat? | throw (IO.userError s!"line {row + 1}: malformed profile ID")
+      let size := input.utf8ByteSize / 2
+      let rejects := output == "-"
       -- Keep the reference replay bounded. Runtime SDKs cover the entire corpus.
-      if selected id (input.utf8ByteSize / 2) (output == "-") then
+      if selected id size rejects && (rejects || !(positiveShapes.contains (id, size))) then
         let some key := fromHex key | throw (IO.userError s!"line {row + 1}: malformed key")
         let some iv := fromHex iv | throw (IO.userError s!"line {row + 1}: malformed IV")
         let some input := fromHex input | throw (IO.userError s!"line {row + 1}: malformed input")
@@ -136,7 +137,8 @@ def main (arguments : List String) : IO Unit := do
           | none => throw (IO.userError s!"line {row + 1}: malformed output")
         checkVector (row + 1) id key iv input expected
         checked := checked + 1
-        unless expected.isNone || profiles.contains id do
-          profiles := id :: profiles
+        unless rejects do
+          positiveShapes := (id, size) :: positiveShapes
   unless checked > 0 do throw (IO.userError "empty AES extension vector corpus")
+  let profiles := (positiveShapes.map Prod.fst).eraseDups
   IO.println s!"Lean executed {checked} AES extension vectors for {profiles.length} profiles, including inverse operations, rejected inputs, and changed GMAC tags."

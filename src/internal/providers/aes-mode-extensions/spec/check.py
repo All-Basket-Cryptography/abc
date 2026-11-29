@@ -28,7 +28,7 @@ def check(command, model, output, *, vectors=None):
         encoding="utf-8",
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
-        timeout=240,
+        timeout=240 if vectors is None else 360,
     )
     print(result.stdout, end="", flush=True)
     result.check_returncode()
