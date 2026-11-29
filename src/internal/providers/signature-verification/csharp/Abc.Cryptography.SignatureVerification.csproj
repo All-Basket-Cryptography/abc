@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tests/**/*.cs" />
+    <Compile Include="../../../../crypto/signature/rsa2048-pkcs1-sha256/impl/csharp/Rsa2048Pkcs1Sha256.cs" />
+    <Compile Include="../../../../crypto/signature/rsa2048-pkcs1-sha384/impl/csharp/Rsa2048Pkcs1Sha384.cs" />
+    <Compile Include="../../../../crypto/signature/rsa2048-pkcs1-sha512/impl/csharp/Rsa2048Pkcs1Sha512.cs" />
+    <Compile Include="../../../../crypto/signature/rsa2048-pss-sha256/impl/csharp/Rsa2048PssSha256.cs" />
+    <Compile Include="../../../../crypto/signature/rsa2048-pss-sha384/impl/csharp/Rsa2048PssSha384.cs" />
+    <Compile Include="../../../../crypto/signature/rsa2048-pss-sha512/impl/csharp/Rsa2048PssSha512.cs" />
+    <Compile Include="../../../../crypto/signature/rsa3072-pkcs1-sha256/impl/csharp/Rsa3072Pkcs1Sha256.cs" />
+    <Compile Include="../../../../crypto/signature/rsa3072-pkcs1-sha384/impl/csharp/Rsa3072Pkcs1Sha384.cs" />
+    <Compile Include="../../../../crypto/signature/rsa3072-pkcs1-sha512/impl/csharp/Rsa3072Pkcs1Sha512.cs" />
+    <Compile Include="../../../../crypto/signature/rsa3072-pss-sha256/impl/csharp/Rsa3072PssSha256.cs" />
+    <Compile Include="../../../../crypto/signature/rsa3072-pss-sha384/impl/csharp/Rsa3072PssSha384.cs" />
+    <Compile Include="../../../../crypto/signature/rsa3072-pss-sha512/impl/csharp/Rsa3072PssSha512.cs" />
+    <Compile Include="../../../../crypto/signature/rsa4096-pkcs1-sha256/impl/csharp/Rsa4096Pkcs1Sha256.cs" />
+    <Compile Include="../../../../crypto/signature/rsa4096-pss-sha512/impl/csharp/Rsa4096PssSha512.cs" />
+    <Compile Include="../../../../crypto/signature/ecdsa-p384-sha256/impl/csharp/EcdsaP384Sha256.cs" />
+    <Compile Include="../../../../crypto/signature/ecdsa-p384-sha384/impl/csharp/EcdsaP384Sha384.cs" />
+    <Compile Include="../../../../crypto/signature/ecdsa-p384-sha512/impl/csharp/EcdsaP384Sha512.cs" />
+    <Compile Include="../../../../crypto/signature/ecdsa-p521-sha512/impl/csharp/EcdsaP521Sha512.cs" />
+    <Compile Include="../../../../crypto/signature/ecdsa-secp256k1-sha256/impl/csharp/EcdsaSecp256k1Sha256.cs" />
+    <Compile Include="../../../../crypto/signature/ecdsa-p256-sha384/impl/csharp/EcdsaP256Sha384.cs" />
+    <PackageReference Include="BouncyCastle.Cryptography" Version="[2.7.0]" />
+  </ItemGroup>
+</Project>

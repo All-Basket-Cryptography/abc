@@ -2,7 +2,7 @@
 
 [en](../../../README.md) · [de](../de/README.md) · [es](../es/README.md) · [fr](../fr/README.md) · [ja](../ja/README.md) · [ko](../ko/README.md) · [pt-BR](../pt-BR/README.md) · **zh-Hans** · [zh-Hant](../zh-Hant/README.md)
 
-All-Basket Cryptography（ABC）是一个用于实现、验证和比较密码算法的开源项目。项目为 126 种方案提供了 11 种编程语言的入口。每种方案对应特定用途的算法及其参数。
+All-Basket Cryptography（ABC）是一个用于实现、验证和比较密码算法的开源项目。项目为 146 种方案提供了 11 种编程语言的入口。每种方案对应特定用途的算法及其参数。
 
 ## 快速入门
 

@@ -11,7 +11,7 @@
 | [One-time passwords](otp/README.md) | Generate interoperable HOTP and TOTP codes from an event counter or Unix time. |
 | [Key derivation](kdf/README.md) | Derive protocol keys with HKDF, KBKDF, One-Step, X9.63, or TLS Expand-Label. Derive from passwords with PBKDF2, scrypt, or Argon2id. |
 | [Key agreement and encapsulation](agreement/README.md) | X25519 and ML-KEM-768. |
-| [Digital signatures](signature/README.md) | Ed25519, ECDSA P-256/SHA-256, and ML-DSA-65. |
+| [Digital signatures](signature/README.md) | Ed25519, ML-DSA-65, ECDSA and public-only RSA PKCS #1 v1.5 and RSA-PSS profiles. |
 
 ## Find the API or evidence
 
@@ -39,3 +39,4 @@ to select a profile or the reproducibility guide to rerun its evidence.
 | Key derivation profiles | [SP 800-108, SP 800-56C, X9.63 and TLS 1.3](../../docs/plan/key-derivation-qualification.md) |
 | AES mode profiles | [CBC, CTR, CMAC, SIV, KW, KWP and XTS](../../docs/plan/aes-modes-qualification.md) |
 | Interoperability profiles | [Hash, HMAC, OTP and KDF profiles](../../docs/plan/interop-qualification.md) |
+| Signature verification profiles | [RSA PKCS #1 v1.5, RSA-PSS and ECDSA](../../docs/plan/signature-verification-qualification.md) |

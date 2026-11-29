@@ -1,0 +1,11 @@
+[package]
+name = "abc-rsa4096-pkcs1-sha256"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
+workspace = "../../../../../internal/providers/signature-verification/rust"
+
+[dependencies]
+abc-signature-verification = { path = "../../../../../internal/providers/signature-verification/rust" }

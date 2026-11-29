@@ -14,6 +14,7 @@ Use these runners to measure the latency and throughput of an exact source revis
 | --- | --- |
 | Measure portable Rust SHA-256 | [Public-input SHA-256 benchmark](#public-input-sha-256-benchmark) |
 | Measure the 20 interoperability profiles | [Hash, HMAC, OTP and KDF benchmark](../../docs/plan/interop-qualification.md#benchmarks) |
+| Measure public-key signature verification | [RSA and ECDSA benchmark](../../docs/plan/signature-verification-qualification.md#benchmarks) |
 | Compare library and provider performance | [JavaScript and TypeScript hashes](#javascript-and-typescript-hashes) · [Profile portfolio benchmark](#profile-portfolio-benchmark) |
 | Compare revisions on the same host | [Regression reproduction](#regression-reproduction) · [Paired measurements and commands](#paired-sha-3-and-shake-measurements) |
 | Interpret evidence for secret-dependent behavior | [Timing and leakage evidence](#timing-and-leakage-evidence) |

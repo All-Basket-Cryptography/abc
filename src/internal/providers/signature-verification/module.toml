@@ -1,0 +1,26 @@
+schema_version = 1
+id = "signature-verification"
+owner = "integration"
+owned_paths = [
+    "src/internal/providers/signature-verification",
+    "src/crypto/signature/rsa2048-pkcs1-sha256",
+    "src/crypto/signature/rsa2048-pkcs1-sha384",
+    "src/crypto/signature/rsa2048-pkcs1-sha512",
+    "src/crypto/signature/rsa2048-pss-sha256",
+    "src/crypto/signature/rsa2048-pss-sha384",
+    "src/crypto/signature/rsa2048-pss-sha512",
+    "src/crypto/signature/rsa3072-pkcs1-sha256",
+    "src/crypto/signature/rsa3072-pkcs1-sha384",
+    "src/crypto/signature/rsa3072-pkcs1-sha512",
+    "src/crypto/signature/rsa3072-pss-sha256",
+    "src/crypto/signature/rsa3072-pss-sha384",
+    "src/crypto/signature/rsa3072-pss-sha512",
+    "src/crypto/signature/rsa4096-pkcs1-sha256",
+    "src/crypto/signature/rsa4096-pss-sha512",
+    "src/crypto/signature/ecdsa-p384-sha256",
+    "src/crypto/signature/ecdsa-p384-sha384",
+    "src/crypto/signature/ecdsa-p384-sha512",
+    "src/crypto/signature/ecdsa-p521-sha512",
+    "src/crypto/signature/ecdsa-secp256k1-sha256",
+    "src/crypto/signature/ecdsa-p256-sha384",
+]

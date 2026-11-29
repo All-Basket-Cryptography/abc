@@ -2,7 +2,7 @@
 
 **en** · [de](docs/i18n/de/README.md) · [es](docs/i18n/es/README.md) · [fr](docs/i18n/fr/README.md) · [ja](docs/i18n/ja/README.md) · [ko](docs/i18n/ko/README.md) · [pt-BR](docs/i18n/pt-BR/README.md) · [zh-Hans](docs/i18n/zh-Hans/README.md) · [zh-Hant](docs/i18n/zh-Hant/README.md)
 
-All-Basket Cryptography (ABC) is an open-source research project for implementing, studying, and comparing cryptographic algorithms. It covers **126 profiles across 11 programming languages**, including hashes, authenticated encryption, one-time passwords, signatures, key agreement, and key derivation. Use ABC to inspect an implementation, compare its output with published vectors, or reproduce a proof or performance result for an exact revision.
+All-Basket Cryptography (ABC) is an open-source research project for implementing, studying, and comparing cryptographic algorithms. It covers **146 profiles across 11 programming languages**, including hashes, authenticated encryption, one-time passwords, signatures, key agreement, and key derivation. Use ABC to inspect an implementation, compare its output with published vectors, or reproduce a proof or performance result for an exact revision.
 
 ## Quick start
 
