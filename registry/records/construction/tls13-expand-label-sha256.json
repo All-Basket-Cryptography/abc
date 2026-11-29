@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "abc:construction:tls13-expand-label-sha256",
+  "record_type": "construction",
+  "name": "TLS 1.3 HKDF-Expand-Label with SHA-256",
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9846.html#section-7.1",
+      "locator": "Section 7.1"
+    },
+    {
+      "path": "src/crypto/kdf/tls13-expand-label-sha256/README.md"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9001.html#appendix-A.1",
+      "locator": "Appendix A.1 vectors"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "kdf-password",
+  "family_ref": "abc:family:tls13-expand-label",
+  "catalog_state": "indexed",
+  "lifecycle": "standardized",
+  "variant_refs": [
+    "abc:construction:tls13-expand-label-sha384"
+  ],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [
+    "abc:literature:rfc-5869"
+  ],
+  "standard_refs": [
+    "abc:standard:rfc-9846",
+    "abc:standard:fips-180-4-2015",
+    "abc:standard:rfc-9001"
+  ],
+  "finding_refs": [],
+  "use_cases": [
+    "Expand a TLS 1.3 key-schedule secret for a named purpose, including QUIC's use of the construction where specified."
+  ],
+  "limitations": [
+    "The byte-aligned profile requires positive output.",
+    "The supplied secret must have the digest width. Label length is 1–249 bytes and context length at most 255 bytes.",
+    "HKDF expansion is limited to 255 digest blocks."
+  ],
+  "assumptions": [
+    "Use an already-derived TLS secret and the label and context defined by the protocol."
+  ],
+  "quantum_model": "unspecified",
+  "component_refs": [
+    "abc:construction:hkdf-sha-256",
+    "abc:construction:hmac-sha-256"
+  ]
+}

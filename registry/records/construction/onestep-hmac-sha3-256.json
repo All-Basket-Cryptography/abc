@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "abc:construction:onestep-hmac-sha3-256",
+  "record_type": "construction",
+  "name": "One-Step KDF with HMAC-SHA3-256",
+  "sources": [
+    {
+      "url": "https://doi.org/10.6028/NIST.SP.800-56Cr2",
+      "locator": "Section 4"
+    },
+    {
+      "path": "src/crypto/kdf/onestep-hmac-sha3-256/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "kdf-password",
+  "family_ref": "abc:family:sp800-56c-onestep",
+  "catalog_state": "indexed",
+  "lifecycle": "standardized",
+  "variant_refs": [
+    "abc:construction:onestep-hmac-sha256",
+    "abc:construction:onestep-hmac-sha384",
+    "abc:construction:onestep-hmac-sha512"
+  ],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [],
+  "standard_refs": [
+    "abc:standard:nist-sp-800-56cr2",
+    "abc:standard:fips-202-2015"
+  ],
+  "finding_refs": [],
+  "use_cases": [
+    "Derive keying material when the key-establishment protocol selects an HMAC auxiliary function and a salt policy."
+  ],
+  "limitations": [
+    "The byte-aligned ABC profile requires a positive output of at most 536,870,911 bytes.",
+    "The HMAC input begins with a 32-bit big-endian counter. An empty salt uses the hash-block-width zero salt."
+  ],
+  "assumptions": [
+    "The protocol supplies the fixed information, shared secret and agreed salt policy."
+  ],
+  "quantum_model": "unspecified",
+  "component_refs": [
+    "abc:construction:hmac-sha3-256"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "abc:family:tls13-expand-label",
+  "record_type": "family",
+  "name": "TLS 1.3 HKDF-Expand-Label",
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9846.html#section-7.1",
+      "locator": "Section 7.1"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "kdf-password",
+  "description": "Expands an existing TLS key-schedule secret using HKDF with the TLS label and context encoding."
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "abc:implementation:kbkdf-kmac128-portable",
+  "record_type": "implementation",
+  "name": "KBKDF with KMAC128 in eleven ABC implementations",
+  "sources": [
+    {
+      "path": "src/crypto/kdf/kbkdf-kmac128/impl/c/kbkdf_kmac128.h"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-kmac128/impl/cpp/kbkdf_kmac128.hpp"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-kmac128/impl/csharp/KbkdfKmac128.cs"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-kmac128/impl/go/kbkdfkmac128.go"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-kmac128/impl/java/KbkdfKmac128.java"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-kmac128/impl/javascript/index.mjs"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-kmac128/impl/kotlin/KbkdfKmac128.kt"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-kmac128/impl/python/abc_kbkdf_kmac128.py"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-kmac128/impl/rust/src/lib.rs"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-kmac128/impl/swift/AbcKbkdfKmac128.swift"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-kmac128/impl/typescript/index.mts"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "subject_ref": "abc:construction:kbkdf-kmac128",
+  "origin": "first-party",
+  "revision": "0.1.0-research",
+  "path": "src/crypto/kdf/kbkdf-kmac128/impl",
+  "languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "features": [
+    "byte-aligned",
+    "one-shot"
+  ],
+  "external_calls": [],
+  "target_refs": [],
+  "provider": "ABC shared KMAC in each language",
+  "maintenance": {
+    "state": "unknown"
+  },
+  "license": "Apache-2.0"
+}

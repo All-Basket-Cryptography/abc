@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "abc:implementation:kbkdf-ctr-hmac-sha512-portable",
+  "record_type": "implementation",
+  "name": "Counter-mode KBKDF with HMAC-SHA-512 in eleven ABC implementations",
+  "sources": [
+    {
+      "path": "src/crypto/kdf/kbkdf-ctr-hmac-sha512/impl/c/kbkdf_ctr_hmac_sha512.h"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-ctr-hmac-sha512/impl/cpp/kbkdf_ctr_hmac_sha512.hpp"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-ctr-hmac-sha512/impl/csharp/KbkdfCtrHmacSha512.cs"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-ctr-hmac-sha512/impl/go/kbkdfctrhmacsha512.go"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-ctr-hmac-sha512/impl/java/KbkdfCtrHmacSha512.java"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-ctr-hmac-sha512/impl/javascript/index.mjs"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-ctr-hmac-sha512/impl/kotlin/KbkdfCtrHmacSha512.kt"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-ctr-hmac-sha512/impl/python/abc_kbkdf_ctr_hmac_sha512.py"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-ctr-hmac-sha512/impl/rust/src/lib.rs"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-ctr-hmac-sha512/impl/swift/AbcKbkdfCtrHmacSha512.swift"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-ctr-hmac-sha512/impl/typescript/index.mts"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "subject_ref": "abc:construction:kbkdf-ctr-hmac-sha512",
+  "origin": "first-party",
+  "revision": "0.1.0-research",
+  "path": "src/crypto/kdf/kbkdf-ctr-hmac-sha512/impl",
+  "languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "features": [
+    "byte-aligned",
+    "one-shot"
+  ],
+  "external_calls": [
+    "OpenSSL EVP in C, C++, and Swift",
+    "Go standard library cryptography",
+    "RustCrypto",
+    "JVM JCA",
+    ".NET cryptography",
+    "Node.js crypto",
+    "Python hashlib and hmac"
+  ],
+  "target_refs": [],
+  "provider": "ABC transcript with language-specific hash or HMAC primitives",
+  "maintenance": {
+    "state": "unknown"
+  },
+  "license": "Apache-2.0"
+}

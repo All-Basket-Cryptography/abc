@@ -67,6 +67,7 @@ OpenSSL 3.5.4, the 4,096-byte medians were as follows.
 | `node tools/benchmarks/aes-aead.mjs` | Seal and valid open for four AES AEAD profiles | [AES workloads and samples](../../docs/plan/aes-aead-qualification.md#benchmarks) |
 | `node tools/benchmarks/xchacha.mjs` | XOR, seal and authenticated open in JavaScript and TypeScript | [XChaCha workloads and samples](../../docs/plan/xchacha-qualification.md#benchmarks) |
 | `python -B -m tools.benchmarks.sponge --output PATH` | 20 algorithms at 64, 4,096 and 65,536 input bytes with a 32-byte result | [Sponge workload and result format](../../docs/plan/sponge-qualification.md#benchmarks) |
+| `python -B -m tools.benchmarks.key_derivation --output PATH` | 20 key derivation profiles at 32, 64 and 1,024 derived output bytes | [KDF workload and result format](../../docs/plan/key-derivation-qualification.md#benchmarks) |
 
 The original Node.js 24.12.0 portfolio benchmark calls the JavaScript and TypeScript APIs and uses the
 corresponding direct Node OpenSSL operation when the runtime exposes it.

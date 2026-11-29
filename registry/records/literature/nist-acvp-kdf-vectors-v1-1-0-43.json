@@ -47,7 +47,6 @@
   "errata_urls": [],
   "citation_refs": [
     "abc:standard:nist-sp-800-108r1-upd1",
-    "abc:standard:nist-sp-800-56cr2",
-    "abc:literature:rfc-8418"
+    "abc:standard:nist-sp-800-56cr2"
   ]
 }

@@ -24,13 +24,14 @@
   "sections": [
     "Section 4.1 (counter mode)",
     "Section 4.4 (KMAC)",
-    "Section 5.1 (input encoding)"
+    "Input Data Encoding under Security Considerations"
   ],
   "errata_urls": [
     "https://csrc.nist.gov/pubs/sp/800/108/r1/upd1/final"
   ],
   "citation_refs": [
-    "abc:standard:nist-sp-800-185-2016"
+    "abc:standard:nist-sp-800-185-2016",
+    "abc:standard:nist-sp-800-56cr2"
   ],
   "doi": "10.6028/NIST.SP.800-108r1-upd1"
 }

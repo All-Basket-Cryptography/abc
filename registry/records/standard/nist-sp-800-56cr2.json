@@ -29,8 +29,6 @@
   "errata_urls": [
     "https://csrc.nist.gov/pubs/sp/800/56/c/r2/final"
   ],
-  "citation_refs": [
-    "abc:standard:nist-sp-800-108r1-upd1"
-  ],
+  "citation_refs": [],
   "doi": "10.6028/NIST.SP.800-56Cr2"
 }
