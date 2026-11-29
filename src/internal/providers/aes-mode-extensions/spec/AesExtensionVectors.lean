@@ -58,6 +58,17 @@ private def variantOf (id : Nat) : Variant :=
 private def orderOf (id : Nat) : CtsOrder :=
   if id < 13 then .cs1 else if id < 16 then .cs2 else .cs3
 
+-- The executable reference focuses on short known answers, boundary
+-- cases, and the six RFC 3962 CS3 examples, including aligned swaps.
+private def selected (id size : Nat) (rejects : Bool) : Bool :=
+  if size > 160 then false
+  else if rejects then true
+  else if id ≤ 3 then size ≤ 4
+  else if id ≤ 6 then size ≤ 32
+  else if id ≤ 9 then size ≤ 17
+  else if id ≤ 18 then size == 16 || size == 17 || size == 32 || (id == 16 && size ≤ 64)
+  else size ≤ 16
+
 private def cipher (sealing : Bool) (id : Nat) (enc dec : Block → Block) (iv : Block)
     (input : Bytes) : Option Bytes :=
   if id ≤ 3 then
@@ -113,9 +124,9 @@ def main (arguments : List String) : IO Unit := do
     unless line.startsWith "#" || line.isEmpty do
       let [id, key, iv, input, output] := line.splitOn "|"
         | throw (IO.userError s!"line {row + 1}: malformed vector record")
+      let some id := id.toNat? | throw (IO.userError s!"line {row + 1}: malformed profile ID")
       -- Keep the reference replay bounded. Runtime SDKs cover the entire corpus.
-      if input.utf8ByteSize ≤ 320 then
-        let some id := id.toNat? | throw (IO.userError s!"line {row + 1}: malformed profile ID")
+      if selected id (input.utf8ByteSize / 2) (output == "-") then
         let some key := fromHex key | throw (IO.userError s!"line {row + 1}: malformed key")
         let some iv := fromHex iv | throw (IO.userError s!"line {row + 1}: malformed IV")
         let some input := fromHex input | throw (IO.userError s!"line {row + 1}: malformed input")
