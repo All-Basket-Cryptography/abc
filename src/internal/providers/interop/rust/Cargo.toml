@@ -1,0 +1,42 @@
+[package]
+name = "abc-interop"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
+
+[workspace]
+members = [
+    "vectors",
+    "../../../../crypto/hash/sha1/impl/rust",
+    "../../../../crypto/hash/sm3/impl/rust",
+    "../../../../crypto/hash/ripemd160/impl/rust",
+    "../../../../crypto/hash/keccak-256/impl/rust",
+    "../../../../crypto/mac/hmac-sha1/impl/rust",
+    "../../../../crypto/mac/hmac-sm3/impl/rust",
+    "../../../../crypto/mac/hmac-ripemd160/impl/rust",
+    "../../../../crypto/mac/hmac-sha224/impl/rust",
+    "../../../../crypto/mac/hmac-sha512-224/impl/rust",
+    "../../../../crypto/mac/hmac-sha512-256/impl/rust",
+    "../../../../crypto/mac/hmac-sha3-224/impl/rust",
+    "../../../../crypto/mac/hmac-sha3-384/impl/rust",
+    "../../../../crypto/otp/hotp-sha1/impl/rust",
+    "../../../../crypto/otp/totp-sha1/impl/rust",
+    "../../../../crypto/otp/totp-sha256/impl/rust",
+    "../../../../crypto/otp/totp-sha512/impl/rust",
+    "../../../../crypto/kdf/pbkdf2-hmac-sha1/impl/rust",
+    "../../../../crypto/kdf/hkdf-sha3-256/impl/rust",
+    "../../../../crypto/kdf/hkdf-sha3-512/impl/rust",
+    "../../../../crypto/kdf/hkdf-sm3/impl/rust",
+]
+
+[dependencies]
+hmac = { version = "=0.12.1", default-features = false }
+pbkdf2 = { version = "=0.12.2", default-features = false, features = ["hmac"] }
+ripemd = { version = "=0.1.3", default-features = false }
+sha1 = { version = "=0.10.6", default-features = false }
+sha2 = { version = "=0.10.9", default-features = false }
+sha3 = { version = "=0.10.9", default-features = false }
+sm3 = { version = "=0.4.2", default-features = false }
+zeroize = { version = "=1.9.2", default-features = false, features = ["alloc"] }

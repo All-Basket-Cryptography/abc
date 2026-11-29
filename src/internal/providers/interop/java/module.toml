@@ -1,0 +1,37 @@
+schema_version = 1
+id = "interop-java"
+owner = "java"
+owned_paths = [
+    "src/internal/providers/interop/java",
+    "src/crypto/hash/sha1/impl/java",
+    "src/crypto/hash/sm3/impl/java",
+    "src/crypto/hash/ripemd160/impl/java",
+    "src/crypto/hash/keccak-256/impl/java",
+    "src/crypto/mac/hmac-sha1/impl/java",
+    "src/crypto/mac/hmac-sm3/impl/java",
+    "src/crypto/mac/hmac-ripemd160/impl/java",
+    "src/crypto/mac/hmac-sha224/impl/java",
+    "src/crypto/mac/hmac-sha512-224/impl/java",
+    "src/crypto/mac/hmac-sha512-256/impl/java",
+    "src/crypto/mac/hmac-sha3-224/impl/java",
+    "src/crypto/mac/hmac-sha3-384/impl/java",
+    "src/crypto/otp/hotp-sha1/impl/java",
+    "src/crypto/otp/totp-sha1/impl/java",
+    "src/crypto/otp/totp-sha256/impl/java",
+    "src/crypto/otp/totp-sha512/impl/java",
+    "src/crypto/kdf/pbkdf2-hmac-sha1/impl/java",
+    "src/crypto/kdf/hkdf-sha3-256/impl/java",
+    "src/crypto/kdf/hkdf-sha3-512/impl/java",
+    "src/crypto/kdf/hkdf-sm3/impl/java",
+]
+shared_inputs = [
+    "src/internal/providers/interop/vectors.txt",
+    "src/internal/providers/profile_sources.py",
+]
+
+[tasks.conformance]
+kind = "test"
+command = ["python", "-B", "src/internal/providers/interop/java/check.py", "--language", "java"]
+tools = ["python", "java", "javac", "jar"]
+timeout_seconds = 240
+target = "jvm-jdk17"

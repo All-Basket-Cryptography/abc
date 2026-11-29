@@ -1,0 +1,26 @@
+schema_version = 1
+id = "interop"
+owner = "integration"
+owned_paths = [
+    "src/internal/providers/interop",
+    "src/crypto/hash/sha1",
+    "src/crypto/hash/sm3",
+    "src/crypto/hash/ripemd160",
+    "src/crypto/hash/keccak-256",
+    "src/crypto/mac/hmac-sha1",
+    "src/crypto/mac/hmac-sm3",
+    "src/crypto/mac/hmac-ripemd160",
+    "src/crypto/mac/hmac-sha224",
+    "src/crypto/mac/hmac-sha512-224",
+    "src/crypto/mac/hmac-sha512-256",
+    "src/crypto/mac/hmac-sha3-224",
+    "src/crypto/mac/hmac-sha3-384",
+    "src/crypto/otp/hotp-sha1",
+    "src/crypto/otp/totp-sha1",
+    "src/crypto/otp/totp-sha256",
+    "src/crypto/otp/totp-sha512",
+    "src/crypto/kdf/pbkdf2-hmac-sha1",
+    "src/crypto/kdf/hkdf-sha3-256",
+    "src/crypto/kdf/hkdf-sha3-512",
+    "src/crypto/kdf/hkdf-sm3",
+]

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tests/**/*.cs" />
+    <Compile Include="../../../../crypto/hash/sha1/impl/csharp/Sha1.cs" />
+    <Compile Include="../../../../crypto/hash/sm3/impl/csharp/Sm3.cs" />
+    <Compile Include="../../../../crypto/hash/ripemd160/impl/csharp/Ripemd160.cs" />
+    <Compile Include="../../../../crypto/hash/keccak-256/impl/csharp/Keccak256.cs" />
+    <Compile Include="../../../../crypto/mac/hmac-sha1/impl/csharp/HmacSha1.cs" />
+    <Compile Include="../../../../crypto/mac/hmac-sm3/impl/csharp/HmacSm3.cs" />
+    <Compile Include="../../../../crypto/mac/hmac-ripemd160/impl/csharp/HmacRipemd160.cs" />
+    <Compile Include="../../../../crypto/mac/hmac-sha224/impl/csharp/HmacSha224.cs" />
+    <Compile Include="../../../../crypto/mac/hmac-sha512-224/impl/csharp/HmacSha512224.cs" />
+    <Compile Include="../../../../crypto/mac/hmac-sha512-256/impl/csharp/HmacSha512256.cs" />
+    <Compile Include="../../../../crypto/mac/hmac-sha3-224/impl/csharp/HmacSha3224.cs" />
+    <Compile Include="../../../../crypto/mac/hmac-sha3-384/impl/csharp/HmacSha3384.cs" />
+    <Compile Include="../../../../crypto/otp/hotp-sha1/impl/csharp/HotpSha1.cs" />
+    <Compile Include="../../../../crypto/otp/totp-sha1/impl/csharp/TotpSha1.cs" />
+    <Compile Include="../../../../crypto/otp/totp-sha256/impl/csharp/TotpSha256.cs" />
+    <Compile Include="../../../../crypto/otp/totp-sha512/impl/csharp/TotpSha512.cs" />
+    <Compile Include="../../../../crypto/kdf/pbkdf2-hmac-sha1/impl/csharp/Pbkdf2HmacSha1.cs" />
+    <Compile Include="../../../../crypto/kdf/hkdf-sha3-256/impl/csharp/HkdfSha3256.cs" />
+    <Compile Include="../../../../crypto/kdf/hkdf-sha3-512/impl/csharp/HkdfSha3512.cs" />
+    <Compile Include="../../../../crypto/kdf/hkdf-sm3/impl/csharp/HkdfSm3.cs" />
+    <PackageReference Include="BouncyCastle.Cryptography" Version="[2.7.0]" />
+  </ItemGroup>
+</Project>

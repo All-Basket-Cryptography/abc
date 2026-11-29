@@ -2,7 +2,7 @@
 
 [en](../../../README.md) · [de](../de/README.md) · [es](../es/README.md) · **fr** · [ja](../ja/README.md) · [ko](../ko/README.md) · [pt-BR](../pt-BR/README.md) · [zh-Hans](../zh-Hans/README.md) · [zh-Hant](../zh-Hant/README.md)
 
-All-Basket Cryptography (ABC) est un projet libre consacré à l’implémentation, à la vérification et à la comparaison d’algorithmes cryptographiques. Il propose des points d’entrée pour 106 profils dans 11 langages de programmation. Chaque profil associe un algorithme à un jeu de paramètres pour un usage donné.
+All-Basket Cryptography (ABC) est un projet libre consacré à l’implémentation, à la vérification et à la comparaison d’algorithmes cryptographiques. Il propose des points d’entrée pour 126 profils dans 11 langages de programmation. Chaque profil associe un algorithme à un jeu de paramètres pour un usage donné.
 
 ## Premiers pas
 

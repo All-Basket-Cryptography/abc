@@ -5,6 +5,26 @@ let package = Package(
     name: "AbcCrypto",
     platforms: [.macOS(.v13)],
     products: [
+        .library(name: "AbcSha1", targets: ["AbcSha1"]),
+        .library(name: "AbcSm3", targets: ["AbcSm3"]),
+        .library(name: "AbcRipemd160", targets: ["AbcRipemd160"]),
+        .library(name: "AbcKeccak256", targets: ["AbcKeccak256"]),
+        .library(name: "AbcHmacSha1", targets: ["AbcHmacSha1"]),
+        .library(name: "AbcHmacSm3", targets: ["AbcHmacSm3"]),
+        .library(name: "AbcHmacRipemd160", targets: ["AbcHmacRipemd160"]),
+        .library(name: "AbcHmacSha224", targets: ["AbcHmacSha224"]),
+        .library(name: "AbcHmacSha512224", targets: ["AbcHmacSha512224"]),
+        .library(name: "AbcHmacSha512256", targets: ["AbcHmacSha512256"]),
+        .library(name: "AbcHmacSha3224", targets: ["AbcHmacSha3224"]),
+        .library(name: "AbcHmacSha3384", targets: ["AbcHmacSha3384"]),
+        .library(name: "AbcHotpSha1", targets: ["AbcHotpSha1"]),
+        .library(name: "AbcTotpSha1", targets: ["AbcTotpSha1"]),
+        .library(name: "AbcTotpSha256", targets: ["AbcTotpSha256"]),
+        .library(name: "AbcTotpSha512", targets: ["AbcTotpSha512"]),
+        .library(name: "AbcPbkdf2HmacSha1", targets: ["AbcPbkdf2HmacSha1"]),
+        .library(name: "AbcHkdfSha3256", targets: ["AbcHkdfSha3256"]),
+        .library(name: "AbcHkdfSha3512", targets: ["AbcHkdfSha3512"]),
+        .library(name: "AbcHkdfSm3", targets: ["AbcHkdfSm3"]),
         .library(name: "AbcAes128Cbc", targets: ["AbcAes128Cbc"]),
         .library(name: "AbcAes192Cbc", targets: ["AbcAes192Cbc"]),
         .library(name: "AbcAes256Cbc", targets: ["AbcAes256Cbc"]),
@@ -93,6 +113,7 @@ let package = Package(
         .library(name: "AbcKbkdfKmac256", targets: ["AbcKbkdfKmac256"]),
     ],
     dependencies: [
+        .package(path: "../internal/providers/interop"),
         .package(path: "../internal/providers/aes-modes"),
         .package(path: "../internal/providers/extended"),
         .package(path: "../internal/providers/aes-aead"),
@@ -101,6 +122,66 @@ let package = Package(
         .package(path: "../internal/providers/key-derivation"),
     ],
     targets: [
+        .target(name: "AbcSha1", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "hash/sha1/impl/swift"),
+        .target(name: "AbcSm3", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "hash/sm3/impl/swift"),
+        .target(name: "AbcRipemd160", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "hash/ripemd160/impl/swift"),
+        .target(name: "AbcKeccak256", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "hash/keccak-256/impl/swift"),
+        .target(name: "AbcHmacSha1", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "mac/hmac-sha1/impl/swift"),
+        .target(name: "AbcHmacSm3", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "mac/hmac-sm3/impl/swift"),
+        .target(name: "AbcHmacRipemd160", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "mac/hmac-ripemd160/impl/swift"),
+        .target(name: "AbcHmacSha224", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "mac/hmac-sha224/impl/swift"),
+        .target(name: "AbcHmacSha512224", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "mac/hmac-sha512-224/impl/swift"),
+        .target(name: "AbcHmacSha512256", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "mac/hmac-sha512-256/impl/swift"),
+        .target(name: "AbcHmacSha3224", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "mac/hmac-sha3-224/impl/swift"),
+        .target(name: "AbcHmacSha3384", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "mac/hmac-sha3-384/impl/swift"),
+        .target(name: "AbcHotpSha1", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "otp/hotp-sha1/impl/swift"),
+        .target(name: "AbcTotpSha1", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "otp/totp-sha1/impl/swift"),
+        .target(name: "AbcTotpSha256", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "otp/totp-sha256/impl/swift"),
+        .target(name: "AbcTotpSha512", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "otp/totp-sha512/impl/swift"),
+        .target(name: "AbcPbkdf2HmacSha1", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "kdf/pbkdf2-hmac-sha1/impl/swift"),
+        .target(name: "AbcHkdfSha3256", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "kdf/hkdf-sha3-256/impl/swift"),
+        .target(name: "AbcHkdfSha3512", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "kdf/hkdf-sha3-512/impl/swift"),
+        .target(name: "AbcHkdfSm3", dependencies: [
+            .product(name: "AbcInterop", package: "interop"),
+        ], path: "kdf/hkdf-sm3/impl/swift"),
         .target(name: "AbcAes128Cbc", dependencies: [
             .product(name: "AbcAesModes", package: "aes-modes"),
         ], path: "cipher/aes128-cbc/impl/swift"),
