@@ -35,11 +35,3 @@ hashes, provider JAR hash, and runtime. Use `--profile ID` to select one
 profile. The shared fixture checks bytes and rejection behavior. Provider
 internals and optimized machine-code leakage have separate assurance
 requirements. [Shared vectors](../vectors.txt) · [Java API source](src/org/allbasket/abc/extended/ExtendedCrypto.java)
-
-## 繁體中文
-
-Java 入口使用 JDK 17，摘要、訊息認證與金鑰衍生固定使用 Bouncy Castle
-1.87，AES 使用 SunJCE。API 採位元組陣列。SHAKE128 的輸出長度可為零，
-HKDF 允許空白 salt、info 和輸入材料。AES-GCM 回傳密文接 16 位元組標籤，
-驗證失敗時回傳空的 `Optional`。同一金鑰請為每次加密分配唯一 nonce。
-以本頁命令核對實際類別與供應者的向量相容性。

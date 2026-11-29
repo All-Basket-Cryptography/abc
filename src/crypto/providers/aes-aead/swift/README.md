@@ -12,6 +12,3 @@ Use a unique 12-byte nonce under the same AES key.
 export PKG_CONFIG_PATH="$(brew --prefix openssl@3)/lib/pkgconfig"
 swift run --package-path src/crypto/providers/aes-aead/swift --scratch-path .abc/swift-aes-aead --configuration release abc-aes-aead-kat src/crypto/providers/aes-aead/vectors.txt
 ```
-
-此套件提供四個 Swift AEAD 入口。CCM 在輸入 AAD 前宣告完整資料長度。
-解密只有通過認證後才回傳結果。請依相同金鑰下 nonce 唯一的規則使用。

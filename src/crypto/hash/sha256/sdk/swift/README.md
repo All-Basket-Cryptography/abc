@@ -1,6 +1,6 @@
 # Swift SHA-256 research SDK
 
-[SHA-256 SDKs](../README.md) · [Algorithm guide / 演算法指南](../../README.md)
+[SHA-256 SDKs](../README.md) · [Algorithm guide](../../README.md)
 
 `ABCCrypto` wraps the versioned C ABI. `SHA256.digest` accepts bytes and returns
 a 32-byte digest. `SHA256Stream` owns its native handle and serializes access.

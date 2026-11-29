@@ -1,6 +1,6 @@
 # Native C HMAC-SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
 
 The native C API provides one-shot authentication and a streaming context with repeatable digest snapshots. It implements HMAC using the repository's pinned HACL* C SHA-256 implementation. [RFC 2104 §2](https://www.rfc-editor.org/rfc/rfc2104.html#section-2) · [Native C SHA-256 source and provenance](../../../../hash/sha256/impl/c/README.md)
 

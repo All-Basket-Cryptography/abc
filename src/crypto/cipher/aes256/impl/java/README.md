@@ -1,6 +1,6 @@
 # Java AES-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
 
 The JDK 17 adapter applies AES-256 to one 16-byte block
 with a 32-byte key. `encryptBlock` and `decryptBlock` return caller-owned

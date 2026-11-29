@@ -1,6 +1,6 @@
 # Poly1305 in Go
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
 
 This module implements the RFC 8439 one-time authenticator. `Sum` operates
 on one complete message. `New`, `Update`, and `Finalize` offer incremental

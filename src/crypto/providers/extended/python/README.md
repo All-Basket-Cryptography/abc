@@ -9,5 +9,3 @@ Hashes, HMAC and PBKDF2 use CPython's library backends. HKDF composes the HMAC i
 ```sh
 python -B src/crypto/providers/extended/python/check.py src/crypto/providers/extended/vectors.txt
 ```
-
-請依上層指引安裝固定版本的 Python provider。輸入使用 `bytes`，輸出是獨立位元組，GCM 認證失敗不會提供明文。

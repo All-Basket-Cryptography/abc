@@ -1,6 +1,6 @@
 # Portable C++17 PBKDF2-HMAC-SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
 
 This research core derives fixed-length byte strings using the independent
 C++17 HMAC-SHA-256 core. A positive 32-bit iteration count is required.

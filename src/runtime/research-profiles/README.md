@@ -1,6 +1,6 @@
 # ABC secret-bearing research profiles
 
-[Runtime profiles / 執行階段](../README.md)
+[Runtime profiles](../README.md)
 
 `sealed_message` wraps RustCrypto ChaCha20-Poly1305 0.10.1. It targets transient in-process encryption with associated data. The suite follows RFC 8439 with a 256-bit key, 96-bit nonce, and 128-bit tag. The sealing key comes from the platform RNG and owns its nonce sequence. Only the generating object can seal. Opening handles authenticate ciphertext and associated data with the same key. Each new sealing context uses a fresh key. The native package APIs continue to expose their separately tested SHA-256 capability.
 

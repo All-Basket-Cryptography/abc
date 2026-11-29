@@ -1,6 +1,6 @@
 # Go Keccak-p[1600,24]
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
 
 The shared portable Go core implements all 24 rounds and a 136-byte sponge for
 SHA3-256 and SHAKE256. `Permute` updates 25 unsigned 64-bit lanes in `x + 5*y`

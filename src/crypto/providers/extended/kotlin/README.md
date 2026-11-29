@@ -3,7 +3,7 @@
 [Extended profiles](../README.md) · [Algorithm families](../../../README.md)
 
 Import `org.allbasket.abc.extended.kotlin.ExtendedCrypto` in a Kotlin JVM
-project. This Kotlin implementation uses light-weight Bouncy Castle 1.87
+project and pass byte inputs as `ByteArray`. The implementation uses Bouncy Castle 1.87
 digest, MAC and KDF operations and the JDK 17 SunJCE AES implementation.
 The separately compiled Kotlin consumer exercises the Kotlin API directly.
 Use the [pinned JVM provider JAR](../../../kdf/argon2id/impl/java/bcprov.toml)
@@ -30,10 +30,3 @@ python -B src/crypto/providers/extended/java/check.py --language kotlin
 Use `--profile ID` to focus one profile. The receipt records exact provider,
 fixture, Kotlin source, and consumer digests. Runtime comparisons cover the
 published cases and input checks. [Kotlin source](src/ExtendedCrypto.kt) · [Shared vectors](../vectors.txt)
-
-## 繁體中文
-
-Kotlin 原生入口使用 `ByteArray`。摘要、HMAC、HKDF 與 PBKDF2 委派給固定版
-Bouncy Castle，AES-128、AES-192 與 AES-128-GCM 使用 SunJCE。AES-GCM 驗證失敗
-時回傳 `null`，請採用每把金鑰下唯一的 nonce。測試分別編譯 Kotlin 程式庫與
-Kotlin 消費端；回執附上工具及來源雜湊。

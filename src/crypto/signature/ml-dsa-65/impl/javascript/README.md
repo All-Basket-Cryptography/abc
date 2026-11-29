@@ -1,6 +1,6 @@
 # Pure deterministic ML-DSA-65 in JavaScript
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
 
 The per-profile entry point is [`ml_dsa_65.mjs`](ml_dsa_65.mjs). The adapter calls the pinned Noble source package. Runtime tests run on Node.js.
 

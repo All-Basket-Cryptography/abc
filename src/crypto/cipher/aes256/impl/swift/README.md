@@ -1,6 +1,6 @@
 # AES-256 in Swift
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
 
 `AbcAes256Swift` provides a single-block transform with a 32-byte
 key and a 16-byte block. `Aes256.encryptBlock` and `decryptBlock`

@@ -1,6 +1,6 @@
 # AES-256 in JavaScript
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
 
 `new Aes256(key)` consumes a 32-byte key and owns the expanded round schedule.
 `encrypt(block)` and `decrypt(block)` return new 16-byte arrays. They take

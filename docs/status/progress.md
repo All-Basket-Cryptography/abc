@@ -1,8 +1,11 @@
 # ABC project progress
 
-The [repository audit](repository-audit.md) records the handoff integrity check, original Git state, and scope. The archived [40-task backlog](../plan/abc/TASKS.json) and [current status overlay](tasks.json) preserve the full scope and prerequisites. Run `python -m tools.abc_cli status` for the combined board or `python -m tools.abc_cli docs build` for the static explorer. [Draft PR #1 qualification](pr-1-qualification.md) records the latest scope and hosted checks.
+The [current task status](tasks.json) is overlaid on the archived [40-task backlog](../plan/abc/TASKS.json). Run `python -m tools.abc_cli status` for the combined board or `python -m tools.abc_cli docs build` for the static explorer. The [repository audit](repository-audit.md) and [PR #1 qualification](pr-1-qualification.md) record the starting point and first hosted checks.
 
-## Latest reviewed baseline and candidate evidence
+## Main and candidate evidence
+
+- Main revision `e665b88` added AES-192-GCM and AES-128/192/256-CCM. The baseline and Lean checks passed. Windows bounded-add fuzz passed 10,000 inputs, and the SHA-256 differential fuzz passed 1,076,077 inputs after a Windows toolchain startup retry. [PR #6](https://github.com/All-Basket-Cryptography/abc/pull/6) · [Main assurance](https://github.com/All-Basket-Cryptography/abc/actions/runs/46245336464)
+- Candidate `71a3af2` verified XChaCha20 and XChaCha20-Poly1305 against 118 shared cases in each of 11 languages. Its Lean reference-model run passed 21 theorems and three negative controls. [Qualification and benchmark report](../plan/xchacha-qualification.md) · [Swift run](https://github.com/All-Basket-Cryptography/abc/actions/runs/46248011374)
 
 - Main revision `627b4f8` includes the source-derived PBKDF2 and scrypt
   compositions. The main native and Lean workflow passed, including 10,000
@@ -46,7 +49,7 @@ The [repository audit](repository-audit.md) records the handoff integrity check,
 
 ## Remaining acceptance
 
-- M0 has a passing pinned Rust-to-Lean bounded probe. M1 candidate fixtures and the same-revision planner, worker and receipt rehearsal passed on GitHub. The hosted required gate awaits an independently reviewed Git baseline. [CI baseline procedure](../../.github/README.md#first-baseline)
+- M0 has a passing pinned Rust-to-Lean bounded probe. M1 candidate fixtures and the same-revision planner, worker and receipt rehearsal passed on GitHub. The hosted required gate awaits an independently reviewed Git baseline. [CI baseline procedure](../architecture/ci.md#first-baseline)
 - M2 has checked Rust SHA-256, HMAC-SHA-256, HKDF-SHA-256 and SHA3-256 implementation refinements and browser WASM coverage. Independent review remains open. [Formal evidence](formal-and-fuzz.md) · [Portfolio proof scopes](../plan/portfolio-verification.md)
 - M3 through M5 have local research packages, a Rust/npm research replay path, and initial governance and upstream tooling. Production approval, broader platform evidence, previous-version compatibility, and backlog expansion remain open. The [acceptance review](acceptance.md) records each check.
 

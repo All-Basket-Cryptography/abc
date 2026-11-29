@@ -1,12 +1,26 @@
-# Documentation languages
+# Languages and translations
 
-[Documentation index](../README.md) · [English project home](../../README.md)
+[Documentation](../README.md)
 
-| Language | Entry point |
+| Language code | Project overview |
 | --- | --- |
-| English | [Project overview](../../README.md) and [documentation](../README.md) |
-| 繁體中文 | [專案與技術文件](zh-Hant/README.md) |
+| [en](../../README.md) | English |
+| [de](de/README.md) | Deutsch |
+| [es](es/README.md) | Español |
+| [fr](fr/README.md) | Français |
+| [ja](ja/README.md) | 日本語 |
+| [ko](ko/README.md) | 한국어 |
+| [pt-BR](pt-BR/README.md) | Português do Brasil |
+| [zh-Hans](zh-Hans/README.md) | 简体中文 |
+| [zh-Hant](zh-Hant/README.md) | 繁體中文 |
 
-The shared algorithm guides and project policies carry English and Traditional Chinese sections. Language-specific builds, code examples, and evidence use shared source identifiers to keep them comparable. The [contribution guide](../../CONTRIBUTING.md) covers translation updates.
+Each translation covers the project overview and links to the same technical documentation and evidence. The repository home and technical documentation are maintained in English. [English documentation](../README.md)
 
-兩個語言入口共用程式碼、SDK、規格、文獻和驗證紀錄。同一演算法的雙語指南位於演算法目錄。補充或修正翻譯時，請同時核對來源版本與證據範圍。 [貢獻指引](../../CONTRIBUTING.md)
+## Maintain a translation
+
+- Use the [English README](../../README.md) as the source and preserve the documented profile scope, security status, and technical references.
+- Name the locale directory with its [BCP 47 language tag](https://www.rfc-editor.org/info/bcp47), using the conventional casing shown above. Use that exact tag as the visible text of links in the language selector.
+- Keep translated prose in its locale directory. Retain source identifiers, file paths, command names, and protocol names when their exact spelling matters.
+- Add a new translation to this table and update the language selectors. Check relative links from the translated page and update affected locales when coverage or release status changes.
+
+See the [contribution guide](../../.github/CONTRIBUTING.md) for the project workflow.

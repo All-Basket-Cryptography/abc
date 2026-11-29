@@ -1,6 +1,6 @@
 # Portable C++17 SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
 
 `sha256.cpp` implements FIPS 180-4 directly using unsigned 32-bit words and
 big-endian byte encoding. The C++17 API provides `Hasher::update`, a

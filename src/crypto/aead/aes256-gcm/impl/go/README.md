@@ -1,6 +1,6 @@
 # AES-256-GCM in Go
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
 
 This native module composes the ABC Go AES-256 core, a counter stream
 and a fixed-iteration GHASH multiplier. It fixes the nonce to 96 bits

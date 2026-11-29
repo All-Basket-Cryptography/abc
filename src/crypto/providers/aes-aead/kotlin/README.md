@@ -29,11 +29,3 @@ python -B src/crypto/providers/aes-aead/java/check.py --language kotlin
 The runner compiles distinct Kotlin library and consumer JARs, then
 executes the shared vectors and validation cases through the native Kotlin API.
 [Kotlin source](src/AesAead.kt) · [Shared vectors](../vectors.txt)
-
-## 繁體中文
-
-Kotlin JVM 的公開方法接收 `ByteArray`，可選 AES-192-GCM 與三種
-AES-CCM 金鑰長度。SunJCE 處理 GCM，Bouncy Castle 1.87 處理 CCM。
-輸出為密文接完整 16 位元組標籤。認證失敗回傳 `null`。每把金鑰
-的每次加密都須有唯一的 12 位元組 nonce。測試以固定 JVM 工具鏈
-分開編譯 Kotlin 程式庫及消費端，重跑向量和輸入邊界。

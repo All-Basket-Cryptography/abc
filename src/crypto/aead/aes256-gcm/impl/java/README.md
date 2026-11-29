@@ -1,6 +1,6 @@
 # Java AES-256-GCM
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
 
 The JDK 17 adapter uses 32-byte keys, 12-byte nonces, and
 16-byte detached tags. Use a unique nonce for every encryption under a

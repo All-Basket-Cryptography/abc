@@ -1,11 +1,14 @@
-# Source tree
+# Source guide
 
-[Project home](../README.md) · [繁體中文入口](../docs/i18n/zh-Hant/README.md)
+[Project home](../README.md) · [Documentation](../docs/README.md) · [Translations](../docs/i18n/README.md)
 
-- [Cryptographic algorithms](crypto/README.md) group source code by purpose, then by algorithm. Each footprint links its shared specification, implementations, and package entry points if available.
-- [Shared Lean definitions](lean/README.md) contain common encodings and checks used by several specifications.
-- [Runtime research profiles](runtime/README.md) exercise application entry points using existing cores.
+| Directory | What to look for |
+| --- | --- |
+| [`crypto/`](crypto/README.md) | Algorithms by family, specifications, APIs, and independently packaged research bindings where available. |
+| [`lean/`](lean/README.md) | Shared Lean definitions and specification replay commands. |
+| [`runtime/`](runtime/README.md) | Application-level research profiles that compose existing algorithm implementations. |
 
-A language leaf owns its API, build, tests, provider choice, and target evidence. Shared specifications record applicability separately from those leaf details. [Language index](../docs/guides/languages.md) · [Assurance policy](../docs/security/trust-and-source-policy.md)
-
-原始碼依用途、演算法、語言查找。跨語言的規格與證明集中在對應演算法，共用 Lean 元件和應用入口各有獨立指南。
+For an implementation in a particular language, follow the language index to
+its API, build prerequisites, provider and test command. The algorithm's
+specification identifies what the verification covers and where to find the
+evidence. [Language index](../docs/guides/languages.md) · [Assurance policy](../docs/security/trust-and-source-policy.md)

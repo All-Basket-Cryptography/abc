@@ -1,6 +1,6 @@
 # Go deterministic ECDSA P-256 with SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
 
 This native Go research SDK uses the Go 1.24.9 standard-library ECDSA,
 P-256 and SHA-256 core. It accepts a 32-byte big-endian private scalar

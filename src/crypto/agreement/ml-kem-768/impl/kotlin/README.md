@@ -1,6 +1,6 @@
 # Kotlin ML-KEM-768
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
 
 The SDK imports a 64-byte private `d || z` seed, returns a 1,184-byte
 encapsulation key, and produces 1,088-byte ciphertexts and 32-byte

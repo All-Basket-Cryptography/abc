@@ -8,4 +8,5 @@ Import `xor`, `seal`, or `open` from [`core.mjs`](core.mjs) in Node.js. Inputs a
 node src/crypto/providers/xchacha/check-ecmascript.mjs javascript src/crypto/providers/xchacha/vectors.txt
 ```
 
-在 Node.js 使用 `Uint8Array` 傳入資料。兩種方案各自提供介面，`open` 在認證失敗時回傳 `null`。上方驗證指令也會檢查非零起點的陣列檢視、已移轉緩衝區和計數器範圍。
+The checker also tests array views with a nonzero offset, detached buffers
+and invalid counter values.

@@ -19,6 +19,4 @@ python -m tools.abc_cli release prepare --profile research --output dist/researc
 python -m tools.abc_cli release verify --manifest dist/research/release-set.json
 ```
 
-The manifest, SBOM and provenance record the exact artifact bytes and inputs. Before distributing a new artifact, check its Apache-2.0 and applicable third-party notices, dependencies, interoperability and approval record. [Acceptance record](../../docs/status/acceptance.md) · [Licensing and attribution](../../docs/governance/licensing.md) · [Trust policy](../../docs/security/trust-and-source-policy.md)
-
-此處產生與重現研究用套件。準備對外發行時，另行核對成品、授權、來源聲明、乾淨環境安裝與發行審查。
+The manifest, software bill of materials (SBOM), and provenance record the exact artifact bytes and inputs. Before distributing a new artifact, confirm its provenance, Apache-2.0 license and applicable third-party notices, dependencies, interoperability, installation in a clean consumer project, and approval record. [Acceptance record](../../docs/status/acceptance.md) · [Licensing and attribution](../../docs/governance/licensing.md) · [Trust policy](../../docs/security/trust-and-source-policy.md)

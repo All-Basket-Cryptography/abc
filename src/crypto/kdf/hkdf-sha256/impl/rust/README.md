@@ -1,6 +1,6 @@
 # HKDF-SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#rust)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#rust)
 
 Research key derivation over the ABC HMAC-SHA-256 implementation. Call `derive`
 for extract and expand in one step, or use `extract` and `Prk::expand` for

@@ -1,6 +1,6 @@
 # X25519
 
-[Key establishment](../README.md) · [Language SDKs](impl/README.md) · [Specification and proof](spec/README.md) · [繁體中文](#繁體中文)
+[Key establishment](../README.md) · [Language implementations](impl/README.md) · [Specification and proof](spec/README.md)
 
 X25519 applies scalar multiplication on Curve25519's Montgomery
 u-coordinate over the prime field with modulus `2^255 - 19`. RFC
@@ -46,18 +46,3 @@ curves 2.4.0 measured 65.0 µs median for the ABC OpenSSL-backed
 shared-secret operation, including key import, and 798.1 µs for the
 Noble comparator. The sample records warmup, batches and variability.
 [Curves benchmark and reproduction](../../../../docs/plan/remaining-profiles-evidence.md#reproducible-performance-sample) · [Benchmark methodology](../../../../tools/benchmarks/README.md)
-
-## 繁體中文
-
-X25519 在模數 `2^255 - 19` 的質數域上執行 Montgomery u 座標純量乘法。
-RFC 7748 定義小端序編碼、私鑰純量遮罩、公開值最高位清除及等價編碼
-的處理。ABC 金鑰協議接受雙方的 32 位元組資料，並拒絕全零共享結果。
-
-使用方法是以密碼學安全的亂數來源取得私密材料，由協定驗證對端並將
-公開值及交握記錄依規範綁入 KDF。其公鑰精簡，適合規定 X25519 的
-傳統交握，後量子遷移採用協定指定的封裝機制或混合方案。上述測量包含
-金鑰匯入成本，適合比較特定 Node 路徑。
-
-[規格與證明](spec/README.md) 涵蓋進位、正規化、輸入別名和反元素指數，
-測試包含 RFC Alice/Bob 與低階點拒絕案例。後續工作包括 Rust 欄位與
-完整梯形運算的原始碼精化、各語言對應，以及原生計時與金鑰清除。

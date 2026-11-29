@@ -15,11 +15,14 @@ associated data. It must allocate a unique nonce for every seal under the same k
 | [AES-192-CCM](../../aead/aes192-ccm/README.md) | 24 | 2²⁴−1 bytes | [NIST SP 800-38C](https://csrc.nist.gov/pubs/sp/800/38/c/upd1/final) |
 | [AES-256-CCM](../../aead/aes256-ccm/README.md) | 32 | 2²⁴−1 bytes | [NIST SP 800-38C](https://csrc.nist.gov/pubs/sp/800/38/c/upd1/final) |
 
-The CCM bound follows the three-byte length field implied by the nonce width.
+The CCM limit of 16,777,215 bytes follows the three-byte length field implied
+by the nonce width.
 The GCM bound follows the common signed-length provider boundary for the whole
 packet. The AAD length fits a signed 32-bit value. Deployments should set a
 smaller resource budget and enforce their protocol's per-key limits.
 [FIPS 197](https://csrc.nist.gov/pubs/fips/197/final) · [RFC 3610](https://www.rfc-editor.org/rfc/rfc3610.html)
+
+The 11 language guides show the public API and provider used in each case.
 
 | Language | Provider |
 | --- | --- |
@@ -44,10 +47,3 @@ block boundaries, changes to the tag, AAD and nonce. The separate
 python -B -m tools.compatibility.portfolio.aes_aead --inventory
 python -B -m tools.compatibility.portfolio.aes_aead --output (Join-Path $env:ABC_ARTIFACT_DIR 'aes-aead-replay')
 ```
-
-## 繁體中文
-
-本批提供 AES-192-GCM 與三種金鑰長度的 AES-CCM。封包由密文和完整
-16 位元組標籤組成。同一金鑰下，每次加密都要使用唯一的 12 位元組 nonce。
-驗證失敗時不交付明文。CCM 的明文上限為 16,777,215 位元組，實際服務
-可採更小的資源上限。上表連至 11 種語言入口、標準、可重跑測試和證明。

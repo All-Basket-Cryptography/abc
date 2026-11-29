@@ -1,6 +1,6 @@
 # ABC SHA-256 for .NET
 
-[SHA-256 SDKs](../README.md) · [Algorithm guide / 演算法指南](../../README.md)
+[SHA-256 SDKs](../README.md) · [Algorithm guide](../../README.md)
 
 `Abc.Cryptography.Research` is a .NET 10 Windows x64 research package. Its native library is packaged as the `win-x64` runtime asset. It checks the C ABI version when initialized and exposes the actual provider identity. Bytes are read synchronously through `ReadOnlySpan<byte>`.
 

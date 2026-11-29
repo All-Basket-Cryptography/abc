@@ -1,6 +1,6 @@
 # Portable Rust ChaCha20-Poly1305 source verification
 
-[Tool index / 工具索引](../README.md)
+[Verification tools](../README.md)
 
 The pinned Charon replay starts at `seal_in_place` and `open_in_place` and
 checks their private authentication, padding, length and error-mapping paths.

@@ -13,7 +13,3 @@ cargo +1.92.0 run --release --locked --offline --manifest-path src/crypto/provid
 ```
 
 Allocate a unique nonce per key and use distinct keys for raw and authenticated protocols. XChaCha20-Poly1305 authenticates the associated data and the ciphertext together. Both profiles use the HChaCha20 derivation from the expired [IRTF XChaCha Internet-Draft, §§2.1–2.3](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha-03#section-2) with the underlying primitives specified in [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439).
-
-## 繁體中文
-
-Rust API 使用 32 位元組金鑰及 24 位元組 nonce。`xor` 從呼叫者指定的 32 位元計數器開始處理位元流，適合明確要求原始位元流的協定。`seal` 回傳密文及 16 位元組標籤，`open` 在完整標籤通過後才回傳明文。原始位元流與認證加密應使用不同金鑰，每個金鑰下的 nonce 只能分配一次。Rust 邊界測試涵蓋 HChaCha20 公開向量、最後一個計數器及單次呼叫的長度上限。

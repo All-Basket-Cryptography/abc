@@ -1,6 +1,6 @@
 # Portable Rust PBKDF2-HMAC-SHA-256 source verification
 
-[Tool index / 工具索引](../README.md)
+[Verification tools](../README.md)
 
 The pinned Charon extraction starts at `derive` with the workspace lockfile
 and the HMAC dependency's `prepared-key` feature. The symbolic verifier

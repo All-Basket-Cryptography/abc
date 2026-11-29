@@ -1,6 +1,6 @@
 # HKDF-SHA-256 in Python
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
 
 `extract`, `expand` and `derive` implement RFC 5869 using ABC's Python
 HMAC-SHA-256. Extract returns a 32-byte PRK. An omitted salt is expressed as

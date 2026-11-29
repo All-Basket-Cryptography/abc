@@ -14,5 +14,3 @@
 | [Repository and upstream history](repository-audit.md) | Baseline state, [dependency graph](graph.md), and [upstream drill](upstream-maintenance-drill.md). |
 
 Evidence records are snapshots. Read the date, exact input revisions or hashes, scope, and execution domain before reusing a result. [Research reproducibility](../guides/reproducibility.md)
-
-驗證、效能和套件紀錄各有自己的版本、輸入雜湊與平台。引用或比較時請保留原始證據位置。

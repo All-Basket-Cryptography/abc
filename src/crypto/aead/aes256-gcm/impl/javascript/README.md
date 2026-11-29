@@ -1,6 +1,6 @@
 # AES-256-GCM in JavaScript
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
 
 `seal(key, nonce, aad, plaintext)` returns a new ciphertext and 16-byte
 tag. `open(key, nonce, aad, ciphertext, tag)` authenticates the exact input

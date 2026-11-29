@@ -1,6 +1,6 @@
 # X25519 in TypeScript
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
 
 The per-profile entry point is [`x25519.mts`](x25519.mts). The adapter delegates the cryptographic primitive to Node's linked OpenSSL.
 

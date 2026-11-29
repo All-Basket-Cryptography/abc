@@ -1,6 +1,6 @@
 # ABC C SDK research ABI v1
 
-[SHA-256 SDKs](../README.md) · [Algorithm guide / 演算法指南](../../README.md)
+[SHA-256 SDKs](../README.md) · [Algorithm guide](../../README.md)
 
 `abc_abi_version()` returns `0x00010000`, with major in the upper 16 bits and
 minor in the lower 16. `abc_status` is `int32_t`. `ABC_OK` is zero. The header

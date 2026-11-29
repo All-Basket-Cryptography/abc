@@ -1,6 +1,6 @@
 # C11 AES-256 with AES-NI
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
 
 Compile `abc_aes256_c.c` with a C11 compiler and include
 `abc_aes256_c.h`. The x86-64 core uses the processor's AES round and

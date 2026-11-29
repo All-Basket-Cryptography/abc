@@ -1,6 +1,6 @@
 # PBKDF2-HMAC-SHA-256 in TypeScript
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
 
 `derive(password, salt, iterations, length)` implements RFC 8018 PBKDF2 with
 ABC's TypeScript HMAC-SHA-256. It accepts byte buffers and requires a positive

@@ -1,6 +1,6 @@
 # HKDF-SHA-256
 
-[Key derivation](../README.md) · [Implementations by language](impl/README.md) · [Specification and verification](spec/README.md) · [繁體中文](#繁體中文)
+[Key derivation](../README.md) · [Implementations by language](impl/README.md) · [Specification and verification](spec/README.md)
 
 ## Construction and application
 
@@ -17,13 +17,3 @@ Lean checks the extracted portable Rust `extract`, `expand`, `derive`, and the p
 ## Benchmark
 
 A paired prepared-HMAC comparison on Windows x64, Intel Core i7-12700K and Node 24.12.0 used 128-byte HKDF outputs. The JavaScript median moved from 27.88 to 14.92 µs and the TypeScript median from 34.51 to 21.36 µs. The runner checks bytes against direct Node OpenSSL and records 11 alternating samples, source fingerprints and the fixture. Reproduce the same fixture to compare revisions. [Raw paired data](../../../../docs/status/hmac-prepared-ecmascript-benchmark.json) · [Reproduction](../../../../tools/benchmarks/README.md#paired-sha-256-and-hmac-key-state-measurements) · [Portfolio evidence](../../../../docs/plan/portfolio-verification.md)
-
-## 繁體中文
-
-HKDF-SHA-256 透過 HMAC 先擷取、再擴展。擷取以鹽值和輸入金鑰材料產生 32 位元組 PRK，省略鹽值等同使用 32 個零位元組。擴展以 PRK 作為 HMAC 金鑰，輸入前一區塊、用途資訊 `info` 和單一位元組計數器。最多產生 255 個區塊（8,160 位元組），可要求零長度輸出。 [RFC 5869 §2](https://www.rfc-editor.org/rfc/rfc5869.html#section-2) · [HMAC-SHA-256](../../mac/hmac-sha256/README.md)
-
-適用於從具備足夠熵的秘密或金鑰交換結果衍生多把子金鑰。多種用途應使用清楚定義且不會混淆的 `info`，輸入編碼、鹽值與標籤依協定指定。例如 TLS 1.3 定義了自己的標籤擴展。HKDF 缺少提高猜測成本的機制，使用者密碼應採[密碼 KDF](../README.md#繁體中文)。 [TLS 1.3 金鑰排程](https://www.rfc-editor.org/rfc/rfc8446.html#section-7.1)
-
-Rust 提供單次 `derive`，也能分開呼叫 `extract` 和 `Prk::expand`。呼叫端提供輸出緩衝區。Lean 驗證了擷取的 Rust API、255 個區塊的計數器與截斷，並證明錯誤時保留原輸出。尚待研究的範圍包括其他語言來源對應、編譯後的時序與金鑰清除。 [11 種語言](impl/README.md) · [形式證明與重跑](spec/README.md#checked-refinement) · [安全性分析論文](https://eprint.iacr.org/2010/264)
-
-Windows x64 的配對樣本以 128 位元組輸出測得 JavaScript 中位數由 27.88 降至 14.92 µs，TypeScript 由 34.51 降至 21.36 µs。結果反映該版本、平台和測試負載。 [原始樣本](../../../../docs/status/hmac-prepared-ecmascript-benchmark.json) · [重跑](../../../../tools/benchmarks/README.md#paired-sha-256-and-hmac-key-state-measurements)

@@ -1,6 +1,6 @@
 # Strict Ed25519 for C11
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
 
 Compile `abc_ed25519_c.c` with the OpenSSL development headers
 and link libcrypto. The API takes a 32-byte seed, derives a 32-byte

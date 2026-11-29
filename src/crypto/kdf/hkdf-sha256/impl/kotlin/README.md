@@ -1,6 +1,6 @@
 # Kotlin HKDF-SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
 
 `org.allbasket.abc.kdf.hkdfsha256.kotlin.HkdfSha256` implements extract,
 expand and derive using the portable Kotlin HMAC and SHA-256 cores.

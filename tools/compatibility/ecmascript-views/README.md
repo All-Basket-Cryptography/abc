@@ -1,6 +1,6 @@
 # ECMAScript byte-view qualification
 
-[Tool index / 工具索引](../README.md)
+[Compatibility tools](../README.md)
 
 The suite exercises the 20 portfolio profiles from their normal JavaScript
 and TypeScript entry points. For each tested byte argument, the suite

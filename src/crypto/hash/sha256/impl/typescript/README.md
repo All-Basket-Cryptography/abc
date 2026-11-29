@@ -1,6 +1,6 @@
 # Portable TypeScript SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
 
 `sha256.mts` implements SHA-256 with a reusable 64-word expanded schedule and
 eight scalar working words. The typed `sha256` function and `Sha256`

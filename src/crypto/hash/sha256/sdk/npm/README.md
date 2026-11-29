@@ -1,6 +1,6 @@
 # ABC SHA-256 for JavaScript
 
-[SHA-256 SDKs](../README.md) · [Algorithm guide / 演算法指南](../../README.md)
+[SHA-256 SDKs](../README.md) · [Algorithm guide](../../README.md)
 
 Research package with a Rust/WASM SHA-256 provider and TypeScript declarations. Import `createSha256Provider` and await initialization. Pass `Uint8Array` bytes to `provider.digest` or create a streaming context using `provider.create()`. Finalization closes that context. Call `dispose()` when abandoning a context before finalization.
 

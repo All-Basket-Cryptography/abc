@@ -25,8 +25,3 @@ The Go 1.27.4 Windows amd64 run verified all 112 shared vectors and parameter
 rejection tests with the default Go runtime provider configuration.
 Separate evidence is needed for target timing and source refinement of
 the BLAKE2s compression and language provider path.
-
-Go 入口使用標準函式庫的雜湊、HMAC、KDF 與 AES。BLAKE2s
-另有本地 Go 壓縮核心，涵蓋最後一個完整區塊的處理。AES-GCM
-驗證失敗時回傳錯誤及空結果。重跑可從模組的測試入口選擇完整或
-單一方案。

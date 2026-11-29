@@ -1,6 +1,6 @@
 # HMAC, HKDF and prepared PBKDF2 model checking
 
-[Tool index / 工具索引](../README.md)
+[Verification tools](../README.md)
 
 The checker extracts the portable Rust SHA-256, HMAC-SHA-256, and HKDF-SHA-256 crate models and checks their correspondence to the Lean specifications. The HMAC external modules bind the imported SHA-256 state and operations directly to the checked SHA-256 model. The HKDF external modules bind the HMAC state and operations to the checked HMAC model and map the two HMAC error constructors into HKDF's generated enum.
 

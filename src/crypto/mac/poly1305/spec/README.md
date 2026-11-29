@@ -1,6 +1,6 @@
 # Poly1305
 
-[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+[Algorithm guide](../README.md) · [Implementations](../impl/README.md)
 
 Poly1305 authenticates a byte string using a **one-time** 32-byte key.
 The implementation clamps the first half, absorbs 16-byte blocks with an

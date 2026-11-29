@@ -1,6 +1,6 @@
 # scrypt
 
-[Key derivation](../README.md) · [Implementations by language](impl/README.md) · [Specification and verification](spec/README.md) · [繁體中文](#繁體中文)
+[Key derivation](../README.md) · [Implementations by language](impl/README.md) · [Specification and verification](spec/README.md)
 
 ## Construction and application
 
@@ -17,13 +17,3 @@ The x86-64 portable Rust proof checks the extracted parameter constructor and it
 ## Benchmark and follow-up
 
 The alternating-buffer implementation reduces full-lane copies while retaining the same ROMix table and data-dependent access pattern. Across three paired workloads on Windows x64 with an Intel Core i7-12700K, the recorded median changes ranged from −2.4% to +1.0% for C, C++, JavaScript and TypeScript. Direct OpenSSL was faster than both portable ECMAScript implementations for these workloads. Use the archived samples, version pins and baseline to reproduce the comparison. Further work includes source refinement for other leaves and target-specific study of memory traffic, leakage and workspace lifetime. [Raw samples](../../../../docs/status/scrypt-alternating-benchmark.json) · [Reproduction](../../../../tools/benchmarks/README.md#paired-scrypt-romix-measurements) · [Portfolio evidence](../../../../docs/plan/portfolio-verification.md)
-
-## 繁體中文
-
-scrypt 先以 PBKDF2-HMAC-SHA-256 產生 `p` 條、每條 `128*r` 位元組的通道。ROMix 第一輪以 BlockMix 建表，第二輪根據目前狀態選取先前的表列再混合。BlockMix 使用 Salsa20/8 核心。最後將處理後的通道交給第二次 PBKDF2，產生指定長度的金鑰。兩次 PBKDF2 均只跑一次迭代，主要成本在 ROMix。 [RFC 7914 §§2–6](https://www.rfc-editor.org/rfc/rfc7914.html#section-2) · [PBKDF2 方案](../pbkdf2-hmac-sha256/README.md#繁體中文)
-
-適用於指定 scrypt 的密碼紀錄或加密容器。互通時保存 `N`、`r`、`p`、鹽值和輸出長度。為新紀錄產生獨立隨機鹽值，並在接受外部參數前限制記憶體、運算和併發成本。ROMix 增加猜測所需的記憶體，並使用資料相依的查表。可攜式 Rust 接受呼叫端提供的輸出和工作區，基本配置為 `128*r*(p+N+1)` 位元組，容量須通過整數與切片檢查。 [11 種語言與記憶體合約](impl/README.md) · [原始論文](https://www.tarsnap.com/scrypt/scrypt.pdf)
-
-Lean 已將 x86-64 Rust 的參數建構、Salsa20/8、BlockMix、ROMix 和兩次實際 PBKDF2 呼叫接到 RFC 模型。專案重跑 RFC 向量與 144 筆 OpenSSL 差分案例。後續仍需驗證供應者失敗時的副作用、工作區清除和平台洩漏。 [證明與測試](spec/README.md)
-
-在 Windows x64 的三種配對工作負載中，交替緩衝區更新讓 C、C++、JavaScript 和 TypeScript 的各組中位延遲變化介於 −2.4% 和 +1.0%。實際流量與延遲需以所選平台和成本組合量測。 [原始資料](../../../../docs/status/scrypt-alternating-benchmark.json) · [重跑](../../../../tools/benchmarks/README.md#paired-scrypt-romix-measurements)

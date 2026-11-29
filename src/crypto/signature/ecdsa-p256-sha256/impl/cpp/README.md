@@ -1,6 +1,6 @@
 # Deterministic ECDSA P-256/SHA-256 in C++17
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
 
 The typed C++ API in `ecdsa_p256_sha256.hpp` calls the ABC C
 RFC 6979 engine and uses the same OpenSSL arithmetic provider. Compile

@@ -33,14 +33,3 @@ python -B src/crypto/providers/aes-aead/c/check.py --language c --ubsan
 The C source checks input dimensions and OpenSSL's return values. Compiled
 provider side-channel evidence and platform-specific assurance must be
 evaluated separately.
-
-## 繁體中文
-
-C11 ABI 透過 OpenSSL EVP 提供 AES-192-GCM 和三種 AES-CCM 金鑰長度。
-封包由密文接上 16 位元組標籤，nonce 固定為 12 位元組，並由呼叫端
-保證同一把金鑰下每次加密使用不同 nonce。CCM 明文上限是 16,777,215
-位元組，GCM 與 AAD 還受單次呼叫的整數長度限制。
-
-解密先在暫存緩衝區處理，認證通過後才複製到呼叫端。失敗回傳獨立的
-認證錯誤，測試也會核對失敗時輸出緩衝區未被改寫。Windows 可沿用
-既有的固定版本 OpenSSL 設定，並使用上方的 Clang UBSan 重跑。

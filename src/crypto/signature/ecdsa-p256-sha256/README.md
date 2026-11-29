@@ -1,6 +1,6 @@
 # Deterministic ECDSA P-256 with SHA-256
 
-[Digital signatures](../README.md) · [Language SDKs](impl/README.md) · [Specification and evidence](spec/README.md) · [繁體中文](#繁體中文)
+[Digital signatures](../README.md) · [Language implementations](impl/README.md) · [Specification and evidence](spec/README.md)
 
 ECDSA signs a hash as a pair of scalars on P-256. This profile hashes
 the message with SHA-256 and uses RFC 6979's deterministic
@@ -41,18 +41,3 @@ portfolio run, verification of a 1,024-byte message including key
 import had medians of 1,559.28 µs for JavaScript, 1,492.16 µs for
 TypeScript and 77.70 µs for direct Node OpenSSL. These are
 verification costs under their recorded API policies. [Raw results](../../../../docs/status/portfolio-benchmark-node24-windows.json) · [Benchmark reproduction](../../../../tools/benchmarks/README.md)
-
-## 繁體中文
-
-此方案以 P-256 搭配 SHA-256，依 RFC 6979 的 HMAC 序列決定簽章純量。
-私鑰是合法範圍內的 32 位元組大端序值，簽章是兩個大端序純量並接
-而成的 64 位元組固定寬度格式。Rust 以 SEC 1 非壓縮格式輸出公鑰，
-驗章接受符合規格的壓縮或非壓縮公鑰。
-
-適合需與 P-256 生態互通的簽章。協定若使用 DER 或要求 low-S，須依
-協定處理這些規則。確定性使測試可重現，安全的私鑰產生及目標平台的
-側通道防護仍須驗證。上述數字是包含匯入的驗章延遲，簽章請另行量測。
-
-[規格與重跑](spec/README.md) 提供 RFC 向量和跨提供者測試，部分語言
-也檢查重試狀態。仍有待完成的研究包括提供者與 API 精化、重試狀態
-的完整對應及編譯後的側通道。

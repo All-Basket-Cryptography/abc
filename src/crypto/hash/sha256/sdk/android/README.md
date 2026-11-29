@@ -1,6 +1,6 @@
 # Android Kotlin SHA-256 research SDK
 
-[SHA-256 SDKs](../README.md) · [Algorithm guide / 演算法指南](../../README.md)
+[SHA-256 SDKs](../README.md) · [Algorithm guide](../../README.md)
 
 The Android archive exposes `org.allbasket.abc.android.Sha256`. It includes
 JNI libraries for `arm64-v8a` and `x86_64` with an Android API 26 minimum.

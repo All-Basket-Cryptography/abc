@@ -1,6 +1,6 @@
 # Native C SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
 
 This implementation builds HACL*'s SHA-256 translation unit from CPython 3.14.2 as a native C library. The small ABC adapter exposes an independent one-shot and streaming API through `abc_sha256_c.h`. The native core has no Rust dependency.
 

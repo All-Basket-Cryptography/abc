@@ -2,7 +2,10 @@
 
 [Provider index](../README.md) · [Algorithms](../../README.md) · [Qualification, standards and benchmarks](../../../../docs/plan/extended-qualification.md) · [Lean contracts](rust/spec/README.md)
 
-This collection adds 20 fixed profiles to the original 20-profile portfolio. Implementations in a language share a provider facade. Each profile has a stable identifier and an algorithm directory with its literature and usage boundaries. Rust additionally exports individual public modules. The Java, Kotlin, C#, Go, Rust and Swift code has separate native language entry points. The C++ adapter shares the C EVP provider, and the JavaScript and TypeScript APIs share Node/OpenSSL lineage.
+This collection contains 20 fixed profiles with APIs in 11 languages. Each
+profile has a stable identifier and an algorithm guide with its literature
+and usage boundaries. The language APIs share provider code where the table
+indicates it. Rust exports each profile as a public module.
 
 | Language | Entry point | Provider |
 | --- | --- | --- |
@@ -37,9 +40,3 @@ python -B -m tools.compatibility.portfolio.extended --languages rust javascript 
 ```
 
 The pinned Lean model checks parameter, encoding, bound and composition properties. The proofs quantify over explicit primitive hypotheses where appropriate. Extracted-provider equivalence, target leakage, provider dispatch, operational nonce assignment and erasure have separate obligations.
-
-## 繁體中文
-
-這批新增 20 個標準方案，按演算法 ID 選用 11 種語言入口。各語言 README 指出實際 provider、套件介面和重跑方法。同一 provider 家族的跨語言結果是互通證據。Go、RustCrypto 與 Bouncy Castle 提供不同來源的交叉比對。
-
-測試包含雜湊區塊邊界、空輸入、最大 HKDF 區塊計數及 GCM 標籤失敗。Lean 已列出各方案的參數和模型性質。要將證據延伸到特定語言或硬體，仍需核對實際 provider 原始碼、編譯後的行為和應用層的金鑰及 nonce 管理。

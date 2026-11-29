@@ -22,7 +22,3 @@ lean -DwarningAsError=true src/crypto/providers/extended/rust/spec/Contracts.lea
 ```
 
 The output enumerates the transitive axioms for the exported claims. The deductive scope is the independent models and the stated provider hypotheses. Compression and permutation semantics, AES round and GHASH correctness, and correspondence with native provider code or compiled backends remain separate obligations.
-
-## 繁體中文
-
-Lean 檢查規格參數、填補長度、區塊索引、KDF 輸出寬度及參數拒絕，涵蓋全部 20 個方案的已列性質。HMAC、HKDF 與 PBKDF2 的定理依指定雜湊或 MAC 寬度為前提。規格模型與原生 provider 的抽取等價、密碼學安全及機器碼側通道需由另外的證據建立。

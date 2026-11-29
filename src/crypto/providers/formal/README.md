@@ -1,6 +1,6 @@
 # Provider input encoding models
 
-[Shared providers / 共用依賴](../README.md)
+[Shared providers](../README.md)
 
 These Lean models describe the byte-level input contracts shared by
 SDKs that import ML-KEM-768 encapsulation keys or X25519 peer

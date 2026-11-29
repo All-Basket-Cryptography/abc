@@ -16,9 +16,3 @@ Each language exposes raw keystream XOR and authenticated encryption separately.
 | [Swift](swift/README.md) | Swift HChaCha20 and the existing Swift ChaCha20 and Poly1305 packages. |
 
 [Common fixture](vectors.txt) contains 118 rows. Each field is hex except the profile, operation, decimal initial counter, and `!` rejection marker. The first four rows bind the archived draft's keystream and combined AEAD known answers. The remaining cases cover 16-byte and 64-byte boundaries, the last 32-bit counter, and modified tags, nonce, associated data and ciphertext.
-
-## 繁體中文
-
-本頁以語言索引共用 XChaCha 實作。串流和認證加密各有介面，兩者皆接受 32 位元組金鑰與 24 位元組 nonce。認證加密的輸出會把 16 位元組標籤附在密文後面，標籤通過驗證才回傳明文。若同一應用同時使用兩種方案，請依用途分開金鑰。
-
-共用向量含草案已知答案、區塊邊界及篡改拒絕案例。各語言頁列出 API、來源與執行方式，完整驗證範圍、效能與文獻見[驗證報告](../../../../docs/plan/xchacha-qualification.md)。

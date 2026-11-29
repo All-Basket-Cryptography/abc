@@ -15,6 +15,3 @@ is copied. JIT, provider memory and target leakage have separate evidence.
 ```sh
 node src/crypto/providers/aes-aead/check-ecmascript.mjs typescript src/crypto/providers/aes-aead/vectors.txt
 ```
-
-使用 Node 的原生 GCM 與 CCM。共用測試包括空明文、變更標籤和
-byte-view 邊界。相同金鑰下不得重複 nonce，認證失敗會回傳 `null`。

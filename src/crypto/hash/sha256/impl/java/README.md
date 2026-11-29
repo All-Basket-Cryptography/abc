@@ -1,6 +1,6 @@
 # Pure Java SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
 
 `org.allbasket.abc.hash.sha256.Sha256` implements the whole-byte SHA-256 algorithm directly in Java. The implementation uses Java word arithmetic, a reusable message schedule, and explicit big-endian input and output. It has no native library or cryptographic-provider dependency. [FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final)
 

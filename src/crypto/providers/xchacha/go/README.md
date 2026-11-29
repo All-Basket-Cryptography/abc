@@ -26,12 +26,3 @@ packet and stream vectors. The module calls portable Go cryptographic cores.
 The timing and throughput of those cores depend on the Go compiler and target.
 
 [XChaCha Internet-Draft](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha-03) · [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439)
-
-## 繁體中文
-
-Go 實作先以 HChaCha20 衍生子金鑰，再重用專案內的純 Go ChaCha20、
-ChaCha20-Poly1305 與 Poly1305。`XOR` 接受明確的 32 位元區塊計數器。
-`Seal` 將 16 位元組標籤附在密文後面，`Open` 先驗證封包與 AAD，
-認證失敗時回傳 `nil, ErrAuthentication`。方案皆使用 32 位元組金鑰和
-24 位元組 nonce；同一金鑰下每則訊息都需要不同 nonce，raw 與 AEAD
-也應分開使用金鑰。測試包含公開 HChaCha20 子金鑰向量和所有共用向量。

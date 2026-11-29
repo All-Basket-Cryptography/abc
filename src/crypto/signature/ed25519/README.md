@@ -1,6 +1,6 @@
 # Pure Ed25519
 
-[Digital signatures](../README.md) · [Language SDKs](impl/README.md) · [繁體中文](#繁體中文)
+[Digital signatures](../README.md) · [Language implementations](impl/README.md)
 
 Ed25519 is the Edwards-curve instance of EdDSA defined in RFC 8032.
 The pure profile hashes the secret-derived signing material and message
@@ -46,16 +46,3 @@ with key import. The corresponding Noble curves 2.4.0 routes
 measured 403.3 µs and 909.1 µs. The verified operations have
 different public-point policies as described in the report.
 [Benchmark and reproduction](../../../../docs/plan/remaining-profiles-evidence.md#reproducible-performance-sample) · [Methodology](../../../../tools/benchmarks/README.md)
-
-## 繁體中文
-
-Ed25519 是 Edwards 曲線上的 EdDSA 簽章。Pure 模式直接接受原始訊息，
-以 32 位元組種子產生 32 位元組公鑰與 64 位元組簽章。ABC 的嚴格驗章
-會檢查公鑰點 A 與簽章點 R 的正規編碼和階數，並驗證 S 的合法範圍。
-它適合規定 Pure Ed25519 的發行物或通訊協定，跨產品互通應先確認
-點驗證規則和公鑰封裝。
-
-確定性簽章可減少每則訊息的亂數依賴，仍須由安全來源取得並保護種子。
-上述量測含公鑰或私鑰匯入及 SDK 的驗章規則。Rust 對 RFC 向量與
-OpenSSL 完成互通測試，JVM 另有解碼模型，未來可補齊提供者原始碼
-精化與目標平台的側通道及祕密管理證據。

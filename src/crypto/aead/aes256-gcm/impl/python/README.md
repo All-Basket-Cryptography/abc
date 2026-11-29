@@ -1,6 +1,6 @@
 # Python AES-256-GCM
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
 
 The native Python AES-256 core and bitwise GHASH implement the SP 800-38D
 profile with 32-byte keys, 12-byte nonces and full 16-byte tags.

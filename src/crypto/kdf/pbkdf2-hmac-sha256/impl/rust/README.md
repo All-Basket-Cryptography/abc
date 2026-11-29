@@ -1,6 +1,6 @@
 # Portable PBKDF2-HMAC-SHA-256 in Rust
 
-[Implementations](../README.md) · [Algorithm guide](../../README.md) · [繁體中文](#繁體中文)
+[Implementations](../README.md) · [Algorithm guide](../../README.md)
 
 The [`abc-pbkdf2-hmac-sha256` crate](Cargo.toml) exposes
 [`derive`](src/lib.rs) with password and salt bytes, a
@@ -18,9 +18,3 @@ Run from the repository root with Rust 1.92.0.
 ```sh
 cargo +1.92.0 test --manifest-path tools/build/rust/Cargo.toml --locked --offline -p abc-pbkdf2-hmac-sha256
 ```
-
-## 繁體中文
-
-`derive` 接受密碼與 salt、非零迭代次數及呼叫者的非空輸出緩衝區。
-系統應限制要求的成本與輸出長度。[來源精化](../../spec/README.md)
-在 x86-64 連接實際 HMAC、迭代、XOR 與輸出複製。

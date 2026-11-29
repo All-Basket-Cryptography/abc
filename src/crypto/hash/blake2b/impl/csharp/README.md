@@ -1,6 +1,6 @@
 # Portable C# BLAKE2b
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
 
 `Abc.Cryptography.Blake2b` targets .NET 10. The managed core implements
 the sequential, unkeyed BLAKE2b profile with 1–64-byte digests. The

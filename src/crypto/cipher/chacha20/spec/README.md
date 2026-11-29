@@ -1,6 +1,6 @@
 # IETF ChaCha20
 
-[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+[Algorithm guide](../README.md) · [Implementations](../impl/README.md)
 
 The portable Rust research primitive implements the 256-bit key, 96-bit
 nonce and 32-bit initial block counter in RFC 8439. It uses 20 rounds with

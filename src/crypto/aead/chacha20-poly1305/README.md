@@ -1,6 +1,6 @@
 # IETF ChaCha20-Poly1305
 
-[Authenticated encryption](../README.md) · [Language SDKs](impl/README.md) · [Specification and proof](spec/README.md) · [繁體中文](#繁體中文)
+[Authenticated encryption](../README.md) · [Language implementations](impl/README.md) · [Specification and proof](spec/README.md)
 
 This profile combines [ChaCha20](../../cipher/chacha20/README.md) with the
 one-time [Poly1305](../../mac/poly1305/README.md) authenticator. Counter
@@ -44,19 +44,3 @@ update, median seal latency for a 1,024-byte message and 27-byte AAD
 changed from 36.51 to 33.47 µs in JavaScript and 39.40 to 31.53 µs in
 TypeScript. The report records results against baseline `d1b008c`,
 source digests, paired samples and a Node OpenSSL reference. [Recorded samples](../../../../docs/status/poly1305-window-benchmark.json) · [Benchmark reproduction](../../../../tools/benchmarks/README.md#paired-poly1305-measurements)
-
-## 繁體中文
-
-此 IETF 認證加密方案使用 ChaCha20 計數器 0 產生一次性 Poly1305
-金鑰，從計數器 1 開始處理訊息。認證資料依序包含 AAD、填補、密文、
-填補及兩個小端序長度。金鑰、nonce、獨立標籤長度分別是 32、12、16
-位元組。同一金鑰下重複 nonce 會同時重複金鑰串流及一次性 MAC 金鑰，
-因此協定須負責唯一性和換鑰。
-
-缺少高效 AES 指令的環境可評估其軟體路徑。選用前確認雙方支援的線上
-格式、AAD 內容及 [各語言 SDK](impl/README.md) 的錯誤與輸出契約。
-上述 1 KiB 配對測量反映特定 Node 平台與版本，不同環境須重測。
-
-[Lean 規格](spec/README.md) 將兩個實際 Rust 提供者連接到公開 API，
-驗證完整標籤、錯誤後密文保留、合法輸入的往返，以及來源層的長度限制。
-編譯後側通道、金鑰生命週期及其他語言的來源對應仍有研究空間。

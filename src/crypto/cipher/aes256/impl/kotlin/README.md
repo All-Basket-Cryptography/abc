@@ -1,6 +1,6 @@
 # Kotlin AES-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
 
 The Kotlin/JVM 2.1.21 targeting JDK 17 adapter applies AES-256 to one 16-byte block
 with a 32-byte key. `encryptBlock` and `decryptBlock` return caller-owned

@@ -1,6 +1,6 @@
 # Deterministic P-256 with SHA-256 in Swift
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
 
 `AbcEcdsaP256Swift` accepts a 32-byte big-endian scalar in `1..<n`
 and derives a 65-byte SEC 1 point. `sign` uses CryptoKit SHA-256 and

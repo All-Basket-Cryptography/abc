@@ -1,6 +1,6 @@
 # Exact Rust ChaCha20 stream refinement
 
-[Tool index / 工具索引](../README.md)
+[Verification tools](../README.md)
 
 The verifier selects the public `crate::apply_keystream` entry point and its
 reachable functions from `abc-chacha20` on the locked Cargo workspace with

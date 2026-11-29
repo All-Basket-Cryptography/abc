@@ -1,6 +1,6 @@
 # ChaCha20 in C++
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
 
 Compile `chacha20.cpp` as C++17 and include `chacha20.hpp`. The
 `abc::native_chacha20` namespace provides fixed-width `Key`, `Nonce`

@@ -1,6 +1,6 @@
 # Kotlin SHA3-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
 
 The native Kotlin profile exposes `hash`, `update`, `digest` and `reset`. Digest
 snapshots leave the absorber available for further input. The same-language

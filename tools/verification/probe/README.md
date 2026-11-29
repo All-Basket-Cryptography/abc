@@ -1,6 +1,6 @@
 # Rust-to-Lean engineering probe
 
-[Tool index / 工具索引](../README.md)
+[Verification tools](../README.md)
 
 The probe exposes one bounded word operation, `bounded_add`. Its intended theorem covers every input pair whose mathematical sum fits in a 32-bit unsigned word. This module is isolated from the cryptographic registry and SDKs.
 
