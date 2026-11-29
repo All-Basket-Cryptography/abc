@@ -1,0 +1,11 @@
+schema_version = 1
+id = "xchacha"
+owner = "integration"
+owned_paths = ["src/crypto/providers/xchacha","src/crypto/cipher/xchacha20/README.md","src/crypto/aead/xchacha20-poly1305/README.md"]
+shared_inputs = ["src/crypto/providers/python/requirements-windows-x64.txt"]
+
+[tasks.vectors]
+kind = "test"
+command = ["python","-B","src/crypto/providers/xchacha/make_vectors.py"]
+tools = ["python"]
+timeout_seconds = 120

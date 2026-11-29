@@ -8,6 +8,7 @@
 | [Initial acceptance review](acceptance.md) | Historical baseline checks and blockers. Use [portfolio evidence](../plan/portfolio-verification.md) for subsequent results. |
 | [Formal and fuzz records](formal-and-fuzz.md) | Toolchain and inputs for particular proof and fuzz runs. |
 | [Qualification and replay](../plan/multi-language-qualification.md) | [Per-language replay](portfolio-replay.json), source and provider boundaries and linked receipts. |
+| [XChaCha replay and measurements](../plan/xchacha-qualification.md) | Common vectors, Swift runner, Lean scope, and [benchmark samples](xchacha-benchmark-win-x64.json). |
 | [Benchmarks](../plan/portfolio-verification.md#measured-performance) | Workloads, providers, environment, raw result links, and trade-offs. |
 | [Native SDKs](native-sdks.md) | Clean-consumer builds, packet formats, and ABI evidence. |
 | [Repository and upstream history](repository-audit.md) | Baseline state, [dependency graph](graph.md), and [upstream drill](upstream-maintenance-drill.md). |

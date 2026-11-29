@@ -1,0 +1,30 @@
+schema_version = 1
+id = "xchacha-rust"
+owned_paths = ["src/crypto/providers/xchacha/rust"]
+shared_inputs = [
+    "src/crypto/providers/xchacha/vectors.txt",
+    "src/crypto/cipher/chacha20/spec/ChaCha20QuarterRound.lean",
+    "src/crypto/cipher/chacha20/spec/ChaCha20Counter.lean",
+    "src/crypto/cipher/chacha20/spec/ChaCha20Stream.lean",
+    "src/crypto/aead/chacha20-poly1305/spec/ChaCha20Poly1305Rfc.lean",
+]
+dependencies = [{ module = "chacha20-rust", type = "calls" }, { module = "chacha20-poly1305-rust", type = "calls" }, { module = "poly1305-rust", type = "imports" }, { module = "chacha20-spec", type = "imports" }]
+cargo_manifests = ["src/crypto/providers/xchacha/rust/Cargo.toml"]
+
+[tasks.conformance]
+kind = "test"
+command = ["cargo","+1.92.0","run","--release","--locked","--offline","--manifest-path","src/crypto/providers/xchacha/rust/Cargo.toml","--bin","abc-xchacha-kat","--","src/crypto/providers/xchacha/vectors.txt"]
+tools = ["cargo","rustc","rustup"]
+timeout_seconds = 360
+
+[tasks.boundaries]
+kind = "test"
+command = ["cargo","+1.92.0","test","--release","--locked","--offline","--manifest-path","src/crypto/providers/xchacha/rust/Cargo.toml"]
+tools = ["cargo","rustc","rustup"]
+timeout_seconds = 360
+
+[tasks.model]
+kind = "formal"
+command = ["python","-B","src/crypto/providers/xchacha/rust/spec/check.py","--negative-controls"]
+tools = ["python","lean"]
+timeout_seconds = 360

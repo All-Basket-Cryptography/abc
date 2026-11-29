@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "abc:construction:xchacha20-poly1305",
+  "record_type": "construction",
+  "name": "XChaCha20-Poly1305",
+  "sources": [
+    {
+      "url": "https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha-03#section-2",
+      "locator": "Expired Internet-Draft, Section 2 and Appendix A.3.1"
+    },
+    {
+      "url": "https://doc.libsodium.org/secret-key_cryptography/aead/chacha20-poly1305/xchacha20-poly1305_construction",
+      "locator": "Combined mode"
+    },
+    {
+      "path": "src/crypto/aead/xchacha20-poly1305/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "symmetric",
+  "family_ref": "abc:family:chacha20-poly1305",
+  "catalog_state": "indexed",
+  "lifecycle": "established",
+  "variant_refs": [],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [
+    "abc:literature:draft-irtf-cfrg-xchacha-03",
+    "abc:literature:rfc-8439"
+  ],
+  "standard_refs": [],
+  "finding_refs": [],
+  "use_cases": [
+    "Authenticated encryption with associated data where both peers specify the extended 24-byte nonce and full 16-byte tag."
+  ],
+  "limitations": [
+    "ABC uses a 32-byte key and a combined packet with the 16-byte tag appended to ciphertext.",
+    "The ABC one-shot plaintext limit is 2^31 - 1 - 16 bytes and the AAD limit is 2^31 - 1 bytes."
+  ],
+  "assumptions": [
+    "Allocate a unique nonce per encryption under a given key and pass identical associated data at open.",
+    "The containing protocol specifies key lifetime, packet framing, and replay protection."
+  ],
+  "quantum_model": "unspecified",
+  "component_refs": [
+    "abc:algorithm:xchacha20",
+    "abc:algorithm:poly1305"
+  ]
+}

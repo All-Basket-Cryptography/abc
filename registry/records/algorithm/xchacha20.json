@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "abc:algorithm:xchacha20",
+  "record_type": "algorithm",
+  "name": "XChaCha20",
+  "sources": [
+    {
+      "url": "https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha-03#section-2.3",
+      "locator": "Expired Internet-Draft, Sections 2.2–2.3 and Appendix A.3.2"
+    },
+    {
+      "url": "https://doc.libsodium.org/advanced/stream_ciphers/xchacha20",
+      "locator": "Raw stream API and its 64-bit counter"
+    },
+    {
+      "path": "src/crypto/cipher/xchacha20/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "symmetric",
+  "family_ref": "abc:family:chacha",
+  "catalog_state": "indexed",
+  "lifecycle": "established",
+  "variant_refs": [],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [
+    "abc:literature:draft-irtf-cfrg-xchacha-03",
+    "abc:literature:rfc-8439",
+    "abc:literature:chacha-bernstein-2008"
+  ],
+  "standard_refs": [],
+  "finding_refs": [],
+  "use_cases": [
+    "Extended-nonce stream encryption inside a protocol or construction that supplies authentication."
+  ],
+  "limitations": [
+    "The ABC raw profile accepts a 32-byte key, a 24-byte nonce and an explicit unsigned 32-bit initial block counter.",
+    "A call accepts up to 2^31 - 1 bytes and must fit the remaining number of 64-byte blocks before counter wrap.",
+    "The stream transform provides confidentiality only and is malleable."
+  ],
+  "assumptions": [
+    "The containing protocol allocates a unique nonce for each encryption under a key and supplies authentication.",
+    "Use separate keys for the raw stream and XChaCha20-Poly1305."
+  ],
+  "quantum_model": "unspecified"
+}

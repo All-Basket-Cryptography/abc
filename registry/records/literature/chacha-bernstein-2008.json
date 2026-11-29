@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "abc:literature:chacha-bernstein-2008",
+  "record_type": "literature",
+  "name": "ChaCha, a variant of Salsa20",
+  "sources": [
+    {
+      "url": "https://cr.yp.to/chacha.html",
+      "locator": "The author's ChaCha page links the 2008-01-28 paper"
+    },
+    {
+      "url": "https://cr.yp.to/chacha/chacha-20080128.pdf"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "version": "2008-01-28 author revision",
+  "authors": [
+    "Daniel J. Bernstein"
+  ],
+  "publisher": "Daniel J. Bernstein (author publication page)",
+  "published": "2008-01-28",
+  "accessed": "2026-11-29",
+  "license": "See the author publication for rights information.",
+  "redistribution": "link-only",
+  "sections": [],
+  "errata_urls": [],
+  "citation_refs": []
+}
