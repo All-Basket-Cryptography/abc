@@ -1,8 +1,10 @@
+import Init.Grind
+
 /-!
 Magnitude bounds for the three carry sweeps in the Rust 5×51 representation.
 This file models the sweeps as natural-number operations and bounds the
-columns from multiplying two bounded limb arrays. It leaves extracted Rust
-correspondence, field congruence and the Montgomery ladder to separate proofs.
+columns from multiplying two bounded limb arrays. It also establishes field
+congruence for the multiplication columns and carry sweeps.
 -/
 namespace Abc.Spec.X25519.CarryBounds
 
@@ -206,9 +208,124 @@ theorem mul_reduced_limbs (a b : Limbs) (ha : Bounded a radix radix) (hb : Bound
     Bounded (sweep (sweep (sweep (mulColumns a b)))) radix radix :=
   reduce_three_sweeps (mulColumns a b) (mul_columns_bounded a b ha hb)
 
+def modulus : Nat := 2^255 - 19
+
+private def atBase (base : Nat) : List Nat → Nat
+  | [] => 0
+  | digit :: rest => digit + base * atBase base rest
+
+private def Limbs.digits (limbs : Limbs) : List Nat :=
+  [limbs.l0, limbs.l1, limbs.l2, limbs.l3, limbs.l4]
+
+def value (limbs : Limbs) : Nat := atBase radix limbs.digits
+
+-- Carry to the next digit using the Euclidean quotient and retain the final quotient.
+private def carryDigits (base incoming : Nat) : List Nat → List Nat × Nat
+  | [] => ([], incoming)
+  | digit :: rest =>
+    let total := digit + incoming
+    let (rest, outgoing) := carryDigits base (total / base) rest
+    (total % base :: rest, outgoing)
+
+private theorem carryDigits_value (base incoming : Nat) (digits : List Nat) :
+    let (lower, outgoing) := carryDigits base incoming digits
+    atBase base lower + base ^ digits.length * outgoing = atBase base digits + incoming := by
+  induction digits generalizing incoming with
+  | nil => simp [carryDigits, atBase]
+  | cons digit rest ih =>
+    let total := digit + incoming
+    let suffix := carryDigits base (total / base) rest
+    have eq := ih (total / base)
+    change atBase base suffix.1 + base ^ rest.length * suffix.2 =
+      atBase base rest + total / base at eq
+    change total % base + base * atBase base suffix.1 +
+      base ^ (rest.length + 1) * suffix.2 = digit + base * atBase base rest + incoming
+    calc
+      _ = total % base + base * (atBase base suffix.1 + base ^ rest.length * suffix.2) := by
+        simp only [Nat.pow_succ, Nat.mul_add]
+        grind only
+      _ = total % base + base * (atBase base rest + total / base) := by rw [eq]
+      _ = (total % base + base * (total / base)) + base * atBase base rest := by
+        rw [Nat.mul_add]
+        grind only
+      _ = _ := by rw [Nat.mod_add_div]; unfold total; grind only
+
+private theorem fold_factor : 19 + modulus = radix ^ 5 := by decide
+
+private theorem add_folded (low carry prime power : Nat) (factor : 19 + prime = power) :
+    low + 19 * carry + prime * carry = low + power * carry := by
+  rw [← factor, Nat.add_mul, Nat.add_assoc]
+
+/-- A carry sweep subtracts exactly the final carry times the field modulus. -/
+theorem sweep_value (x : Limbs) :
+    value (sweep x) + modulus * (wide4 x / radix) = value x := by
+  have carry := carryDigits_value radix 0 x.digits
+  change
+    atBase radix
+      [x.l0 % radix, wide1 x % radix, wide2 x % radix, wide3 x % radix, wide4 x % radix] +
+      radix ^ 5 * (wide4 x / radix) = value x + 0 at carry
+  rw [Nat.add_zero] at carry
+  let rest := [wide1 x % radix, wide2 x % radix, wide3 x % radix, wide4 x % radix]
+  let low := x.l0 % radix
+  let high := wide4 x / radix
+  let suffix := radix * atBase radix rest
+  change low + 19 * high + suffix + modulus * high = value x
+  calc
+    _ = (low + suffix) + 19 * high + modulus * high := by grind only
+    _ = (low + suffix) + radix ^ 5 * high := add_folded _ _ _ _ fold_factor
+    _ = value x := carry
+
+theorem sweep_preserves_residue (x : Limbs) :
+    value (sweep x) % modulus = value x % modulus := by
+  rw [← sweep_value x, Nat.add_mul_mod_self_left]
+
+private def lowColumns (a b : Limbs) : Limbs :=
+  ⟨a.l0 * b.l0,
+    a.l0 * b.l1 + a.l1 * b.l0,
+    a.l0 * b.l2 + a.l1 * b.l1 + a.l2 * b.l0,
+    a.l0 * b.l3 + a.l1 * b.l2 + a.l2 * b.l1 + a.l3 * b.l0,
+    a.l0 * b.l4 + a.l1 * b.l3 + a.l2 * b.l2 + a.l3 * b.l1 + a.l4 * b.l0⟩
+
+private def highColumns (a b : Limbs) : Limbs :=
+  ⟨a.l1 * b.l4 + a.l2 * b.l3 + a.l3 * b.l2 + a.l4 * b.l1,
+    a.l2 * b.l4 + a.l3 * b.l3 + a.l4 * b.l2,
+    a.l3 * b.l4 + a.l4 * b.l3,
+    a.l4 * b.l4,
+    0⟩
+
+private theorem convolution_value (base : Nat) (a b : Limbs) :
+    atBase base a.digits * atBase base b.digits =
+      atBase base (lowColumns a b).digits + base ^ 5 * atBase base (highColumns a b).digits := by
+  simp only [Limbs.digits, lowColumns, highColumns, atBase, Nat.mul_zero, Nat.add_zero]
+  grind only
+
+private theorem weighted_columns_value (base : Nat) (a b : Limbs) :
+    atBase base (mulColumns a b).digits =
+      atBase base (lowColumns a b).digits + 19 * atBase base (highColumns a b).digits := by
+  simp only [Limbs.digits, mulColumns, lowColumns, highColumns, atBase, Nat.mul_zero, Nat.add_zero]
+  grind only
+
+theorem mul_columns_residue (a b : Limbs) :
+    value (mulColumns a b) % modulus = (value a * value b) % modulus := by
+  unfold value
+  rw [convolution_value, weighted_columns_value, ← fold_factor, Nat.add_mul, ← Nat.add_assoc,
+    Nat.add_mul_mod_self_left]
+
+/-- Bounded inputs yield a normalized representative of the field product. -/
+theorem mul_reduced_correct (a b : Limbs) (ha : Bounded a radix radix) (hb : Bounded b radix radix) :
+    let result := sweep (sweep (sweep (mulColumns a b)))
+    Bounded result radix radix ∧ value result % modulus = (value a * value b) % modulus := by
+  exact ⟨mul_reduced_limbs a b ha hb, by
+    rw [sweep_preserves_residue, sweep_preserves_residue, sweep_preserves_residue,
+      mul_columns_residue]⟩
+
 #print axioms reduce_three_sweeps
 #print axioms sweep_fits_u128
 #print axioms mul_columns_bounded
 #print axioms mul_reduced_limbs
+#print axioms sweep_value
+#print axioms sweep_preserves_residue
+#print axioms mul_columns_residue
+#print axioms mul_reduced_correct
 
 end Abc.Spec.X25519.CarryBounds

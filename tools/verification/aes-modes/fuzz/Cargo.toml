@@ -1,0 +1,42 @@
+[package]
+name = "abc-aes-modes-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+abc-aes-modes = { path = "../../../../src/internal/providers/aes-modes/rust" }
+abc-aes128-cbc = { path = "../../../../src/crypto/cipher/aes128-cbc/impl/rust" }
+abc-aes192-cbc = { path = "../../../../src/crypto/cipher/aes192-cbc/impl/rust" }
+abc-aes256-cbc = { path = "../../../../src/crypto/cipher/aes256-cbc/impl/rust" }
+abc-aes128-ctr = { path = "../../../../src/crypto/cipher/aes128-ctr/impl/rust" }
+abc-aes192-ctr = { path = "../../../../src/crypto/cipher/aes192-ctr/impl/rust" }
+abc-aes256-ctr = { path = "../../../../src/crypto/cipher/aes256-ctr/impl/rust" }
+abc-aes128-cmac = { path = "../../../../src/crypto/mac/aes128-cmac/impl/rust" }
+abc-aes192-cmac = { path = "../../../../src/crypto/mac/aes192-cmac/impl/rust" }
+abc-aes256-cmac = { path = "../../../../src/crypto/mac/aes256-cmac/impl/rust" }
+abc-aes128-siv = { path = "../../../../src/crypto/aead/aes128-siv/impl/rust" }
+abc-aes192-siv = { path = "../../../../src/crypto/aead/aes192-siv/impl/rust" }
+abc-aes256-siv = { path = "../../../../src/crypto/aead/aes256-siv/impl/rust" }
+abc-aes128-kw = { path = "../../../../src/crypto/cipher/aes128-kw/impl/rust" }
+abc-aes192-kw = { path = "../../../../src/crypto/cipher/aes192-kw/impl/rust" }
+abc-aes256-kw = { path = "../../../../src/crypto/cipher/aes256-kw/impl/rust" }
+abc-aes128-kwp = { path = "../../../../src/crypto/cipher/aes128-kwp/impl/rust" }
+abc-aes192-kwp = { path = "../../../../src/crypto/cipher/aes192-kwp/impl/rust" }
+abc-aes256-kwp = { path = "../../../../src/crypto/cipher/aes256-kwp/impl/rust" }
+abc-aes128-xts = { path = "../../../../src/crypto/cipher/aes128-xts/impl/rust" }
+abc-aes256-xts = { path = "../../../../src/crypto/cipher/aes256-xts/impl/rust" }
+libfuzzer-sys = "=0.4.13"
+libloading = "=0.9.0"
+
+[[bin]]
+name = "aes_modes_differential"
+path = "fuzz_targets/differential.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]

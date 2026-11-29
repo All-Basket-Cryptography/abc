@@ -37,8 +37,8 @@ gh run download RUN_ID --dir (Join-Path $env:ABC_ARTIFACT_DIR 'RUN_ID')
 ```
 
 The session routes Windows temporary files, Cargo and Rustup, Go, npm and pip,
-NuGet and .NET, Gradle and Java temporary files, and Lean state to the selected
-drive. The local ABC verifier forwards and fingerprints these settings. A fresh
+NuGet and .NET, Gradle and Java temporary files, Lean state, and reusable fuzz
+builds to the selected drive. The local ABC verifier forwards and fingerprints these settings. A fresh
 Rustup directory needs the toolchain and targets required by the selected leaf.
 Installed executables and credentials can be used from their existing paths.
 GitHub Actions retains hosted artifacts on GitHub. The download command places

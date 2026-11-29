@@ -1,0 +1,136 @@
+name: ABC cryptographic differential fuzzing
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/crypto-fuzz.yml'
+      - 'src/crypto/hash/sha256/impl/rust/**'
+      - 'src/crypto/aead/aes256-gcm/impl/rust/**'
+      - 'src/crypto/aead/chacha20-poly1305/impl/rust/**'
+      - 'src/crypto/cipher/aes256/impl/rust/**'
+      - 'src/crypto/cipher/chacha20/impl/rust/**'
+      - 'src/crypto/mac/poly1305/impl/rust/**'
+      - 'tools/verification/aead/fuzz/**'
+      - 'tools/verification/aes-modes/fuzz/**'
+      - 'tools/verification/interop/fuzz/**'
+      - 'tools/verification/signature-verification/fuzz/**'
+      - 'tools/verification/fuzz-support.mjs'
+      - 'tools/verification/fuzz-suite.mjs'
+      - 'tools/compatibility/portfolio/aes_modes_native.py'
+      - 'tools/compatibility/portfolio/interop_native.py'
+      - 'tools/compatibility/portfolio/signature_verification_native.py'
+      - 'src/internal/providers/aes-modes/c/**'
+      - 'src/internal/providers/aes-modes/rust/**'
+      - 'src/crypto/aead/aes*-siv/impl/c/**'
+      - 'src/crypto/aead/aes*-siv/impl/rust/**'
+      - 'src/crypto/cipher/aes*-*/impl/c/**'
+      - 'src/crypto/cipher/aes*-*/impl/rust/**'
+      - 'src/crypto/mac/aes*-cmac/impl/c/**'
+      - 'src/crypto/mac/aes*-cmac/impl/rust/**'
+      - 'src/internal/providers/interop/c/**'
+      - 'src/internal/providers/interop/rust/**'
+      - 'src/crypto/hash/sha1/impl/**'
+      - 'src/crypto/hash/sm3/impl/**'
+      - 'src/crypto/hash/ripemd160/impl/**'
+      - 'src/crypto/hash/keccak*/impl/**'
+      - 'src/crypto/mac/hmac-*/impl/**'
+      - 'src/crypto/otp/**'
+      - 'src/crypto/kdf/hkdf-*/impl/**'
+      - 'src/crypto/kdf/pbkdf2-hmac-sha1/impl/**'
+      - 'src/internal/providers/signature-verification/c/**'
+      - 'src/internal/providers/signature-verification/rust/**'
+      - 'src/internal/providers/signature-verification/vectors.txt'
+      - 'src/crypto/signature/*/impl/c/**'
+      - 'src/crypto/signature/*/impl/rust/**'
+  push:
+    branches: [main]
+  schedule:
+    - cron: '41 18 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: abc-crypto-fuzz-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-asan:
+    name: Linux differential fuzz · ${{ matrix.family }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - family: sha256
+            manifest: src/crypto/hash/sha256/impl/rust/fuzz/Cargo.toml
+          - family: aead
+            manifest: tools/verification/aead/fuzz/Cargo.toml
+          - family: aes-modes
+            manifest: tools/verification/aes-modes/fuzz/Cargo.toml
+          - family: interop
+            manifest: tools/verification/interop/fuzz/Cargo.toml
+          - family: signature-verification
+            manifest: tools/verification/signature-verification/fuzz/Cargo.toml
+    env:
+      FUZZ_TOOLCHAIN: nightly-2026-03-30
+      FUZZ_SECONDS: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '180' || '15' }}
+      CARGO_TERM_COLOR: never
+      ABC_PYTHON: python3
+      ABC_FUZZ_CORPUS_DIR: ${{ github.event_name == 'schedule' && format('{0}/.abc/fuzz-corpus', github.workspace) || '' }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903
+        with:
+          node-version: '24.12.0'
+          package-manager-cache: false
+      - name: Restore discoveries from scheduled fuzzing
+        if: github.event_name == 'schedule'
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: .abc/fuzz-corpus
+          key: abc-scheduled-fuzz-v2-${{ runner.os }}-${{ matrix.family }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            abc-scheduled-fuzz-v2-${{ runner.os }}-${{ matrix.family }}-
+            abc-scheduled-fuzz-v1-${{ runner.os }}-
+      - name: Install pinned fuzz tools and fetch locked dependencies
+        id: setup
+        shell: bash
+        env:
+          FUZZ_MANIFEST: ${{ matrix.manifest }}
+        run: |
+          rustup toolchain install "$FUZZ_TOOLCHAIN" --profile minimal
+          cargo "+$FUZZ_TOOLCHAIN" install cargo-fuzz --version '=0.13.2' --locked
+          cargo "+$FUZZ_TOOLCHAIN" fetch --locked --manifest-path "$FUZZ_MANIFEST"
+          if [[ "$GITHUB_EVENT_NAME" == 'schedule' ]]; then
+            echo "ABC_FUZZ_SEED=$((GITHUB_RUN_ID % 4294967295 + 1))" >> "$GITHUB_ENV"
+          fi
+      - name: Run the coverage-guided campaign
+        env:
+          CARGO_NET_OFFLINE: 'true'
+          FUZZ_FAMILY: ${{ matrix.family }}
+          ABC_ARTIFACT_DIR: ${{ runner.temp }}/abc-fuzz/artifacts
+          ABC_LOG_DIR: ${{ runner.temp }}/abc-fuzz/logs
+        run: node tools/verification/fuzz-suite.mjs --mode asan --seconds "$FUZZ_SECONDS" --jobs 1 "$FUZZ_FAMILY"
+      - name: Keep discovered inputs after a successful scheduled run
+        if: success() && github.event_name == 'schedule'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: .abc/fuzz-corpus
+          key: abc-scheduled-fuzz-v2-${{ runner.os }}-${{ matrix.family }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        with:
+          name: abc-linux-crypto-fuzz-${{ matrix.family }}
+          path: |
+            ${{ runner.temp }}/abc-fuzz/artifacts/*-fuzz/run-*/result.json
+            ${{ runner.temp }}/abc-fuzz/artifacts/*-fuzz/run-*/positive-artifacts/*
+            ${{ runner.temp }}/abc-fuzz/artifacts/*-fuzz/run-*/failures/*
+            ${{ runner.temp }}/abc-fuzz/artifacts/fuzz-suite/run-*/result.json
+            ${{ runner.temp }}/abc-fuzz/logs/**/*.log
+          if-no-files-found: error
+          retention-days: 7

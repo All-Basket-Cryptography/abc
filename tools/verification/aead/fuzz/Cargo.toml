@@ -1,0 +1,24 @@
+[package]
+name = "abc-aead-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+abc-aes256-gcm = { path = "../../../../src/crypto/aead/aes256-gcm/impl/rust" }
+abc-chacha20-poly1305 = { path = "../../../../src/crypto/aead/chacha20-poly1305/impl/rust" }
+aes-gcm = { version = "=0.11.1", default-features = false, features = ["aes"] }
+chacha20poly1305 = { version = "=0.10.1", default-features = false }
+libfuzzer-sys = "=0.4.13"
+
+[[bin]]
+name = "aead_differential"
+path = "fuzz_targets/differential.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]

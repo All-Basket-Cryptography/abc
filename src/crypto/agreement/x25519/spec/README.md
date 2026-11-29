@@ -12,13 +12,16 @@ required transcript binding. [RFC 7748 §§5–7](https://www.rfc-editor.org/rfc
 
 The implementation uses five radix-2^51 limbs, wide integer products and
 masked swaps in a fixed 255-step Montgomery ladder. Lean checks the modular
-high-term fold and canonical-reduction threshold. An independent natural-number
-model checks the five weighted convolution columns, the `u128` carry bounds
-and complete normalization after three sweeps. The fixed inversion chain uses
-254 squarings and 11 multiplications. Lean checks that the chain exponent
-is `2^255 - 21`. Exact source refinement of arithmetic, inversion and the
-ladder is open. Compiled timing and key erasure still require target evidence.
-[Curve25519 paper](https://iacr.org/cryptodb/archive/2006/PKC/3351/3351.pdf)
+high-term fold and canonical-reduction threshold. The natural-number
+model proves that the five weighted convolution columns represent the
+ordinary integer product modulo `2^255 - 19`. Each carry sweep
+subtracts the final carry times the modulus, so three sweeps give a
+bounded five-limb representation of the same field product. The
+intermediate columns satisfy the `u128` carry bounds. The fixed inversion
+chain uses 254 squarings and 11 multiplications, with checked exponent
+`2^255 - 21`. Rust source refinement for these operations and the ladder
+remains open. Compiled timing and key erasure require target evidence.
+[Multiplication and carry proofs](X25519CarryBounds.lean) · [RFC 7748 §4.1](https://www.rfc-editor.org/rfc/rfc7748.html#section-4.1) · [Curve25519 paper](https://iacr.org/cryptodb/archive/2006/PKC/3351/3351.pdf)
 
 From the repository root, run the RFC iteration and Alice/Bob vectors,
 encoding and low-order cases, OpenSSL comparisons and Lean checks.
@@ -27,5 +30,5 @@ encoding and low-order cases, OpenSSL comparisons and Lean checks.
 cargo +1.92.0 test --manifest-path tools/build/rust/Cargo.toml --locked --offline --release -p abc-x25519
 node src/crypto/agreement/x25519/spec/verify.mjs
 lean src/crypto/agreement/x25519/spec/X25519Field.lean
-lean src/crypto/agreement/x25519/spec/X25519CarryBounds.lean
+lean -E hasSorry src/crypto/agreement/x25519/spec/X25519CarryBounds.lean
 ```
