@@ -5,6 +5,11 @@ on:
     paths:
       - 'src/crypto/providers/aes-aead/swift/**'
       - 'src/crypto/providers/aes-aead/vectors.txt'
+      - 'src/crypto/providers/xchacha/swift/**'
+      - 'src/crypto/providers/xchacha/vectors.txt'
+      - 'src/crypto/cipher/chacha20/impl/swift/**'
+      - 'src/crypto/aead/chacha20-poly1305/impl/swift/**'
+      - 'src/crypto/mac/poly1305/impl/swift/**'
       - 'src/crypto/providers/extended/swift/**'
       - 'src/crypto/providers/extended/vectors.txt'
       - 'src/crypto/kdf/argon2id/impl/swift/**'
@@ -136,5 +141,39 @@ jobs:
         with:
           name: abc-swift-aes-aead-macos-arm64
           path: dist/swift-aes-aead/
+          if-no-files-found: error
+          retention-days: 7
+  xchacha-swift:
+    name: Swift 6.1.2 macOS XChaCha profiles
+    runs-on: macos-15
+    timeout-minutes: 10
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Exercise pure Swift XChaCha consumers
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/evidence-xchacha-swift"
+          mkdir -p "$evidence"
+          swift --version | tee "$evidence/toolchain.txt"
+          grep -E 'Apple Swift version 6\.1\.2([[:space:]]|$)' "$evidence/toolchain.txt"
+          grep -E '^Target: arm64-apple-macosx' "$evidence/toolchain.txt"
+          git rev-parse HEAD > "$evidence/head.txt"
+          fixture=src/crypto/providers/xchacha/vectors.txt
+          shasum -a 256 "$fixture" | tee "$evidence/vectors-sha256.txt"
+          swift run --package-path src/crypto/providers/xchacha/swift \
+            --scratch-path "$RUNNER_TEMP/swift-xchacha" --configuration release \
+            -Xswiftc -warnings-as-errors abc-xchacha-kat "$fixture" | tee "$evidence/results.txt"
+          count=$(grep -c '^[^#]' "$fixture")
+          test "$count" -gt 0
+          grep -Fx "passed $count vectors" "$evidence/results.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: abc-swift-xchacha-macos-arm64
+          path: ${{ runner.temp }}/evidence-xchacha-swift/
           if-no-files-found: error
           retention-days: 7
