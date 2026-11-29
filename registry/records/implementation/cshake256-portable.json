@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "abc:implementation:cshake256-portable",
+  "record_type": "implementation",
+  "name": "cSHAKE256 in eleven ABC source implementations",
+  "sources": [
+    {
+      "path": "src/crypto/hash/cshake256/impl/c/cshake256.h"
+    },
+    {
+      "path": "src/crypto/hash/cshake256/impl/cpp/cshake256.hpp"
+    },
+    {
+      "path": "src/crypto/hash/cshake256/impl/csharp/CShake256.cs"
+    },
+    {
+      "path": "src/crypto/hash/cshake256/impl/go/cshake256.go"
+    },
+    {
+      "path": "src/crypto/hash/cshake256/impl/java/CShake256.java"
+    },
+    {
+      "path": "src/crypto/hash/cshake256/impl/javascript/index.mjs"
+    },
+    {
+      "path": "src/crypto/hash/cshake256/impl/kotlin/CShake256.kt"
+    },
+    {
+      "path": "src/crypto/hash/cshake256/impl/python/abc_cshake256.py"
+    },
+    {
+      "path": "src/crypto/hash/cshake256/impl/rust/src/lib.rs"
+    },
+    {
+      "path": "src/crypto/hash/cshake256/impl/swift/AbcCShake256.swift"
+    },
+    {
+      "path": "src/crypto/hash/cshake256/impl/typescript/index.mts"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "subject_ref": "abc:algorithm:cshake256",
+  "origin": "first-party",
+  "revision": "0.1.0-research",
+  "path": "src/crypto/hash/cshake256/impl",
+  "languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "features": [
+    "byte-aligned",
+    "one-shot"
+  ],
+  "external_calls": [],
+  "target_refs": [],
+  "provider": "ABC portable source",
+  "maintenance": {
+    "state": "unknown"
+  },
+  "license": "Apache-2.0"
+}

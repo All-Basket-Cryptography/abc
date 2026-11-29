@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "abc:implementation:kmac128-portable",
+  "record_type": "implementation",
+  "name": "KMAC128 in eleven ABC source implementations",
+  "sources": [
+    {
+      "path": "src/crypto/mac/kmac128/impl/c/kmac128.h"
+    },
+    {
+      "path": "src/crypto/mac/kmac128/impl/cpp/kmac128.hpp"
+    },
+    {
+      "path": "src/crypto/mac/kmac128/impl/csharp/Kmac128.cs"
+    },
+    {
+      "path": "src/crypto/mac/kmac128/impl/go/kmac128.go"
+    },
+    {
+      "path": "src/crypto/mac/kmac128/impl/java/Kmac128.java"
+    },
+    {
+      "path": "src/crypto/mac/kmac128/impl/javascript/index.mjs"
+    },
+    {
+      "path": "src/crypto/mac/kmac128/impl/kotlin/Kmac128.kt"
+    },
+    {
+      "path": "src/crypto/mac/kmac128/impl/python/abc_kmac128.py"
+    },
+    {
+      "path": "src/crypto/mac/kmac128/impl/rust/src/lib.rs"
+    },
+    {
+      "path": "src/crypto/mac/kmac128/impl/swift/AbcKmac128.swift"
+    },
+    {
+      "path": "src/crypto/mac/kmac128/impl/typescript/index.mts"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "subject_ref": "abc:construction:kmac128",
+  "origin": "first-party",
+  "revision": "0.1.0-research",
+  "path": "src/crypto/mac/kmac128/impl",
+  "languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "features": [
+    "byte-aligned",
+    "one-shot"
+  ],
+  "external_calls": [],
+  "target_refs": [],
+  "provider": "ABC portable source",
+  "maintenance": {
+    "state": "unknown"
+  },
+  "license": "Apache-2.0"
+}

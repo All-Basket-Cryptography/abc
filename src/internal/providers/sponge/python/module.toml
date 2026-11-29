@@ -1,0 +1,33 @@
+schema_version = 1
+id = "sponge-python"
+owned_paths = [
+    "src/internal/providers/sponge/python",
+    "src/crypto/hash/cshake128/impl/python",
+    "src/crypto/hash/cshake256/impl/python",
+    "src/crypto/mac/kmac128/impl/python",
+    "src/crypto/mac/kmac256/impl/python",
+    "src/crypto/mac/kmacxof128/impl/python",
+    "src/crypto/mac/kmacxof256/impl/python",
+    "src/crypto/hash/tuplehash128/impl/python",
+    "src/crypto/hash/tuplehash256/impl/python",
+    "src/crypto/hash/tuplehashxof128/impl/python",
+    "src/crypto/hash/tuplehashxof256/impl/python",
+    "src/crypto/hash/parallelhash128/impl/python",
+    "src/crypto/hash/parallelhash256/impl/python",
+    "src/crypto/hash/parallelhashxof128/impl/python",
+    "src/crypto/hash/parallelhashxof256/impl/python",
+    "src/crypto/hash/turboshake128/impl/python",
+    "src/crypto/hash/turboshake256/impl/python",
+    "src/crypto/hash/kt128/impl/python",
+    "src/crypto/hash/kt256/impl/python",
+    "src/crypto/hash/ascon-hash256/impl/python",
+    "src/crypto/hash/ascon-xof128/impl/python",
+]
+shared_inputs = ["src/internal/providers/sponge/vectors.txt"]
+dependencies = [{ module = "keccak-p1600-python", type = "calls" }]
+
+[tasks.conformance]
+kind = "test"
+command = ["python","-B","src/internal/providers/sponge/python/check.py","src/internal/providers/sponge/vectors.txt"]
+tools = ["python"]
+timeout_seconds = 120

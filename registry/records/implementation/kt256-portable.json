@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "abc:implementation:kt256-portable",
+  "record_type": "implementation",
+  "name": "KT256 in eleven ABC source implementations",
+  "sources": [
+    {
+      "path": "src/crypto/hash/kt256/impl/c/kt256.h"
+    },
+    {
+      "path": "src/crypto/hash/kt256/impl/cpp/kt256.hpp"
+    },
+    {
+      "path": "src/crypto/hash/kt256/impl/csharp/Kt256.cs"
+    },
+    {
+      "path": "src/crypto/hash/kt256/impl/go/kt256.go"
+    },
+    {
+      "path": "src/crypto/hash/kt256/impl/java/Kt256.java"
+    },
+    {
+      "path": "src/crypto/hash/kt256/impl/javascript/index.mjs"
+    },
+    {
+      "path": "src/crypto/hash/kt256/impl/kotlin/Kt256.kt"
+    },
+    {
+      "path": "src/crypto/hash/kt256/impl/python/abc_kt256.py"
+    },
+    {
+      "path": "src/crypto/hash/kt256/impl/rust/src/lib.rs"
+    },
+    {
+      "path": "src/crypto/hash/kt256/impl/swift/AbcKt256.swift"
+    },
+    {
+      "path": "src/crypto/hash/kt256/impl/typescript/index.mts"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "subject_ref": "abc:construction:kt256",
+  "origin": "first-party",
+  "revision": "0.1.0-research",
+  "path": "src/crypto/hash/kt256/impl",
+  "languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "features": [
+    "byte-aligned",
+    "one-shot"
+  ],
+  "external_calls": [],
+  "target_refs": [],
+  "provider": "ABC portable source",
+  "maintenance": {
+    "state": "unknown"
+  },
+  "license": "Apache-2.0"
+}

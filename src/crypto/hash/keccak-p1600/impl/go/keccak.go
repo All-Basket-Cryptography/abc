@@ -36,8 +36,17 @@ var roundConstants = [24]uint64{
 
 // Permute applies Keccak-p[1600,24] to a state in lane order x + 5*y.
 func Permute(state *[25]uint64) {
+	permute(state, roundConstants[:])
+}
+
+// Permute12 applies the last twelve Keccak-p[1600] rounds.
+func Permute12(state *[25]uint64) {
+	permute(state, roundConstants[12:])
+}
+
+func permute(state *[25]uint64, constants []uint64) {
 	var moved [25]uint64
-	for _, round := range roundConstants {
+	for _, round := range constants {
 		var parity [5]uint64
 		for x := range parity {
 			parity[x] = state[x] ^ state[x+5] ^ state[x+10] ^ state[x+15] ^ state[x+20]

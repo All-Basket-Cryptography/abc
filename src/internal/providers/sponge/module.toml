@@ -1,0 +1,27 @@
+schema_version = 1
+id = "sponge"
+owner = "integration"
+owned_paths = [
+    "src/internal/providers/sponge",
+    "src/crypto/hash/cshake128",
+    "src/crypto/hash/cshake256",
+    "src/crypto/mac/kmac128",
+    "src/crypto/mac/kmacxof128",
+    "src/crypto/mac/kmac256",
+    "src/crypto/mac/kmacxof256",
+    "src/crypto/hash/tuplehash128",
+    "src/crypto/hash/tuplehashxof128",
+    "src/crypto/hash/tuplehash256",
+    "src/crypto/hash/tuplehashxof256",
+    "src/crypto/hash/parallelhash128",
+    "src/crypto/hash/parallelhashxof128",
+    "src/crypto/hash/parallelhash256",
+    "src/crypto/hash/parallelhashxof256",
+    "src/crypto/hash/turboshake128",
+    "src/crypto/hash/turboshake256",
+    "src/crypto/hash/kt128",
+    "src/crypto/hash/kt256",
+    "src/crypto/hash/ascon-hash256",
+    "src/crypto/hash/ascon-xof128",
+]
+lean_sources = { SpongeProfiles = "src/internal/providers/sponge/spec", SpongeFrames = "src/internal/providers/sponge/spec", SpongeVectors = "src/internal/providers/sponge/spec" }

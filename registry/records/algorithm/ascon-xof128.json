@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "abc:algorithm:ascon-xof128",
+  "record_type": "algorithm",
+  "name": "Ascon-XOF128",
+  "sources": [
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/232/final",
+      "locator": "Section 5.2 and Appendix A.3"
+    },
+    {
+      "path": "src/crypto/hash/ascon-xof128/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "hash-xof",
+  "family_ref": "abc:family:ascon",
+  "catalog_state": "indexed",
+  "lifecycle": "standardized",
+  "variant_refs": [],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [],
+  "standard_refs": [
+    "abc:standard:nist-sp-800-232-2025"
+  ],
+  "finding_refs": [],
+  "use_cases": [
+    "Extendable-output hashing in constrained environments that require Ascon-XOF128."
+  ],
+  "limitations": [
+    "The ABC profile uses byte-aligned inputs and outputs.",
+    "The output must contain at least one byte. The caller chooses sufficient output for the application."
+  ],
+  "assumptions": [
+    "Interoperating implementations use final SP 800-232 and agree on output length."
+  ],
+  "quantum_model": "unspecified"
+}

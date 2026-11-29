@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "abc:implementation:parallelhash128-portable",
+  "record_type": "implementation",
+  "name": "ParallelHash128 in eleven ABC source implementations",
+  "sources": [
+    {
+      "path": "src/crypto/hash/parallelhash128/impl/c/parallelhash128.h"
+    },
+    {
+      "path": "src/crypto/hash/parallelhash128/impl/cpp/parallelhash128.hpp"
+    },
+    {
+      "path": "src/crypto/hash/parallelhash128/impl/csharp/ParallelHash128.cs"
+    },
+    {
+      "path": "src/crypto/hash/parallelhash128/impl/go/parallelhash128.go"
+    },
+    {
+      "path": "src/crypto/hash/parallelhash128/impl/java/ParallelHash128.java"
+    },
+    {
+      "path": "src/crypto/hash/parallelhash128/impl/javascript/index.mjs"
+    },
+    {
+      "path": "src/crypto/hash/parallelhash128/impl/kotlin/ParallelHash128.kt"
+    },
+    {
+      "path": "src/crypto/hash/parallelhash128/impl/python/abc_parallelhash128.py"
+    },
+    {
+      "path": "src/crypto/hash/parallelhash128/impl/rust/src/lib.rs"
+    },
+    {
+      "path": "src/crypto/hash/parallelhash128/impl/swift/AbcParallelHash128.swift"
+    },
+    {
+      "path": "src/crypto/hash/parallelhash128/impl/typescript/index.mts"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "subject_ref": "abc:construction:parallelhash128",
+  "origin": "first-party",
+  "revision": "0.1.0-research",
+  "path": "src/crypto/hash/parallelhash128/impl",
+  "languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "features": [
+    "byte-aligned",
+    "one-shot"
+  ],
+  "external_calls": [],
+  "target_refs": [],
+  "provider": "ABC portable source",
+  "maintenance": {
+    "state": "unknown"
+  },
+  "license": "Apache-2.0"
+}

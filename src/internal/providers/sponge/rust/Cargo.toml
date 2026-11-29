@@ -1,0 +1,35 @@
+[package]
+name = "abc-sponge"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
+
+[workspace]
+members = [
+    "vectors",
+    "../../../../crypto/hash/cshake128/impl/rust",
+    "../../../../crypto/hash/cshake256/impl/rust",
+    "../../../../crypto/mac/kmac128/impl/rust",
+    "../../../../crypto/mac/kmacxof128/impl/rust",
+    "../../../../crypto/mac/kmac256/impl/rust",
+    "../../../../crypto/mac/kmacxof256/impl/rust",
+    "../../../../crypto/hash/tuplehash128/impl/rust",
+    "../../../../crypto/hash/tuplehashxof128/impl/rust",
+    "../../../../crypto/hash/tuplehash256/impl/rust",
+    "../../../../crypto/hash/tuplehashxof256/impl/rust",
+    "../../../../crypto/hash/parallelhash128/impl/rust",
+    "../../../../crypto/hash/parallelhashxof128/impl/rust",
+    "../../../../crypto/hash/parallelhash256/impl/rust",
+    "../../../../crypto/hash/parallelhashxof256/impl/rust",
+    "../../../../crypto/hash/turboshake128/impl/rust",
+    "../../../../crypto/hash/turboshake256/impl/rust",
+    "../../../../crypto/hash/kt128/impl/rust",
+    "../../../../crypto/hash/kt256/impl/rust",
+    "../../../../crypto/hash/ascon-hash256/impl/rust",
+    "../../../../crypto/hash/ascon-xof128/impl/rust",
+]
+
+[dependencies]
+abc-keccak-p1600 = { path = "../../../../crypto/hash/keccak-p1600/impl/rust" }

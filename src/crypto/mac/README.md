@@ -13,6 +13,8 @@ confidentiality require protocol support. [RFC 2104](https://www.rfc-editor.org/
 | [HMAC-SHA-256](hmac-sha256/README.md) | Reusable secret key and 32-byte tag. Use for standardized keyed authentication and as the PRF in HKDF or PBKDF2. |
 | [HMAC-SHA-384](hmac-sha384/README.md) · [HMAC-SHA-512](hmac-sha512/README.md) | Reusable secret key and a full 48- or 64-byte tag. Match the SHA-2 version required by the format. |
 | [HMAC-SHA3-256](hmac-sha3-256/README.md) · [HMAC-SHA3-512](hmac-sha3-512/README.md) | HMAC with a SHA-3 hash and a full 32- or 64-byte tag. Match the protocol algorithm identifier. |
+| [KMAC128](kmac128/README.md) · [KMAC256](kmac256/README.md) | cSHAKE-based keyed MAC with an encoded tag length and optional protocol customization. |
+| [KMACXOF128](kmacxof128/README.md) · [KMACXOF256](kmacxof256/README.md) | Keyed extendable output for protocols that explicitly specify a KMACXOF PRF or tag. |
 | [Poly1305](poly1305/README.md) | Fresh, unpredictable 32-byte key per message and 16-byte tag. ChaCha20-Poly1305 derives the key from a unique nonce. |
 
 Each algorithm page links 11 language implementations and identifies the
@@ -21,3 +23,7 @@ protocol needs confidentiality together with authentication. The remaining
 qualification work includes source correspondence across the other language
 paths, target leakage checks and secret-state erasure evidence.
 [Portfolio verification](../../../docs/plan/portfolio-verification.md) · [Benchmark reproduction](../../../tools/benchmarks/README.md)
+
+The KMAC profiles follow Sections 4 and 8.4 of the December 2016 standard.
+Their qualification report covers key framing, known answers, and workload
+measurements. [NIST SP 800-185](https://csrc.nist.gov/pubs/sp/800/185/final) · [Sponge qualification](../../../docs/plan/sponge-qualification.md)

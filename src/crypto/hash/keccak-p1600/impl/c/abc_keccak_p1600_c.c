@@ -23,8 +23,8 @@ static inline void move_lane(uint64_t state[25], uint64_t *carried, unsigned lan
     *carried = saved;
 }
 
-void abc_keccak_p1600_c_permute(uint64_t state[ABC_KECCAK_C_LANES]) {
-    for (unsigned round = 0; round < 24; ++round) {
+static void permute(uint64_t state[ABC_KECCAK_C_LANES], unsigned first_round) {
+    for (unsigned round = first_round; round < 24; ++round) {
         uint64_t parity[5];
         for (unsigned x = 0; x < 5; ++x) {
             parity[x] = state[x] ^ state[x + 5] ^ state[x + 10] ^ state[x + 15] ^ state[x + 20];
@@ -74,6 +74,14 @@ void abc_keccak_p1600_c_permute(uint64_t state[ABC_KECCAK_C_LANES]) {
         }
         state[0] ^= round_constants[round];
     }
+}
+
+void abc_keccak_p1600_c_permute(uint64_t state[ABC_KECCAK_C_LANES]) {
+    permute(state, 0);
+}
+
+void abc_keccak_p1600_c_permute12(uint64_t state[ABC_KECCAK_C_LANES]) {
+    permute(state, 12);
 }
 
 static uint64_t load_lane(const uint8_t *bytes) {

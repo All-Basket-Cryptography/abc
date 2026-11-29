@@ -6,8 +6,8 @@
 | --- | --- |
 | [Authenticated encryption](aead/README.md) | Protect confidentiality and integrity with AES-GCM, AES-CCM, ChaCha20-Poly1305, and XChaCha20-Poly1305. |
 | [Block and stream ciphers](cipher/README.md) | Study or implement protocol-defined constructions using AES, ChaCha20, and XChaCha20. Protocols that need authenticated messages usually select an AEAD. |
-| [Hashes and XOFs](hash/README.md) | Produce fixed- or variable-length outputs with SHA-2, SHA-3, SHAKE, or BLAKE2. Keccak-p[1600,24] is the shared auxiliary permutation. |
-| [Message authentication](mac/README.md) | Authenticate messages with HMAC or one-time Poly1305. |
+| [Hashes and XOFs](hash/README.md) | Produce fixed or variable-length digests with SHA-2, SHA-3, SHAKE, BLAKE2, cSHAKE, TupleHash, ParallelHash, TurboSHAKE, KangarooTwelve, or Ascon. |
+| [Message authentication](mac/README.md) | Authenticate messages with HMAC, KMAC, or one-time Poly1305. |
 | [Key derivation](kdf/README.md) | Derive subkeys with HKDF or derive from passwords using PBKDF2, scrypt, or Argon2id. |
 | [Key agreement and encapsulation](agreement/README.md) | X25519 and ML-KEM-768. |
 | [Digital signatures](signature/README.md) | Ed25519, ECDSA P-256/SHA-256, and ML-DSA-65. |
@@ -34,3 +34,4 @@ to select a profile or the reproducibility guide to rerun its evidence.
 | Extended profiles | [Qualification](../../docs/plan/extended-qualification.md) |
 | Additional AES authenticated encryption | [Qualification](../../docs/plan/aes-aead-qualification.md) |
 | XChaCha profiles | [Qualification](../../docs/plan/xchacha-qualification.md) |
+| Sponge profiles | [cSHAKE, KMAC, TupleHash, ParallelHash, TurboSHAKE, KangarooTwelve and Ascon](../../docs/plan/sponge-qualification.md) |

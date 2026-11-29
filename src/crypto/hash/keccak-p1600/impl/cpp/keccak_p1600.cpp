@@ -86,10 +86,9 @@ std::uint8_t read_byte(const State& state, std::size_t offset) noexcept {
     return static_cast<std::uint8_t>(state[offset / 8] >> (8 * (offset % 8)));
 }
 
-}  // namespace
-
-void permute(State& state) noexcept {
-    for (const auto constant : round_constants) {
+void permute_from(State& state, std::size_t first_round) noexcept {
+    for (std::size_t i = first_round; i < round_constants.size(); ++i) {
+        const auto constant = round_constants[i];
         // Theta column parity.
         std::array<std::uint64_t, 5> parity;
         for (std::size_t x = 0; x < 5; ++x) {
@@ -120,6 +119,12 @@ void permute(State& state) noexcept {
         state[0] ^= constant;
     }
 }
+
+}  // namespace
+
+void permute(State& state) noexcept { permute_from(state, 0); }
+
+void permute12(State& state) noexcept { permute_from(state, 12); }
 
 Status Sponge::absorb(const std::uint8_t* input, std::size_t length) noexcept {
     if (length == 0) {

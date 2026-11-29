@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "abc:algorithm:turboshake128",
+  "record_type": "algorithm",
+  "name": "TurboSHAKE128",
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9861.html",
+      "locator": "Section 2 and Appendix A.2"
+    },
+    {
+      "path": "src/crypto/hash/turboshake128/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "hash-xof",
+  "family_ref": "abc:family:keccak-p1600-12",
+  "catalog_state": "indexed",
+  "lifecycle": "established",
+  "variant_refs": [],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [
+    "abc:literature:rfc-9861"
+  ],
+  "standard_refs": [
+    "abc:standard:fips-202-2015"
+  ],
+  "finding_refs": [],
+  "use_cases": [
+    "Extendable output in protocols that specify a reduced-round Keccak sponge and a domain byte."
+  ],
+  "limitations": [
+    "The ABC profile uses byte-aligned inputs and outputs.",
+    "The domain is a byte from 1 through 127 and the output must contain at least one byte."
+  ],
+  "assumptions": [
+    "Choose the output length required for the security goal. Protocols combining TurboSHAKE with KT avoid KT's domain values 0x06, 0x07 and 0x0B."
+  ],
+  "quantum_model": "unspecified"
+}

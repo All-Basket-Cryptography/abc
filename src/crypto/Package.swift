@@ -31,13 +31,94 @@ let package = Package(
         .library(name: "AbcAes256Ccm", targets: ["AbcAes256Ccm"]),
         .library(name: "AbcXchacha20", targets: ["AbcXchacha20"]),
         .library(name: "AbcXchacha20Poly1305", targets: ["AbcXchacha20Poly1305"]),
+        .library(name: "AbcCShake128", targets: ["AbcCShake128"]),
+        .library(name: "AbcCShake256", targets: ["AbcCShake256"]),
+        .library(name: "AbcKmac128", targets: ["AbcKmac128"]),
+        .library(name: "AbcKmac256", targets: ["AbcKmac256"]),
+        .library(name: "AbcKmacXof128", targets: ["AbcKmacXof128"]),
+        .library(name: "AbcKmacXof256", targets: ["AbcKmacXof256"]),
+        .library(name: "AbcTupleHash128", targets: ["AbcTupleHash128"]),
+        .library(name: "AbcTupleHash256", targets: ["AbcTupleHash256"]),
+        .library(name: "AbcTupleHashXof128", targets: ["AbcTupleHashXof128"]),
+        .library(name: "AbcTupleHashXof256", targets: ["AbcTupleHashXof256"]),
+        .library(name: "AbcParallelHash128", targets: ["AbcParallelHash128"]),
+        .library(name: "AbcParallelHash256", targets: ["AbcParallelHash256"]),
+        .library(name: "AbcParallelHashXof128", targets: ["AbcParallelHashXof128"]),
+        .library(name: "AbcParallelHashXof256", targets: ["AbcParallelHashXof256"]),
+        .library(name: "AbcTurboShake128", targets: ["AbcTurboShake128"]),
+        .library(name: "AbcTurboShake256", targets: ["AbcTurboShake256"]),
+        .library(name: "AbcKt128", targets: ["AbcKt128"]),
+        .library(name: "AbcKt256", targets: ["AbcKt256"]),
+        .library(name: "AbcAsconHash256", targets: ["AbcAsconHash256"]),
+        .library(name: "AbcAsconXof128", targets: ["AbcAsconXof128"]),
     ],
     dependencies: [
         .package(path: "../internal/providers/extended"),
         .package(path: "../internal/providers/aes-aead"),
         .package(path: "../internal/providers/xchacha"),
+        .package(path: "../internal/providers/sponge"),
     ],
     targets: [
+        .target(name: "AbcCShake128", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "hash/cshake128/impl/swift"),
+        .target(name: "AbcCShake256", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "hash/cshake256/impl/swift"),
+        .target(name: "AbcKmac128", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "mac/kmac128/impl/swift"),
+        .target(name: "AbcKmac256", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "mac/kmac256/impl/swift"),
+        .target(name: "AbcKmacXof128", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "mac/kmacxof128/impl/swift"),
+        .target(name: "AbcKmacXof256", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "mac/kmacxof256/impl/swift"),
+        .target(name: "AbcTupleHash128", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "hash/tuplehash128/impl/swift"),
+        .target(name: "AbcTupleHash256", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "hash/tuplehash256/impl/swift"),
+        .target(name: "AbcTupleHashXof128", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "hash/tuplehashxof128/impl/swift"),
+        .target(name: "AbcTupleHashXof256", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "hash/tuplehashxof256/impl/swift"),
+        .target(name: "AbcParallelHash128", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "hash/parallelhash128/impl/swift"),
+        .target(name: "AbcParallelHash256", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "hash/parallelhash256/impl/swift"),
+        .target(name: "AbcParallelHashXof128", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "hash/parallelhashxof128/impl/swift"),
+        .target(name: "AbcParallelHashXof256", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "hash/parallelhashxof256/impl/swift"),
+        .target(name: "AbcTurboShake128", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "hash/turboshake128/impl/swift"),
+        .target(name: "AbcTurboShake256", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "hash/turboshake256/impl/swift"),
+        .target(name: "AbcKt128", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "hash/kt128/impl/swift"),
+        .target(name: "AbcKt256", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "hash/kt256/impl/swift"),
+        .target(name: "AbcAsconHash256", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "hash/ascon-hash256/impl/swift"),
+        .target(name: "AbcAsconXof128", dependencies: [
+            .product(name: "AbcSponge", package: "sponge"),
+        ], path: "hash/ascon-xof128/impl/swift"),
         .target(name: "AbcSha224", dependencies: [
             .product(name: "AbcExtendedCrypto", package: "extended"),
         ], path: "hash/sha224/impl/swift"),

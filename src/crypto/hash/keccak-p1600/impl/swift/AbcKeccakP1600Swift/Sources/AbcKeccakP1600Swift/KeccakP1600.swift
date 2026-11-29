@@ -32,13 +32,19 @@ public enum KeccakP1600 {
         apply(&state)
     }
 
+    /// Applies the last twelve Keccak-p[1600] rounds in x + 5*y lane order.
+    public static func permute12(_ state: inout [UInt64]) throws {
+        guard state.count == laneCount else { throw KeccakError.invalidStateLength }
+        apply(&state, startingAt: 12)
+    }
+
     private static func rotate(_ word: UInt64, by distance: Int) -> UInt64 {
         (word << distance) | (word >> (64 - distance))
     }
 
-    fileprivate static func apply(_ state: inout [UInt64]) {
+    fileprivate static func apply(_ state: inout [UInt64], startingAt firstRound: Int = 0) {
         var parity = [UInt64](repeating: 0, count: 5)
-        for constant in roundConstants {
+        for constant in roundConstants[firstRound...] {
             for x in 0..<5 {
                 parity[x] = state[x] ^ state[x + 5] ^ state[x + 10] ^ state[x + 15] ^ state[x + 20]
             }

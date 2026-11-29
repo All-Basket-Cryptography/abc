@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "abc:implementation:ascon-hash256-portable",
+  "record_type": "implementation",
+  "name": "Ascon-Hash256 in eleven ABC source implementations",
+  "sources": [
+    {
+      "path": "src/crypto/hash/ascon-hash256/impl/c/ascon_hash256.h"
+    },
+    {
+      "path": "src/crypto/hash/ascon-hash256/impl/cpp/ascon_hash256.hpp"
+    },
+    {
+      "path": "src/crypto/hash/ascon-hash256/impl/csharp/AsconHash256.cs"
+    },
+    {
+      "path": "src/crypto/hash/ascon-hash256/impl/go/asconhash256.go"
+    },
+    {
+      "path": "src/crypto/hash/ascon-hash256/impl/java/AsconHash256.java"
+    },
+    {
+      "path": "src/crypto/hash/ascon-hash256/impl/javascript/index.mjs"
+    },
+    {
+      "path": "src/crypto/hash/ascon-hash256/impl/kotlin/AsconHash256.kt"
+    },
+    {
+      "path": "src/crypto/hash/ascon-hash256/impl/python/abc_ascon_hash256.py"
+    },
+    {
+      "path": "src/crypto/hash/ascon-hash256/impl/rust/src/lib.rs"
+    },
+    {
+      "path": "src/crypto/hash/ascon-hash256/impl/swift/AbcAsconHash256.swift"
+    },
+    {
+      "path": "src/crypto/hash/ascon-hash256/impl/typescript/index.mts"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "subject_ref": "abc:algorithm:ascon-hash256",
+  "origin": "first-party",
+  "revision": "0.1.0-research",
+  "path": "src/crypto/hash/ascon-hash256/impl",
+  "languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "features": [
+    "byte-aligned",
+    "one-shot"
+  ],
+  "external_calls": [],
+  "target_refs": [],
+  "provider": "ABC portable source",
+  "maintenance": {
+    "state": "unknown"
+  },
+  "license": "Apache-2.0"
+}

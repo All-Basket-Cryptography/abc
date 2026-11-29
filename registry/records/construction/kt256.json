@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "abc:construction:kt256",
+  "record_type": "construction",
+  "name": "KT256",
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9861.html",
+      "locator": "Section 3.4 and Appendix A.5"
+    },
+    {
+      "path": "src/crypto/hash/kt256/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "hash-xof",
+  "family_ref": "abc:family:keccak-p1600-12",
+  "catalog_state": "indexed",
+  "lifecycle": "established",
+  "variant_refs": [],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [
+    "abc:literature:rfc-9861"
+  ],
+  "standard_refs": [
+    "abc:standard:fips-202-2015"
+  ],
+  "finding_refs": [],
+  "use_cases": [
+    "Extendable-output hashing of large inputs using independently computable 8192-byte tree leaves."
+  ],
+  "limitations": [
+    "The ABC profile uses byte-aligned inputs and outputs.",
+    "The tree partitions the message, customization and customization length together. The output must contain at least one byte."
+  ],
+  "assumptions": [
+    "Interoperating implementations agree on customization and output length."
+  ],
+  "quantum_model": "unspecified",
+  "component_refs": [
+    "abc:algorithm:turboshake256"
+  ]
+}

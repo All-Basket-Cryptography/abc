@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "abc:implementation:turboshake128-portable",
+  "record_type": "implementation",
+  "name": "TurboSHAKE128 in eleven ABC source implementations",
+  "sources": [
+    {
+      "path": "src/crypto/hash/turboshake128/impl/c/turboshake128.h"
+    },
+    {
+      "path": "src/crypto/hash/turboshake128/impl/cpp/turboshake128.hpp"
+    },
+    {
+      "path": "src/crypto/hash/turboshake128/impl/csharp/TurboShake128.cs"
+    },
+    {
+      "path": "src/crypto/hash/turboshake128/impl/go/turboshake128.go"
+    },
+    {
+      "path": "src/crypto/hash/turboshake128/impl/java/TurboShake128.java"
+    },
+    {
+      "path": "src/crypto/hash/turboshake128/impl/javascript/index.mjs"
+    },
+    {
+      "path": "src/crypto/hash/turboshake128/impl/kotlin/TurboShake128.kt"
+    },
+    {
+      "path": "src/crypto/hash/turboshake128/impl/python/abc_turboshake128.py"
+    },
+    {
+      "path": "src/crypto/hash/turboshake128/impl/rust/src/lib.rs"
+    },
+    {
+      "path": "src/crypto/hash/turboshake128/impl/swift/AbcTurboShake128.swift"
+    },
+    {
+      "path": "src/crypto/hash/turboshake128/impl/typescript/index.mts"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "subject_ref": "abc:algorithm:turboshake128",
+  "origin": "first-party",
+  "revision": "0.1.0-research",
+  "path": "src/crypto/hash/turboshake128/impl",
+  "languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "features": [
+    "byte-aligned",
+    "one-shot"
+  ],
+  "external_calls": [],
+  "target_refs": [],
+  "provider": "ABC portable source",
+  "maintenance": {
+    "state": "unknown"
+  },
+  "license": "Apache-2.0"
+}

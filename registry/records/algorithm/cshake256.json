@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "abc:algorithm:cshake256",
+  "record_type": "algorithm",
+  "name": "cSHAKE256",
+  "sources": [
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/185/final",
+      "locator": "Section 3"
+    },
+    {
+      "path": "src/crypto/hash/cshake256/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "hash-xof",
+  "family_ref": "abc:family:sha-3",
+  "catalog_state": "indexed",
+  "lifecycle": "standardized",
+  "variant_refs": [],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [],
+  "standard_refs": [
+    "abc:standard:nist-sp-800-185-2016",
+    "abc:standard:fips-202-2015"
+  ],
+  "finding_refs": [],
+  "use_cases": [
+    "Domain-separated extendable output, including protocol-specific key fingerprints and unkeyed derivations."
+  ],
+  "limitations": [
+    "The ABC profile uses byte-aligned inputs and outputs.",
+    "An empty function name and an empty customization string give the corresponding SHAKE function."
+  ],
+  "assumptions": [
+    "Follow the standard's rules for function names. Applications can use the customization string to separate uses."
+  ],
+  "quantum_model": "unspecified"
+}

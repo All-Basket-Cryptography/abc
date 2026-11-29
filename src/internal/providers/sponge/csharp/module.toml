@@ -1,0 +1,37 @@
+schema_version = 1
+id = "sponge-csharp"
+owned_paths = [
+  "src/internal/providers/sponge/csharp",
+  "src/crypto/hash/cshake128/impl/csharp",
+  "src/crypto/hash/cshake256/impl/csharp",
+  "src/crypto/mac/kmac128/impl/csharp",
+  "src/crypto/mac/kmac256/impl/csharp",
+  "src/crypto/mac/kmacxof128/impl/csharp",
+  "src/crypto/mac/kmacxof256/impl/csharp",
+  "src/crypto/hash/tuplehash128/impl/csharp",
+  "src/crypto/hash/tuplehash256/impl/csharp",
+  "src/crypto/hash/tuplehashxof128/impl/csharp",
+  "src/crypto/hash/tuplehashxof256/impl/csharp",
+  "src/crypto/hash/parallelhash128/impl/csharp",
+  "src/crypto/hash/parallelhash256/impl/csharp",
+  "src/crypto/hash/parallelhashxof128/impl/csharp",
+  "src/crypto/hash/parallelhashxof256/impl/csharp",
+  "src/crypto/hash/turboshake128/impl/csharp",
+  "src/crypto/hash/turboshake256/impl/csharp",
+  "src/crypto/hash/kt128/impl/csharp",
+  "src/crypto/hash/kt256/impl/csharp",
+  "src/crypto/hash/ascon-hash256/impl/csharp",
+  "src/crypto/hash/ascon-xof128/impl/csharp",
+]
+shared_inputs = [
+  "src/internal/providers/sponge/vectors.txt",
+  "src/internal/providers/csharp/global.json",
+]
+dependencies = [{ module = "keccak-p1600-csharp-portable", type = "calls" }]
+
+[tasks.conformance]
+kind = "test"
+command = ["python", "-B", "src/internal/providers/sponge/csharp/check.py"]
+tools = ["python", "dotnet"]
+timeout_seconds = 240
+target = "dotnet10"
