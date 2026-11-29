@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "abc:algorithm:shake128",
+  "record_type": "algorithm",
+  "name": "SHAKE128",
+  "sources": [
+    {
+      "url": "https://csrc.nist.gov/pubs/fips/202/final",
+      "locator": "Sections 6.2 and A.2"
+    },
+    {
+      "path": "src/crypto/hash/shake128/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "hash-xof",
+  "family_ref": "abc:family:sha-3",
+  "catalog_state": "indexed",
+  "lifecycle": "standardized",
+  "variant_refs": [],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [],
+  "standard_refs": [
+    "abc:standard:fips-202-2015"
+  ],
+  "finding_refs": [],
+  "use_cases": [
+    "Use it for constructions that specify SHAKE128 and an exact output length, such as transcript hashing or expansion."
+  ],
+  "limitations": [
+    "Increasing the output length reaches the 128-bit security target and does not raise that target. Short outputs have correspondingly weaker generic bounds."
+  ],
+  "assumptions": [],
+  "quantum_model": "unspecified"
+}

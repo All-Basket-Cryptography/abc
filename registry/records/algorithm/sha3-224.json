@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "abc:algorithm:sha3-224",
+  "record_type": "algorithm",
+  "name": "SHA3-224",
+  "sources": [
+    {
+      "url": "https://csrc.nist.gov/pubs/fips/202/final",
+      "locator": "Sections 4 and 6.1"
+    },
+    {
+      "path": "src/crypto/hash/sha3-224/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "hash-xof",
+  "family_ref": "abc:family:sha-3",
+  "catalog_state": "indexed",
+  "lifecycle": "standardized",
+  "variant_refs": [],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [],
+  "standard_refs": [
+    "abc:standard:fips-202-2015"
+  ],
+  "finding_refs": [],
+  "use_cases": [
+    "Use it where a format requires the SHA-3 family and a 224-bit digest."
+  ],
+  "limitations": [
+    "The 224-bit output limits generic collision work relative to wider SHA-3 profiles. Select a keyed construction when authentication is required."
+  ],
+  "assumptions": [],
+  "quantum_model": "unspecified"
+}

@@ -1,0 +1,11 @@
+schema_version = 1
+id = "extended-cpp"
+owned_paths = ["src/crypto/providers/extended/cpp"]
+shared_inputs = ["src/crypto/providers/extended/vectors.txt"]
+dependencies = [{ module = "extended-c", type = "imports" }]
+
+[tasks.conformance]
+kind = "test"
+command = ["python","-B","src/crypto/providers/extended/c/check.py","--language","cpp"]
+tools = ["python","clang","clang++"]
+timeout_seconds = 240

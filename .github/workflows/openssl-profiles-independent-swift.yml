@@ -3,6 +3,8 @@ name: ABC independent Swift OpenSSL profiles
 on:
   pull_request:
     paths:
+      - 'src/crypto/providers/extended/swift/**'
+      - 'src/crypto/providers/extended/vectors.txt'
       - 'src/crypto/kdf/argon2id/impl/swift/**'
       - 'src/crypto/kdf/argon2id/impl/go/**'
       - 'src/crypto/hash/blake2b/impl/go/**'
@@ -63,5 +65,39 @@ jobs:
         with:
           name: abc-swift-${{ matrix.profile }}-macos-arm64
           path: dist/swift-openssl-profiles/
+          if-no-files-found: error
+          retention-days: 7
+  extended-swift:
+    name: Swift 6.1.2 macOS extended portfolio
+    runs-on: macos-15
+    timeout-minutes: 10
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Build the Swift library and replay all extended profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence=dist/swift-extended
+          mkdir -p "$evidence"
+          swift --version | tee "$evidence/toolchain.txt"
+          grep -E 'Apple Swift version 6\.1\.2([[:space:]]|$)' "$evidence/toolchain.txt"
+          grep -E '^Target: arm64-apple-macosx' "$evidence/toolchain.txt"
+          openssl="$(brew --prefix openssl@3)"
+          export PKG_CONFIG_PATH="$openssl/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+          pkg-config --modversion libcrypto | tee "$evidence/libcrypto.txt"
+          shasum -a 256 "$openssl/lib/libcrypto.3.dylib" | tee "$evidence/provider-sha256.txt"
+          shasum -a 256 src/crypto/providers/extended/vectors.txt | tee "$evidence/vector-sha256.txt"
+          swift run --package-path src/crypto/providers/extended/swift --configuration release \
+            -Xswiftc -warnings-as-errors abc-extended-kat src/crypto/providers/extended/vectors.txt \
+            | tee "$evidence/results.txt"
+          grep -F 'passed 112 vectors' "$evidence/results.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: abc-swift-extended-macos-arm64
+          path: dist/swift-extended/
           if-no-files-found: error
           retention-days: 7

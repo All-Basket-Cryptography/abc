@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "abc:algorithm:sha-512-224",
+  "record_type": "algorithm",
+  "name": "SHA-512/224",
+  "sources": [
+    {
+      "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "locator": "Sections 5.3.6 and 6.6"
+    },
+    {
+      "path": "src/crypto/hash/sha512-224/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "hash-xof",
+  "family_ref": "abc:family:sha-2",
+  "catalog_state": "indexed",
+  "lifecycle": "standardized",
+  "variant_refs": [],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [],
+  "standard_refs": [
+    "abc:standard:fips-180-4-2015"
+  ],
+  "finding_refs": [],
+  "use_cases": [
+    "Use it for formats that require the SHA-512/224 identifier or its exact 28-byte digest encoding."
+  ],
+  "limitations": [
+    "SHA-224 and SHA-512/224 have the same output length and separate compression and initialization rules."
+  ],
+  "assumptions": [],
+  "quantum_model": "unspecified"
+}

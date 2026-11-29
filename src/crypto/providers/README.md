@@ -8,6 +8,7 @@
 | [Python](python/README.md) | Python provider dependencies and setup for the profiles that use them. |
 | [C#](csharp/README.md) | Shared locked .NET provider setup used by the relevant leaves. |
 | [Formal tools](formal/README.md) | Shared formal replay provider setup. |
+| [Extended profiles](extended/README.md) | Language-specific implementations and provider entry points for the 20 additional profiles. |
 
 Each implementation README identifies whether the profile uses an original-language core, a language runtime provider, or a locked external implementation. Record the provider and version when comparing evidence. [Qualification matrix](../../../docs/plan/multi-language-qualification.md) · [Input contracts](../inputs/README.md)
 

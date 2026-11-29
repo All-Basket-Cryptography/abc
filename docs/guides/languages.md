@@ -1,5 +1,7 @@
 # Implementation languages
 
+The [extended portfolio](../../src/crypto/providers/extended/README.md) has another 20 profiles with entries in these same 11 languages. 同樣 11 種語言的新增方案請參閱擴充索引。
+
 [Guides](README.md) · [Algorithm families](../../src/crypto/README.md) · [繁體中文入口](../i18n/zh-Hant/README.md)
 
 ABC maintains the 20 portfolio profiles across 11 languages. Each link leads to the language-specific implementation and its API, build and test instructions. The separate auxiliary Keccak permutation also has language leaves. Use the [qualification matrix](../plan/multi-language-qualification.md) to check whether a particular path is a portable core, a runtime provider, or a binding, and to locate its evidence.

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "abc:construction:hkdf-sha-512",
+  "record_type": "construction",
+  "name": "HKDF-SHA-512",
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc5869.html",
+      "locator": "Sections 2.2, 2.3 and 3"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "locator": "Section 6.4"
+    },
+    {
+      "path": "src/crypto/kdf/hkdf-sha512/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "kdf-password",
+  "family_ref": "abc:family:hkdf",
+  "catalog_state": "indexed",
+  "lifecycle": "established",
+  "variant_refs": [],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [
+    "abc:literature:rfc-5869"
+  ],
+  "standard_refs": [
+    "abc:standard:fips-180-4-2015"
+  ],
+  "finding_refs": [],
+  "use_cases": [
+    "Use it for a protocol-defined SHA-512 key schedule that binds derived keys to distinct context labels."
+  ],
+  "limitations": [
+    "Use byte data and encode context unambiguously. For low-entropy passwords, use a dedicated password KDF and its resource policy. This profile accepts a zero-length output."
+  ],
+  "assumptions": [],
+  "quantum_model": "unspecified",
+  "component_refs": [
+    "abc:construction:hmac-sha-512"
+  ]
+}

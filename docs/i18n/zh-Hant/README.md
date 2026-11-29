@@ -2,7 +2,7 @@
 
 [English](../../../README.md) · [語言索引](../README.md) · [文件總覽](../../README.md) · [Apache-2.0](../../../LICENSE)
 
-All-Basket Cryptography（ABC）是開放原始碼的密碼學研究與工程專案。維護中的組合涵蓋 **20 種方案、11 種程式語言**。每個演算法把標準、學術文獻、可查閱的實作、測試向量、效能與證明放在同一條路徑。學術讀者可以重跑 Lean 或比較研究假設，工程團隊可以查明實際 provider、功能選項、SDK 介面及平台限制。 [20×11 驗證矩陣](../../plan/multi-language-qualification.md)
+All-Basket Cryptography（ABC）是開放原始碼的密碼學研究與工程專案。有[既有 20 種方案](../../plan/multi-language-qualification.md)和[新增 20 種方案](../../plan/extended-qualification.md)，共 11 種程式語言入口。各演算法連到標準、學術文獻、可查閱的實作、測試與證明。學術讀者可以重跑 Lean 或比較研究假設，工程團隊可以查明實際 provider、功能選項、SDK 介面及平台限制。
 
 ## 依任務開始
 

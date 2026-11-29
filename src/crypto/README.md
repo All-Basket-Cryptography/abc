@@ -17,3 +17,7 @@ Within an algorithm, start with its README for applications, strengths, trade-of
 ## 演算法索引
 
 上表依認證加密、底層密碼、雜湊、訊息認證、金鑰衍生、金鑰協議和簽章分類。各演算法頁均有繁體中文導讀、適用場景、參數與限制，並連到原始文獻、證明範圍、效能量測及各語言 API。工程選型可從[整合指南](../../docs/guides/integration.md)開始，重現實驗可從[研究指南](../../docs/guides/reproducibility.md)開始。
+
+## Extended profiles / 新增方案
+
+The [extended qualification table](../../docs/plan/extended-qualification.md) lists 20 further hash, MAC, KDF, cipher, and AEAD profiles alongside their standards and source. Choose a language in the [extended provider index](providers/extended/README.md). 新增方案的標準、形式化範圍、效能及 11 種語言入口均連結於上。
