@@ -1,5 +1,7 @@
 # Kotlin Pure deterministic ML-DSA-65
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
+
 The SDK derives a 1,952-byte public key and signs with a 32-byte seed.
 Signatures are 3,309 raw bytes. Messages may be empty. A binary context
 may be 0–255 bytes. The signer selects Pure ML-DSA's message domain

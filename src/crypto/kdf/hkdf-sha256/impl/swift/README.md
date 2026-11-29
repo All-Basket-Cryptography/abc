@@ -1,5 +1,7 @@
 # Swift HKDF-SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
+
 `AbcHkdfSha256Swift.HkdfSha256` provides extract, expand and derive. The
 implementation uses the native Swift HMAC package. It admits up to 8,160
 output bytes and requires at least 32 bytes of PRK for expansion. An omitted

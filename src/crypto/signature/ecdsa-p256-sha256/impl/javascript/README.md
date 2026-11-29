@@ -1,5 +1,7 @@
 # Deterministic ECDSA P-256 with SHA-256 in JavaScript
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
+
 The per-profile entry point is [`ecdsa_p256.mjs`](ecdsa_p256.mjs). The adapter calls the pinned Noble source package. Runtime tests run on Node.js.
 
 Use a 32-byte private scalar, SEC 1 compressed or uncompressed public keys for verification, and 64-byte IEEE P1363 signatures. The SDK returns the uncompressed key and preserves the original S value in deterministic output.

@@ -1,5 +1,7 @@
 # scrypt
 
+[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+
 The portable Rust implementation composes RFC 7914's PBKDF2-HMAC-SHA-256,
 Salsa20/8, BlockMix and ROMix. The caller supplies the memory for the
 initial parallel lanes, one reusable ROMix table and temporary BlockMix

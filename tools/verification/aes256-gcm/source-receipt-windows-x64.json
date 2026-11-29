@@ -25,19 +25,32 @@
     "tools/verification/probe/toolchain-candidate.json": "6953b42492bff08a40479725fec7ce922002bfdbe715afcaedf4f817f7621249",
     "src/crypto/aead/aes256-gcm/spec/Aes256GcmComposition.lean": "3e18e00ef63f79996efd2751cca4d27c1a0ee292ac983bb3f9d94f840ac3b9fd",
     "tools/verification/aes256-gcm/GhashSourceRefinement.lean": "1b5727f3a90d895b46fd83b0ffcbc65344334c4c5b794375e97260aaba055264",
-    "tools/verification/aes256-gcm/translate.py": "64e9b479f0b57fa90842c89970751efc6f8f5b1a86365a7ed1583172532a2582",
-    "tools/verification/aes256-gcm/check.py": "3fe492f0fb660c7ce9ed3da596ec2350ff9d0e452c9f70fa57ce69d88994c5d0",
+    "tools/verification/aes256-gcm/Aes256GcmSourceRefinement.lean": "34c7705b7dd9d7d1631f001200c713a66021ae6ace9565e89cd94b837d19d63e",
+    "tools/verification/aes256-gcm/translate.py": "b6b026a0be5f6483ecd49b7db9ddddba60566971b44057651f5fec2ea9691ae3",
+    "tools/verification/aes256-gcm/check.py": "4d668adc59d626a00defc0f83c056f07abe6989c1beefce2c3ebfd69e89c4573",
     "tools/build/rust/Cargo.toml": "9e8dd7579ad780836ce80f3a00639b171926d3435e15e3eb274c4fd67eb0d8f4",
     "tools/build/rust/Cargo.lock": "a3ee8405943bef38fef4f8127d96032013d10bc082ae0cb6ff9ccbd855178b5c",
     "src/crypto/aead/aes256-gcm/impl/rust/Cargo.toml": "bccad3abefdf7faa1d969bc42399af0ed20cb1e7dc83857cdfc8f798342f09a6",
-    "src/crypto/aead/aes256-gcm/impl/rust/src/lib.rs": "9f99dc4ce2bdc4a8627b2bef8b7c3fc23c75cceda6c1478e8f779de452d8af6b"
+    "src/crypto/aead/aes256-gcm/impl/rust/src/lib.rs": "9f99dc4ce2bdc4a8627b2bef8b7c3fc23c75cceda6c1478e8f779de452d8af6b",
+    "src/crypto/cipher/aes256/impl/rust/Cargo.toml": "6e8fe1b462a21fcb105c7dc04fe08e6bfd5fceceb49bab14017d2f80f14ac671",
+    "src/crypto/cipher/aes256/impl/rust/src/lib.rs": "d41eb0be25e3e779d6b5be5855b419ce1a516bc11cf7336fe45595ee7ed61599",
+    "src/crypto/cipher/aes256/spec/Aes256Byte.lean": "0b7be2a23dfd5632c70ae8e8dfa7490a6a82a62afdb414378eb50703d947d701",
+    "src/crypto/cipher/aes256/spec/Aes256SboxTable.lean": "3246bf4de7c236d937449dd0b2c32efb0350c888431fc99014eccd86e97e0fcf",
+    "src/crypto/cipher/aes256/spec/Aes256Block.lean": "2186ca58b33580bae0b3f9765571006354498ba228d5e359c84bbf286a0e0107",
+    "src/crypto/cipher/aes256/spec/Aes256BlockSourceRefinement.lean": "dbfd71c0cc2b473cfc32af677ff62147b5572ddadd3a055468ba74446c82d7a2",
+    "tools/verification/aes256/check.py": "3f3d0e834ef1de56ec708421a2d4ad21d9dce3c5d0d342d235fd5ad5e12423f3",
+    "tools/verification/aes256/check_blocks.py": "c7ea25f429b9e8e36a7679baf299594432addb4baeb3ec2ed3c537dfc38fab9b",
+    "tools/verification/aes256/block_llbc.py": "383934d2dd636ba1c53e59920002e080f65bef86eb4f6d536674c58e6f5e4163",
+    "tools/verification/aes256/block_model.py": "5df4e504172dfcdf5709f5e4d6ed12367929e81ae05bf02bb7b2ee7a7c285960",
+    "tools/verification/aes256/translate.py": "7c43bdbb4378adada784032fec695669bfee05d5b6c5ed42269a9cc21217af7b",
+    "tools/verification/aes256/Aes256SourceRefinement.lean": "3b08c331151c87108d59a1bb7c785deef6648c39cf924e0e1118333b60b1fb29"
   },
   "first": {
-    "llbc_sha256": "8e0a17665dd2a1e2e5da975fc6103340c7616ded01e964892760619cea024c07",
+    "llbc_sha256": "6625f80bceb921ee90f8735f63610037cd857194acdd44451b4d6e623a389d6c",
     "lean_model_sha256": "4fcf234b978b0f000cc3310e4499eee92cbe9f85bfe71c663acad6e76f58447c"
   },
   "second": {
-    "llbc_sha256": "d4421e06469ebac05b33fb0460fa7877db8886903bbd541adbeb28bedd04658a",
+    "llbc_sha256": "991a8d159428b3b0347459b52cb087c1f95119da04d8d3419531d7c04b4a54ab",
     "lean_model_sha256": "4fcf234b978b0f000cc3310e4499eee92cbe9f85bfe71c663acad6e76f58447c"
   },
   "theorems": {
@@ -245,5 +258,85 @@
     "status": "rejected",
     "changed_model_sha256": "18d6b659abd2e318fdf2c66097d1a40ef572f47ab2bd7fefb47575a116effe0f",
     "log": "reject-footer-wiring-mutant.log"
+  },
+  "provider_link": {
+    "status": "source_aes_gcm_composition_checked",
+    "aes_receipt": "aes-provider/run-d1uebf6d/result.json",
+    "aes_receipt_sha256": "c841b2f4f81d871a1b1f01039f511644329be1a8031cd21370e48ce196d8ce64",
+    "aes_block_model_sha256": "a5e43dfc8a1660095c16a032740956f151cb69e75aa21bc1d7d610d9a3a40de4",
+    "theorems": {
+      "Abc.Refine.Aes256Gcm.Portable.octets_words": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256Gcm.Portable.words_octets": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256Gcm.Portable.key_column_major": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256Gcm.Portable.blockFromAes_blockToAes": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256Gcm.Portable.blockToAes_blockFromAes": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256Gcm.Portable.counter_column_major": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256Gcm.Portable.hash_key_zero_block": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256Gcm.Portable.rust_aes_refines_fips": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256Gcm.Portable.seal_in_place_refines": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256Gcm.Portable.open_in_place_refines": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256Gcm.Portable.open_in_place_rejects_tag": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Abc.Refine.Aes256Gcm.Portable.seal_open_roundtrip": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "negative_checks": {
+      "signature": {
+        "status": "rejected",
+        "stage": "llbc_validation",
+        "log": "reject-provider-binding-mutant.log"
+      },
+      "byte_order": {
+        "status": "rejected",
+        "stage": "lean",
+        "model_sha256": "be54a4c4f922d9145d9e51d8ff071a58cde4a377c034d94c7f868b04dc63527b",
+        "log": "reject-provider-byte-order-mutant.log"
+      }
+    }
   }
 }

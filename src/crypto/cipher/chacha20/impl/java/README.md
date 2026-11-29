@@ -1,5 +1,7 @@
 # Java IETF ChaCha20
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
+
 The standalone JDK 17 implementation uses 32-byte keys, 12-byte
 nonces, and unsigned 32-bit initial block counters. `ChaCha20.block`
 returns a 64-byte keystream block. A `ChaCha20` context applies the

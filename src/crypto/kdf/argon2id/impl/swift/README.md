@@ -1,5 +1,7 @@
 # Argon2id in Swift
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
+
 `AbcArgon2idSwift` derives a raw Argon2id v1.3 tag from password,
 salt, optional secret and associated data. The API validates the
 32-bit limits, the valid work factors, at least eight salt bytes

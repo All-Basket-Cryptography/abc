@@ -1,5 +1,7 @@
 # Argon2id v1.3 in JavaScript
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
+
 The per-profile entry point is [`argon2id.mjs`](argon2id.mjs). The adapter delegates the cryptographic primitive to Node's linked OpenSSL.
 
 Derive a tag from password and salt bytes with explicit passes, lanes, output length and caller memory budget. Optional secret and associated data are byte strings. The budget charges the RFC-rounded matrix allocation plus output bytes and excludes provider overhead.

@@ -1,5 +1,7 @@
 # C++17 AES-256 with AES-NI
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
+
 Compile `aes256.cpp` as C++17 and include `aes256.hpp`. The x86-64 core
 uses the processor's AES round and key expansion instructions.
 `Cipher::initialize` checks CPUID, accepts a `Key` of 32 bytes and

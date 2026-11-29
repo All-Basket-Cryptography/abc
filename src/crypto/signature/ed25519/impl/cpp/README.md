@@ -1,5 +1,7 @@
 # Strict Ed25519 for C++17
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
+
 Compile `ed25519.cpp` with the OpenSSL development headers
 and link libcrypto. The API takes a 32-byte seed, derives a 32-byte
 public key and signs the supplied bytes in Pure Ed25519 mode. It

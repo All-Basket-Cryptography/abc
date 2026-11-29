@@ -1,5 +1,7 @@
 # ChaCha20 in C++
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
+
 Compile `chacha20.cpp` as C++17 and include `chacha20.hpp`. The
 `abc::native_chacha20` namespace provides fixed-width `Key`, `Nonce`
 and `Block` types. `stream_block` emits a 64-byte block. `apply` writes

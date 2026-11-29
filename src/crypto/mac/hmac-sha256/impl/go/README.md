@@ -1,5 +1,7 @@
 # Portable Go HMAC-SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+
 This research implementation computes the full 32-byte HMAC tag in Go. It uses
 ABC's portable Go SHA-256 for key normalization and both hash states. A key of
 up to 64 bytes is zero-padded. A longer key is hashed before padding. The key

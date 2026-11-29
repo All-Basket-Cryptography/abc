@@ -1,5 +1,7 @@
 # ChaCha20 in C#
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+
 `Abc.Cryptography.ChaCha20` exposes `ChaCha20Cipher.Block` and
 `ChaCha20Cipher.Xor` over byte spans with a 32-byte key, a 12-byte nonce,
 and a 32-bit initial counter. `Xor` accepts disjoint or exact in-place

@@ -1,5 +1,7 @@
 # ECMAScript cryptographic byte and word views
 
+[Cryptographic algorithms / 演算法](../README.md)
+
 The common input boundary reads the intrinsic typed-array tag, buffer,
 offset and element count. It admits `Uint8Array` or `Uint32Array` as
 requested, requires an attached, in-bounds ordinary `ArrayBuffer`, and

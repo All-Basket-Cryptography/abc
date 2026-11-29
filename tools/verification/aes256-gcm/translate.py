@@ -94,8 +94,8 @@ class ScalarLoop:
         if isinstance(term, dict):
             if "Value" in term and isinstance(term["Value"], list) and len(term["Value"]) == 2:
                 index, value = term["Value"]
-                if isinstance(value, dict) and set(value) == {"Scalar"}:
-                    require(index not in self.types or self.types[index] == value, "Conflicting LLBC scalar types")
+                if isinstance(value, dict) and set(value) in ({"Scalar"}, {"Adt"}, {"Ref"}, {"Array"}):
+                    require(index not in self.types or self.types[index] == value, "Conflicting LLBC types")
                     self.types[index] = value
                 if (isinstance(value, list) and len(value) == 2 and isinstance(value[0], dict)
                         and set(value[0]) in ({"Integer"}, {"Bool"}, {"Discriminant"})):
@@ -108,11 +108,13 @@ class ScalarLoop:
             for child in term:
                 self.collect_definitions(child)
 
-    def scalar_type(self, reference):
+    def type_data(self, reference):
         tag, data = tagged(reference)
-        require(tag in ("Value", "Deduplicated"), f"Unsupported scalar type reference: {tag}")
-        value = data[1] if tag == "Value" else self.types[data]
-        scalar = value["Scalar"]
+        require(tag in ("Value", "Deduplicated"), f"Unsupported type reference: {tag}")
+        return data[1] if tag == "Value" else self.types[data]
+
+    def scalar_type(self, reference):
+        scalar = self.type_data(reference)["Scalar"]
         if scalar == "Bool":
             return "Bool"
         width = scalar["Integer"]["Unsigned"]
@@ -120,6 +122,53 @@ class ScalarLoop:
             return self.pointer_bits
         require(width in ("U128", "U64", "U32", "U8"), f"Unsupported LLBC scalar type {scalar}")
         return int(width[1:])
+
+    def validate_aes_provider(self):
+        aes_crate = ident("abc_aes256")
+        provider = [entry for entry in self.type_declarations.values()
+                    if name_segments(entry) == [aes_crate, ident("Aes256")]]
+        error = "AES provider does not match abc_aes256::Aes256 new/encrypt signatures"
+        require(len(provider) == 1 and not provider[0]["item_meta"]["is_local"], error)
+        provider_type = provider[0]["def_id"]
+
+        def is_context(reference):
+            data = self.type_data(reference).get("Adt")
+            return (data is not None and data["id"] == provider_type and data["builtin"] is None
+                    and not any(data["generics"].values()))
+
+        def borrowed(reference, kind):
+            ref = self.type_data(reference).get("Ref")
+            require(ref is not None and ref[2] == kind, error)
+            return ref[1]
+
+        def is_byte_array(reference, width):
+            array = self.type_data(reference).get("Array")
+            return (array is not None and self.scalar_type(array[0]) == 8 and array[2] is None
+                    and self.constant(array[1]) == Expression(f"{width}#{self.pointer_bits}", self.pointer_bits))
+
+        def signature(method):
+            candidates = [entry for entry in self.functions.values()
+                          if name_segments(entry)[0] == aes_crate and name_segments(entry)[-1] == ident(method)]
+            require(len(candidates) == 1, error)
+            function = candidates[0]
+            segments = name_segments(function)
+            entry = segments[1].get("Impl", {}).get("Ty") if len(segments) == 3 else None
+            signature = function["signature"]
+            require(not function["item_meta"]["is_local"] and entry is not None
+                    and entry["kind"] == "InherentImplBlock" and not any(entry["params"].values())
+                    and is_context(entry["skip_binder"]) and signature["abi"] == "Rust"
+                    and not signature["is_unsafe"] and not signature["is_variadic"]
+                    and not any(value for key, value in function["generics"].items() if key != "regions"), error)
+            return signature
+
+        ctor = signature("new")
+        require(len(ctor["inputs"]) == 1 and is_byte_array(borrowed(ctor["inputs"][0], "Shared"), 32)
+                and is_context(ctor["output"]), error)
+        encrypt = signature("encrypt")
+        returned = self.type_data(encrypt["output"]).get("Adt")
+        require(len(encrypt["inputs"]) == 2 and is_context(borrowed(encrypt["inputs"][0], "Shared"))
+                and is_byte_array(borrowed(encrypt["inputs"][1], "Mut"), 16) and returned is not None
+                and returned["builtin"] == "Tuple" and not any(returned["generics"].values()), error)
 
     def signature(self, function, args, output):
         sig = function["signature"]
@@ -401,7 +450,7 @@ class ScalarLoop:
 
     def is_scalar(self, reference):
         tag, data = tagged(reference)
-        return tag == "Value" and "Scalar" in data[1] or tag == "Deduplicated" and data in self.types
+        return tag == "Value" and "Scalar" in data[1] or tag == "Deduplicated" and "Scalar" in self.types.get(data, {})
 
     def api_length_gate(self, name):
         """Check that `?` branches on the bounds of the two input slices."""
@@ -1221,6 +1270,7 @@ class ScalarLoop:
         return "\n".join(lines)
 
     def translate(self):
+        self.validate_aes_provider()
         statements = self.statements(self.body["body"])
         loops = [index for index, (tag, _) in enumerate(statements) if tag == "Loop"]
         require(len(loops) == 1 and statements[-1] == ("Return", None), "Expected one top-level loop and return")

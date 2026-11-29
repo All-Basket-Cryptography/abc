@@ -35,6 +35,6 @@
   "maintenance": {
     "state": "unknown"
   },
-  "license": "Pending project license decision",
+  "license": "Apache-2.0",
   "spec_ref": "abc:specification:hmac-sha-256-rfc2104"
 }

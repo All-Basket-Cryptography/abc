@@ -1,5 +1,7 @@
 # ChaCha20 in C
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
+
 Compile `abc_chacha20_c.c` as C11 and include `abc_chacha20_c.h`. The
 fixed-width interface takes a 32-byte key, 12-byte nonce and uint32
 counter. `abc_chacha20_c_block` emits an individual 64-byte block.

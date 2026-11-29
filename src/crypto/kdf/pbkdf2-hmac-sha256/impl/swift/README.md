@@ -1,5 +1,7 @@
 # Swift PBKDF2-HMAC-SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
+
 `AbcPbkdf2Sha256Swift.Pbkdf2Sha256.derive` uses the native Swift HMAC package.
 The iteration count and output length must both be positive. The
 implementation precomputes the keyed HMAC state once for all blocks and

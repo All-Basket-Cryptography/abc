@@ -1,5 +1,7 @@
 # Portable Java 17 PBKDF2-HMAC-SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
+
 This research core derives bytes using the independent Java HMAC and
 SHA-256 implementations. Provide password and salt as byte arrays. The
 iteration count is a long in `1..2^32-1` and the positive output length

@@ -36,5 +36,5 @@
   "maintenance": {
     "state": "unknown"
   },
-  "license": "First-party license decision pending."
+  "license": "Apache-2.0"
 }

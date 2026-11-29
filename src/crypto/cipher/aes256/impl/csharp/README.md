@@ -1,5 +1,7 @@
 # AES-256 C# SDK
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+
 The `Abc.Cryptography.Aes256` NuGet package targets .NET 10 and uses
 `System.Security.Cryptography.Aes` for its AES rounds and key schedule.
 The runtime selects the platform provider. The C# SDK validates the

@@ -1,5 +1,7 @@
 # Native Go Ed25519
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+
 `PublicKey` derives a 32-byte compressed public key from a 32-byte seed.
 `Sign` takes the same seed and signs the message in pure Ed25519 mode,
 returning 64 signature bytes. These APIs delegate key expansion and

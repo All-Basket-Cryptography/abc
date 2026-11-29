@@ -1,0 +1,15 @@
+All-Basket Cryptography (ABC)
+Copyright 2026 All-Basket Cryptography contributors
+
+First-party work in this repository is provided under the Apache License,
+Version 2.0. See LICENSE.
+
+The SHA-256 C implementation includes an HACL* and CPython source snapshot.
+The upstream license and copyright texts are in:
+  src/crypto/hash/sha256/impl/c/upstream/LICENSE-HACL
+  src/crypto/hash/sha256/impl/c/upstream/LICENSE-CPython
+The exact upstream revisions and file digests are recorded in:
+  src/crypto/hash/sha256/impl/c/upstream/source.json
+
+Other components retain applicable notices identified in their sources
+and distribution records. See docs/governance/licensing.md.

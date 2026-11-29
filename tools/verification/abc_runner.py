@@ -27,6 +27,13 @@ ENVIRONMENT_KEYS = {
     "LIB", "LIBPATH", "INCLUDE", "VCTOOLSINSTALLDIR", "WINDOWSSDKDIR", "WINDOWSSDKVERSION",
     "UCRTVERSION", "UNIVERSALCRTSDKDIR", "VSCMD_ARG_TGT_ARCH", "VSCMD_ARG_HOST_ARCH",
 }
+LOCAL_STORAGE_KEYS = {
+    "ABC_DATA_ROOT", "ABC_ARTIFACT_DIR", "ABC_LOG_DIR", "CARGO_TARGET_DIR", "ELAN_HOME", "GOPATH", "GOMODCACHE",
+    "GOCACHE", "NPM_CONFIG_CACHE", "NPM_CONFIG_LOGS_DIR", "PIP_CACHE_DIR", "PIP_LOG", "UV_CACHE_DIR",
+    "PYTHONPYCACHEPREFIX", "DOTNET_CLI_HOME", "DOTNET_BUNDLE_EXTRACT_BASE_DIR", "NUGET_PACKAGES",
+    "NUGET_HTTP_CACHE_PATH", "NUGET_PLUGINS_CACHE_PATH", "NUGET_SCRATCH", "GRADLE_USER_HOME", "ANDROID_USER_HOME",
+    "XDG_CACHE_HOME", "XDG_STATE_HOME", "JAVA_TOOL_OPTIONS", "MAVEN_OPTS",
+}
 VERIFIER_INPUTS = ("tools/abc_cli.py", "tools/verification/abc_graph.py", "tools/verification/abc_runner.py", "registry/policy/assurance-policy.json")
 
 
@@ -73,8 +80,11 @@ def _subset(plan, target):
     return [name for name in plan["selected_tasks"] if name in required]
 
 
-def _environment():
-    env = {key: value for key, value in os.environ.items() if key.upper() in ENVIRONMENT_KEYS}
+def _environment(domain):
+    allowed = ENVIRONMENT_KEYS
+    if domain == "local" and os.environ.get("ABC_DATA_ROOT"):
+        allowed = allowed | LOCAL_STORAGE_KEYS
+    env = {key: value for key, value in os.environ.items() if key.upper() in allowed}
     env.update({"TZ": "UTC", "LC_ALL": "C", "PYTHONUTF8": "1", "CARGO_NET_OFFLINE": "true"})
     return env
 
@@ -123,7 +133,7 @@ def _fresh_plan(repo, plan_path):
 
 
 def _fingerprints(repo, plan, domain, target=None):
-    env = _environment()
+    env = _environment(domain)
     tool_ids = {}
     policy = {name: _file_digest(repo / name) for name in VERIFIER_INPUTS}
     environment = {"platform": platform.platform(), "machine": platform.machine(), "variables": env}

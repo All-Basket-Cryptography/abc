@@ -1,5 +1,7 @@
 # C++ Keccak-p[1600,24]
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
+
 The portable C++17 core applies Keccak-p[1600,24] to 25 unsigned
 64-bit lanes in `x + 5*y` order. The SHA3-256 and SHAKE256 consumers
 share this permutation and a 136-byte sponge. The common sponge

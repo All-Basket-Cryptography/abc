@@ -1,5 +1,7 @@
 # ChaCha20-Poly1305 in C
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
+
 Compile `abc_chacha20_poly1305_c.c` and the C11 ChaCha20 and Poly1305
 cores. Add their include directories and include
 `abc_chacha20_poly1305_c.h` in the consumer. `abc_chacha20_poly1305_c_seal`

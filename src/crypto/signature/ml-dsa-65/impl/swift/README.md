@@ -1,5 +1,7 @@
 # Pure deterministic ML-DSA-65 in Swift
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
+
 `AbcMlDsa65Swift` derives a 1,952-byte public key from a 32-byte seed
 and returns 3,309-byte signatures. The adapter sets deterministic
 FIPS 204 signing explicitly, and accepts up to 255 bytes of binary

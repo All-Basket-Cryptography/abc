@@ -1,5 +1,7 @@
 # HMAC-SHA-256 in JavaScript
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
+
 `hmac.mjs` implements HMAC with the ABC JavaScript SHA-256 core. It
 normalizes keys larger than the 64-byte SHA-256 block with the local hash.
 `authenticate` returns the full 32-byte tag. `HmacSha256` supports incremental

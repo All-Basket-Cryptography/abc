@@ -1,5 +1,7 @@
 # Portable Rust GHASH and authentication gate refinement
 
+[Tool index / 工具索引](../README.md)
+
 Charon extracts the portable Rust AES-256-GCM `seal_in_place` and
 `open_in_place` call graphs with evaluated Rust constants.
 The translator checks the dataflow inside `authenticate`, including AES
@@ -73,10 +75,22 @@ only `propext`, `Classical.choice` and `Quot.sound`.
 [Proof source](GhashSourceRefinement.lean)
 · [NIST SP 800-38D](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf)
 
+The runner also verifies which provider the locked GCM crate uses. It
+checks that Cargo selects the replayed `abc-aes256` path and that the
+LLBC calls refer to its `Aes256::new` and `Aes256::encrypt` with a borrowed
+32-byte key and an in-place mutable 16-byte block. It reruns the AES
+source proofs with the same compiler, Lean version and target, then
+checks 12 linkage theorems. These proofs preserve big-endian byte order
+between the GCM words and the column-major AES representation. They
+prove both concrete API results, including ciphertext preservation on
+wrong tags and round trips on admitted lengths. The AES and GCM source
+models use the same verified AES key schedule and block encryption.
+[Provider linkage](Aes256GcmSourceRefinement.lean) · [AES block source replay](../aes256/README.md)
+
 The checker uses the standard library's functional contracts for slice
 partitioning, iteration, copying, big-endian conversion and `black_box`.
-The concrete AES block provider remains a source-proof boundary. Timing
-and compiler leakage require separate evidence.
+The source proof covers functional behavior. Timing and compiler leakage
+require separate evidence.
 [Rust `black_box`](https://doc.rust-lang.org/core/hint/fn.black_box.html)
 · [Rust slice `chunks_mut`](https://doc.rust-lang.org/std/primitive.slice.html#method.chunks_mut)
 · [Rust slice `as_chunks`](https://doc.rust-lang.org/std/primitive.slice.html#method.as_chunks)
@@ -109,7 +123,8 @@ replace the byte XOR with OR. The seal dataflow control makes both
 authentication inputs refer to AAD. The LLBC validator rejects that
 source mutation. Separate controls fill the unused GHASH tail bytes with
 `0x01` and swap the two footer length inputs inside `authenticate`.
-Lean rejects both mutations. The release
+Lean rejects both mutations. The linked replay also rejects a changed
+AES signature in LLBC and reversed AES input octets in Lean. The release
 test checks rejection and ciphertext preservation for each of the 128
 single-bit tag changes in example 5.
 [NIST AES-GCM examples](https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/AES_GCM.pdf)

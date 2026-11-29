@@ -1,5 +1,7 @@
 # Pure deterministic ML-DSA-65 in JavaScript
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
+
 The per-profile entry point is [`ml_dsa_65.mjs`](ml_dsa_65.mjs). The adapter calls the pinned Noble source package. Runtime tests run on Node.js.
 
 Use a 32-byte seed, a 1952-byte verification key and a 3309-byte signature. The raw context is optional and admits up to 255 bytes. Signing uses the deterministic FIPS 204 mode.

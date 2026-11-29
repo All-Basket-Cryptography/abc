@@ -1,5 +1,7 @@
 # IETF ChaCha20-Poly1305
 
+[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+
 This detached-tag research AEAD composes the ABC implementations of
 ChaCha20 and Poly1305. It derives a one-time MAC key from block zero, then
 uses counters 1 through `2^32 - 1` for payload blocks. Associated data and
@@ -41,16 +43,6 @@ returned bytes and error statuses. The round-trip theorem applies to
 all admitted messages. The error preservation theorem for the call
 model holds even without the functional contracts.
 
-The block function remains a parameter of this model. The linked
-extraction separately checks the Rust block implementation. Applying
-the composition theorem to the Rust program requires a source binding
-for the AEAD call sequence and proofs of its stream and incremental MAC
-contracts. Compiled timing, key erasure and cryptographic security games
-remain outside the functional model.
-[Rust block extraction](../../../../../tools/verification/chacha20/README.md)
-· [Rust AEAD source](../impl/rust/src/lib.rs)
-· [Lean source](ChaCha20Poly1305Rfc.lean)
-
 Lean 4.31.0 checks the models. The axiom reports for the named results
 admit only `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -58,6 +50,30 @@ admit only `propext`, `Classical.choice` and `Quot.sound`.
 lean -DwarningAsError=true src/crypto/aead/chacha20-poly1305/spec/ChaCha20Poly1305Lengths.lean
 lean -DwarningAsError=true src/crypto/aead/chacha20-poly1305/spec/ChaCha20Poly1305Rfc.lean
 ```
+
+## Rust source refinement
+
+Pinned Charon extraction and the restricted LLBC replay connect the two
+public Rust functions and their authentication helpers to Lean. The replay
+checks both counters, zero padding, the six ordered Poly1305 updates,
+and the full 16-byte XOR/OR tag reduction. The checked rejection path
+returns before a payload write. Lean proves that an overlength request
+returns the original buffer and that a wrong tag leaves the ciphertext
+unchanged. The successful result includes the exact detached tag and
+caller buffer, with the same payload length.
+[Rust AEAD source](../impl/rust/src/lib.rs) · [Source proof](ChaCha20Poly1305Source.lean) · [Windows replay](../../../../../tools/verification/chacha20-poly1305/source-receipt-windows-x64.json)
+
+The x86-64 composition instantiates both provider contracts. The stream
+adapter uses the extracted public ChaCha20 function for the counter-zero
+key and every admitted counter-one payload, with a separate theorem
+covering unchanged slices on counter exhaustion. The MAC adapter uses the
+extracted Poly1305 constructor, updates and finalizer for Rust-sized
+transcript chunks. The combined theorems connect the two public AEAD
+functions to the RFC, including the returned bytes, error statuses and
+round trip. The replay uses the standard-library models for slices and
+iterators and treats `black_box` as its functional identity. Native
+timing, key erasure and cryptographic security games remain separate.
+[Stream provider](ChaCha20Poly1305StreamProvider.lean) · [MAC provider](ChaCha20Poly1305PolyProvider.lean) · [Combined proof](ChaCha20Poly1305Concrete.lean) · [Replay instructions](../../../../../tools/verification/chacha20-poly1305/README.md)
 
 ## Design and security literature
 

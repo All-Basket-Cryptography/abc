@@ -1,5 +1,7 @@
 # ECMAScript crypto providers
 
+[Shared providers / 共用依賴](../README.md)
+
 Use Node 24.12.0 for the recorded run. Install the pinned Noble dependencies from the repository root.
 
 ```sh

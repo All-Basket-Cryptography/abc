@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use All-Basket Cryptography, cite the software and record the exact revision, implementation, target, and evidence you used."
+type: software
+title: "All-Basket Cryptography"
+authors:
+  - name: "All-Basket Cryptography contributors"
+repository-code: "https://github.com/All-Basket-Cryptography/abc"
+url: "https://github.com/All-Basket-Cryptography/abc"
+license: Apache-2.0
+keywords:
+  - cryptography
+  - formal verification
+  - interoperability
+  - reproducibility

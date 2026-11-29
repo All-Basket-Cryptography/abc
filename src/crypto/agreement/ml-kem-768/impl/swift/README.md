@@ -1,5 +1,7 @@
 # ML-KEM-768 in Swift
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
+
 `AbcMlKem768Swift` uses OpenSSL 3.5 for FIPS 203 operations. It accepts
 the seed-based private format of 64 bytes `d || z`, derives a
 1,184-byte encapsulation key and returns an owned 1,088-byte

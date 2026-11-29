@@ -1,6 +1,22 @@
-# ABC progress as of 2026-11-28
+# ABC project progress
 
 The [repository audit](repository-audit.md) records the handoff integrity check, original Git state, and scope. The archived [40-task backlog](../plan/abc/TASKS.json) and [current status overlay](tasks.json) preserve the full scope and prerequisites. Run `python -m tools.abc_cli status` for the combined board or `python -m tools.abc_cli docs build` for the static explorer. [Draft PR #1 qualification](pr-1-qualification.md) records the latest scope and hosted checks.
+
+## Latest reviewed baseline and candidate evidence
+
+- Main revision `627b4f8` includes the source-derived PBKDF2 and scrypt
+  compositions. The main native and Lean workflow passed, including 10,000
+  bounded-add and 678,237 SHA-256 differential inputs in the two Windows
+  jobs. [Merge](https://github.com/All-Basket-Cryptography/abc/pull/4) · [CI](https://github.com/All-Basket-Cryptography/abc/actions/runs/46184830658)
+- Candidate source revision `a76a2bc` adds end-to-end x86-64 Rust AES-256-GCM
+  and ChaCha20-Poly1305 refinements against extracted providers. The two
+  Linux proof replays passed. The separate runtime replay passed 200 Windows
+  cells and the 20 Swift profiles on macOS arm64. [AES-GCM and other Lean replays](https://github.com/All-Basket-Cryptography/abc/actions/runs/46187431134) · [ChaCha20-Poly1305 proof and composition](https://github.com/All-Basket-Cryptography/abc/actions/runs/46187434395)
+
+- The project documentation now connects the 20-profile portfolio and the
+  auxiliary Keccak permutation to its language leaves, source evidence,
+  SDKs and measurements. The first-party licensing decision is recorded as
+  Apache-2.0. [Documentation](../README.md) · [Licensing](../governance/licensing.md)
 
 ## Local checks
 

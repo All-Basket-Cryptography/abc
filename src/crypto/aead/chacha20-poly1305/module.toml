@@ -2,7 +2,8 @@ schema_version = 1
 id = "chacha20-poly1305-rust"
 owned_paths = ["src/crypto/aead/chacha20-poly1305"]
 cargo_manifests = ["src/crypto/aead/chacha20-poly1305/impl/rust/Cargo.toml"]
-lean_sources = { ChaCha20Poly1305Lengths = "src/crypto/aead/chacha20-poly1305/spec", ChaCha20Poly1305Rfc = "src/crypto/aead/chacha20-poly1305/spec" }
+lean_sources = { ChaCha20Poly1305Lengths = "src/crypto/aead/chacha20-poly1305/spec", ChaCha20Poly1305Rfc = "src/crypto/aead/chacha20-poly1305/spec", ChaCha20Poly1305Source = "src/crypto/aead/chacha20-poly1305/spec", ChaCha20Poly1305ProviderBytes = "src/crypto/aead/chacha20-poly1305/spec", ChaCha20Poly1305PolyProvider = "src/crypto/aead/chacha20-poly1305/spec", ChaCha20Poly1305StreamProvider = "src/crypto/aead/chacha20-poly1305/spec", ChaCha20Poly1305Concrete = "src/crypto/aead/chacha20-poly1305/spec" }
+lean_external_imports = { ChaCha20Poly1305Llbc = "tools/verification/chacha20-poly1305/translate.py", Aeneas = "tools/verification/probe/toolchain-candidate.json" }
 
 [tasks.test]
 kind = "test"

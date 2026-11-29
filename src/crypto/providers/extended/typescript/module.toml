@@ -1,0 +1,10 @@
+schema_version = 1
+id = "extended-typescript"
+owned_paths = ["src/crypto/providers/extended/typescript"]
+shared_inputs = ["src/crypto/providers/extended/vectors.txt","src/crypto/providers/extended/check-ecmascript.mjs","src/crypto/inputs/bytes.mts"]
+
+[tasks.conformance]
+kind = "test"
+command = ["node","src/crypto/providers/extended/check-ecmascript.mjs","typescript","src/crypto/providers/extended/vectors.txt"]
+tools = ["node"]
+timeout_seconds = 120

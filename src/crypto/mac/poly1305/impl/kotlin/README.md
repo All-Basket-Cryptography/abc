@@ -1,5 +1,7 @@
 # Poly1305 in Kotlin
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
+
 `Poly1305` takes a fresh 32-byte key for one message. Call `update` with
 whole arrays or public ranges and `finish` for the full 16-byte tag.
 Finishing closes the instance. `authenticate` provides one-shot use.

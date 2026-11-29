@@ -1,5 +1,7 @@
 # Go scrypt
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+
 `NewParameters(N, r, p)` checks RFC domain and machine-size bounds for
 the work table. `WorkspaceBytes` returns the bytes required for the
 input lanes, table and temporary block. `Derive` accepts an explicit

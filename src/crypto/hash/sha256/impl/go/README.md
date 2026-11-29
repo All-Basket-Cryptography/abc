@@ -1,5 +1,7 @@
 # Portable Go SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+
 ABC's independent research implementation uses Go word arithmetic and byte
 encoding. It implements the padding, schedule, compression, and digest encoding
 of FIPS 180-4 directly. `crypto/sha256` is used only by the tests as a separate

@@ -1,5 +1,7 @@
 # C# deterministic ECDSA P-256 with SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+
 The SDK accepts a 32-byte big-endian private scalar in the interval
 `1..n-1`. Public-key derivation emits an uncompressed SEC 1 point.
 Verification accepts exact compressed and uncompressed SEC 1

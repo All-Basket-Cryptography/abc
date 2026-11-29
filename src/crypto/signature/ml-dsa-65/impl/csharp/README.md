@@ -1,5 +1,7 @@
 # C# Pure deterministic ML-DSA-65
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+
 The SDK takes a 32-byte seed and emits a 1,952-byte public key and
 3,309-byte signature. It signs in Pure deterministic mode with a
 binary context of at most 255 bytes and accepts empty messages.

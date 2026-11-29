@@ -1,5 +1,7 @@
 # Pure Java SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
+
 `org.allbasket.abc.hash.sha256.Sha256` implements the whole-byte SHA-256 algorithm directly in Java. The implementation uses Java word arithmetic, a reusable message schedule, and explicit big-endian input and output. It has no native library or cryptographic-provider dependency. [FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final)
 
 Use `Sha256.hash(byte[])` for one-shot hashing or create a streaming instance and call `update(byte[])` or `update(byte[], offset, length)`. `digest()` returns a new 32-byte snapshot and leaves the message available for further updates. Slices are validated before state changes. The whole-byte length limit is (2^{61}-1) bytes. Share one instance across threads only with external synchronization.

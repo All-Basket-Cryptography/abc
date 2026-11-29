@@ -1,5 +1,7 @@
 # Python SHA3-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
+
 `sha3_256(data)` returns a one-shot digest. `Sha3_256().update(data)`
 absorbs more bytes, `digest()` returns a 32-byte snapshot, and
 `reset()` starts a new message. The inputs are one-dimensional buffers

@@ -1,5 +1,7 @@
 # Portable C# SHA-512
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+
 The managed `Abc.Cryptography.Sha512` package provides a streaming
 `Sha512Hasher`. `Update` adds a byte span, `Digest` writes a
 non-destructive snapshot and `Reset` starts a fresh message. The one-shot

@@ -1,5 +1,7 @@
 # SHA-256 differential fuzzing
 
+[Rust implementation](../README.md) · [SHA-256 specification](../../../spec/README.md)
+
 ```sh
 python -m tools.abc_cli fuzz --implementation sha256-abc-rust-portable --budget 5s
 ```

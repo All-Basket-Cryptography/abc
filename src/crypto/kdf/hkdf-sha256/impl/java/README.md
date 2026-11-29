@@ -1,5 +1,7 @@
 # Portable Java 17 HKDF-SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
+
 This research core implements extract, expand and derive using the
 independent Java HMAC and SHA-256 cores. Extract returns a fresh 32-byte
 PRK and an omitted salt uses the RFC default. Expand requires a PRK of

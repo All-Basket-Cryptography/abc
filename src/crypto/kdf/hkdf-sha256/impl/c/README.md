@@ -1,5 +1,7 @@
 # Native C HKDF-SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
+
 The native C API exposes extract, expand and derive in `abc_hkdf_sha256_c.h`. It streams each RFC 5869 HMAC input through the repository's native C HMAC-SHA-256 implementation, then copies the requested prefix of the expansion into the caller's output. [RFC 5869 §2](https://www.rfc-editor.org/rfc/rfc5869.html#section-2) · [Native C HMAC-SHA-256](../../../../mac/hmac-sha256/impl/c/README.md)
 
 An omitted salt uses 32 zero bytes. Extract writes 32 bytes and accepts a larger capacity. Expand requires at least 32 PRK bytes, encodes counters from 1 through 255 in one byte each, and accepts output lengths through 8,160 bytes. Null salt, IKM, info and expand or derive output are accepted at zero length. Caller output may overlap valid inputs. An error leaves output unchanged, including when a later expansion block fails.

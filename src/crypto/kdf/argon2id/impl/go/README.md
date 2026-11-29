@@ -1,5 +1,7 @@
 # Go Argon2id v1.3
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+
 The native Go profile accepts raw password, salt, secret and associated
 data. The core implements Argon2id version `0x13`, with data-independent
 addressing for the first two slices of the first pass and data-dependent

@@ -1,12 +1,24 @@
 schema_version = 1
 id = "aes256-gcm-source-formal"
 owned_paths = ["tools/verification/aes256-gcm"]
-lean_sources = { GhashSourceRefinement = "tools/verification/aes256-gcm" }
+lean_sources = { GhashSourceRefinement = "tools/verification/aes256-gcm", Aes256GcmSourceRefinement = "tools/verification/aes256-gcm" }
 lean_external_imports = { GhashLlbc = "tools/verification/aes256-gcm/translate.py" }
 shared_inputs = [
   "src/crypto/aead/aes256-gcm/spec/Aes256GcmComposition.lean",
   "src/crypto/aead/aes256-gcm/impl/rust/Cargo.toml",
   "src/crypto/aead/aes256-gcm/impl/rust/src/lib.rs",
+  "src/crypto/cipher/aes256/impl/rust/Cargo.toml",
+  "src/crypto/cipher/aes256/impl/rust/src/lib.rs",
+  "src/crypto/cipher/aes256/spec/Aes256Byte.lean",
+  "src/crypto/cipher/aes256/spec/Aes256SboxTable.lean",
+  "src/crypto/cipher/aes256/spec/Aes256Block.lean",
+  "src/crypto/cipher/aes256/spec/Aes256BlockSourceRefinement.lean",
+  "tools/verification/aes256/Aes256SourceRefinement.lean",
+  "tools/verification/aes256/check.py",
+  "tools/verification/aes256/check_blocks.py",
+  "tools/verification/aes256/block_llbc.py",
+  "tools/verification/aes256/block_model.py",
+  "tools/verification/aes256/translate.py",
   "tools/build/rust/Cargo.toml",
   "tools/build/rust/Cargo.lock",
   "tools/verification/probe/toolchain-candidate.json",
@@ -16,4 +28,4 @@ shared_inputs = [
 kind = "formal"
 command = ["python", "-B", "tools/verification/aes256-gcm/check.py", "--check-mutant"]
 tools = ["python", "charon", "lean", "cargo", "rustc", "rustup"]
-timeout_seconds = 240
+timeout_seconds = 480

@@ -1,5 +1,7 @@
 # HKDF-SHA-256 in TypeScript
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
+
 `extract`, `expand` and `derive` implement RFC 5869 using ABC's TypeScript
 HMAC-SHA-256. Extract returns a 32-byte PRK. An omitted salt is expressed as
 `null`. Expand accepts PRKs of at least 32 bytes and output lengths from

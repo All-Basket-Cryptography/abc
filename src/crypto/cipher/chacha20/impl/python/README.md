@@ -1,5 +1,7 @@
 # ChaCha20 in Python
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
+
 The standalone module uses Python integers reduced to 32-bit words
 for the additions, XOR operations, and rotations of RFC 8439.
 It accepts contiguous byte buffers containing a 32-byte key and a

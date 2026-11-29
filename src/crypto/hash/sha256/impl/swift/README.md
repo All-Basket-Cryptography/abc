@@ -1,5 +1,7 @@
 # Swift SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
+
 `AbcSha256Swift.Sha256` implements whole-byte SHA-256 directly in Swift. The library uses Swift standard-library arrays, fixed-width integer arithmetic, and bit operations. Apple CryptoKit supplies the independent oracle in the test target. [FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final)
 
 Use `Sha256.hash([UInt8])` for one-shot hashing. Streaming instances accept a full byte array or a validated slice. `digest()` returns a 32-byte snapshot while preserving the stream. Copies can be updated independently, and a rejected update preserves the state.

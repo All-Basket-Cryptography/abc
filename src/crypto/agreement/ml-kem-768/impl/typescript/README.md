@@ -1,5 +1,7 @@
 # ML-KEM-768 in TypeScript
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
+
 The per-profile entry point is [`ml_kem_768.mts`](ml_kem_768.mts). The adapter calls the pinned Noble source package. Runtime tests run on Node.js.
 
 Use a 64-byte d∥z seed, a 1184-byte encapsulation key and a 1088-byte ciphertext. Encapsulation uses fresh provider randomness. A correctly sized altered ciphertext produces a 32-byte implicit-rejection secret.

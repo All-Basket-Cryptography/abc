@@ -1,5 +1,7 @@
 # Java SHAKE256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
+
 The native Java profile exposes `hash`, `update`, `reset` and `finish`.
 Finalization returns an independent reader at byte offset zero and
 keeps the absorber available for more input. The reader can return new

@@ -1,5 +1,7 @@
 # Argon2id v1.3 in Python
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
+
 The per-profile entry point is [`abc_argon2id.py`](abc_argon2id.py). The Python API delegates the cryptographic primitive to the pinned cryptography wheel's OpenSSL provider.
 
 Derive a tag from password and salt bytes with explicit passes, lanes, output length and caller memory budget. Optional secret and associated data are byte strings. The budget charges the RFC-rounded matrix allocation plus output bytes and excludes provider overhead.

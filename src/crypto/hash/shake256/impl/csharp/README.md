@@ -1,5 +1,7 @@
 # C# SHAKE256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+
 The native C# profile exposes `HashData`, `Update`, `Reset` and `Finish`.
 Finalization returns an independent reader at byte offset zero and
 keeps the absorber available for more input. The reader can return new

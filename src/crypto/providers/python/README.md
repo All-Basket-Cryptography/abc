@@ -1,5 +1,7 @@
 # Python crypto provider
 
+[Shared providers / 共用依賴](../README.md)
+
 The recorded target is CPython 3.13 on Windows x64. Install the wheel set with hash verification into the active virtual environment, from the repository root.
 
 ```sh

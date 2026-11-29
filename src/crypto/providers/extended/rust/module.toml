@@ -1,0 +1,23 @@
+schema_version = 1
+id = "extended-rust"
+owned_paths = ["src/crypto/providers/extended/rust"]
+shared_inputs = ["src/crypto/providers/extended/vectors.txt"]
+cargo_manifests = ["src/crypto/providers/extended/rust/Cargo.toml"]
+
+[tasks.conformance]
+kind = "test"
+command = ["cargo","+1.92.0","run","--release","--locked","--offline","--manifest-path","src/crypto/providers/extended/rust/Cargo.toml","--bin","abc-extended-kat","--","src/crypto/providers/extended/vectors.txt"]
+tools = ["cargo","rustc","rustup"]
+timeout_seconds = 360
+
+[tasks.boundaries]
+kind = "test"
+command = ["cargo", "+1.92.0", "test", "--release", "--locked", "--offline", "--manifest-path", "src/crypto/providers/extended/rust/Cargo.toml"]
+tools = ["cargo", "rustc", "rustup"]
+timeout_seconds = 360
+
+[tasks.contracts]
+kind = "formal"
+command = ["lean", "-DwarningAsError=true", "src/crypto/providers/extended/rust/spec/Contracts.lean"]
+tools = ["lean"]
+timeout_seconds = 120

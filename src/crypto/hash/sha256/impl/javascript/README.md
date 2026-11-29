@@ -1,5 +1,7 @@
 # Portable JavaScript SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
+
 `sha256.mjs` implements byte-oriented SHA-256 directly in JavaScript. The
 compressor updates a circular 16-word schedule as the rounds consume it.
 `sha256(input)` and the `Sha256` streaming context accept `Uint8Array` input.

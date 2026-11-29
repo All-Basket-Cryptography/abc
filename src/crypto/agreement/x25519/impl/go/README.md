@@ -1,5 +1,7 @@
 # X25519 in Go
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+
 This module exposes the RFC 7748 exchange using Go's standard native
 `crypto/ecdh` X25519 implementation. `NewPrivateKey` accepts a raw
 32-byte scalar whose entropy comes from the caller. The resulting

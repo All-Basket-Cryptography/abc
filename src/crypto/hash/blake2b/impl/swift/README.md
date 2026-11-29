@@ -1,5 +1,7 @@
 # Swift BLAKE2b
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
+
 Add the `AbcBlake2bSwift` package and import its library. Its Swift
 core implements sequential, unkeyed BLAKE2b with 1–64-byte digests.
 The parameter block binds the digest size. The 128-bit count tracks

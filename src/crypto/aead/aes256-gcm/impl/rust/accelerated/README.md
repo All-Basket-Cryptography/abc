@@ -1,5 +1,7 @@
 # Accelerated AES-256-GCM in Rust
 
+[Rust implementation](../README.md) · [AES-256-GCM](../../../README.md)
+
 This standalone research profile uses the native RustCrypto AES-GCM
 provider with the `aes` and `zeroize` features. The API takes a 32-byte
 key and a 96-bit nonce and produces a separate 128-bit tag. Use a

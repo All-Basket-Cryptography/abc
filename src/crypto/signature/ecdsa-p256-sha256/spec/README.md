@@ -1,5 +1,7 @@
 # Deterministic ECDSA P-256 with SHA-256
 
+[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+
 This Rust research API uses RustCrypto `p256` 0.14.0 at upstream commit
 `27e62fdf973ef5f1b0a81d4577bec0aa323cde5f`. The standalone workspace locks
 the full dependency graph and enables the upstream `ecdsa` feature with

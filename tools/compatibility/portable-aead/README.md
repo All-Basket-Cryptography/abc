@@ -1,5 +1,7 @@
 # Portable AEAD interoperability and measurement
 
+[Tool index / 工具索引](../README.md)
+
 The command below compares the exact Rust AES-256-GCM and
 ChaCha20-Poly1305 profile with Node's OpenSSL-backed implementation. It
 checks complete ciphertexts and tags for 348 public cases. The Rust

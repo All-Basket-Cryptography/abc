@@ -8,7 +8,7 @@ An approved baseline supplies the expected theorem and specification. It re-extr
 
 ## Sources and literature
 
-Records identify original publication or repository, exact edition or revision, language, original license, and scope. Catalog-only records cite primary sources and can describe historical security status. Integrated upstream implementations have reproduction and patch tracking. ABC-maintained adaptations have first-party owners, original-language lineage, a modification log, and explicit support. Only import content with an applicable redistribution grant. Otherwise keep bibliographic data and links. Preserve notices and obtain separate review for ambiguous rights. The handoff’s proposed first-party license is pending confirmation by the repository owner.
+Records identify original publication or repository, exact edition or revision, language, original license, and scope. Catalog-only records cite primary sources and can describe historical security status. Integrated upstream implementations have reproduction and patch tracking. ABC-maintained adaptations have first-party owners, original-language lineage, a modification log, and explicit support. Only import content with an applicable redistribution grant. Otherwise keep bibliographic data and links. Preserve notices and obtain separate review for ambiguous rights. The repository uses [Apache-2.0](../../LICENSE) for first-party work. The [licensing guide](../governance/licensing.md) lists third-party and distribution boundaries.
 
 ## CI and evidence
 

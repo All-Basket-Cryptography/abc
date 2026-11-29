@@ -1,5 +1,7 @@
 # Pure deterministic ML-DSA-65 in Python
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
+
 The per-profile entry point is [`abc_ml_dsa_65.py`](abc_ml_dsa_65.py). The Python API uses cryptography for key derivation and verification and an explicitly selected OpenSSL 3.5+ libcrypto for deterministic signing. Set `ABC_OPENSSL_LIBRARY` to its absolute path or pass a `DeterministicSigner` instance.
 
 Use a 32-byte seed, a 1952-byte verification key and a 3309-byte signature. The raw context is optional and admits up to 255 bytes. Signing uses the deterministic FIPS 204 mode.

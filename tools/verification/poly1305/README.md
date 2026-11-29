@@ -1,5 +1,7 @@
 # Rust Poly1305 source refinement
 
+[Tool index / 工具索引](../README.md)
+
 The pinned Charon and Aeneas tools translate the public `authenticate`
 entry point and its reachable bodies, including `Poly1305::new`, `update`,
 and `finalize`. Extraction targets `x86_64-unknown-linux-gnu` with default

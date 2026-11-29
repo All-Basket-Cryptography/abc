@@ -1,5 +1,7 @@
 # ECMAScript byte-view qualification
 
+[Tool index / 工具索引](../README.md)
+
 The suite exercises the 20 portfolio profiles from their normal JavaScript
 and TypeScript entry points. For each tested byte argument, the suite
 compares an ordinary `Uint8Array` with a same-content, nonzero-offset view

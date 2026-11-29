@@ -1,5 +1,7 @@
 # Kotlin SHA-512
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
+
 The JVM core implements FIPS 180-4 SHA-512 in Kotlin with fixed-width
 `Long` arithmetic and a rolling 16-word schedule. `update` accepts a
 whole array or a checked slice. `digest` returns an independent output

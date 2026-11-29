@@ -1,5 +1,7 @@
 # X25519 in Python
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
+
 The per-profile entry point is [`abc_x25519.py`](abc_x25519.py). The Python API delegates the cryptographic primitive to the pinned cryptography wheel's OpenSSL provider.
 
 Derive a public key or shared secret from 32-byte inputs. The peer coordinate is masked and reduced modulo 2²⁵⁵−19. Low-order input yields a failed exchange. Bind the key exchange to the calling protocol.

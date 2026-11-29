@@ -1,5 +1,7 @@
 # Python SHAKE256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
+
 `shake256(data, size)` returns a one-shot output with a nonnegative byte
 length. `Shake256().update(data)` absorbs additional one-dimensional
 byte buffers and `finalize()` creates an independent reader without

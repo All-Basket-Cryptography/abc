@@ -1,0 +1,151 @@
+{
+  "status": "source_symbolic_replay_and_lean_refinement_checked",
+  "target": "x86_64-pc-windows-msvc",
+  "rust": "rustc 1.100.0-nightly (8fa1c96cf 2026-08-17)\nbinary: rustc\ncommit-hash: 8fa1c96cfd489e4c27654c144ae871ce2c4db6c6\ncommit-date: 2026-08-17\nhost: x86_64-pc-windows-msvc\nrelease: 1.100.0-nightly\nLLVM version: 23.1.0",
+  "charon": "0.1.254 (b104e24fea7d721b71e6c39fd70f26ff20bc0980)",
+  "lean": "Lean (version 4.31.0, x86_64-w64-windows-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+  "selection": [
+    "--preset=aeneas",
+    "--consts",
+    "values",
+    "--start-from",
+    "crate::seal_in_place",
+    "--start-from",
+    "crate::open_in_place"
+  ],
+  "cargo": [
+    "--locked",
+    "--offline",
+    "--no-default-features",
+    "--lib",
+    "--target",
+    "x86_64-pc-windows-msvc"
+  ],
+  "source_digests": {
+    "tools/verification/probe/toolchain-candidate.json": "6953b42492bff08a40479725fec7ce922002bfdbe715afcaedf4f817f7621249",
+    "src/crypto/aead/chacha20-poly1305/spec/ChaCha20Poly1305Rfc.lean": "17323f0b6dd5520b946a21b9e7bead2ddbae7a2a31b7a8cda64939934242e750",
+    "src/crypto/aead/chacha20-poly1305/spec/ChaCha20Poly1305Source.lean": "465d44f139a27e328579620e07c12c1349c4d25d333a6746f915df346571fa3f",
+    "tools/verification/chacha20-poly1305/check.py": "3e5c6cbd544e586cb2566d752817aca17a5c38a159001419eb55467e81aeb1db",
+    "tools/verification/chacha20-poly1305/llbc.py": "fb37ed7e505d56e8e0b382129468009c75605e6af2c61852e7c704de3fe535a4",
+    "tools/verification/chacha20-poly1305/translate.py": "1c63f713b72ccbbc269f81586b9f7af7327d08cfb64415a3d184211b8269c5c5",
+    "tools/verification/pbkdf2/llbc.py": "fc6783c2c002bf5104bbdf6dccfb7e3c13e1d0350327b9976d99dceefbfc38af",
+    "tools/verification/keccak/llbc.py": "a71a02fd13ee906be1d484a334c5c3f82ff2eb32e9c03a5ed3343d0b3425a75f",
+    "tools/build/rust/Cargo.toml": "9e8dd7579ad780836ce80f3a00639b171926d3435e15e3eb274c4fd67eb0d8f4",
+    "tools/build/rust/Cargo.lock": "a3ee8405943bef38fef4f8127d96032013d10bc082ae0cb6ff9ccbd855178b5c",
+    "src/crypto/aead/chacha20-poly1305/impl/rust/Cargo.toml": "b250411bf8472b3e7246367238e54e4944b941ceb85114befde0f7a0c043c0f7",
+    "src/crypto/aead/chacha20-poly1305/impl/rust/src/lib.rs": "9ae8b49dda839c7935f049569c50ff98e789795c32742f35f5b9798cd51c811c",
+    "src/crypto/cipher/chacha20/impl/rust/Cargo.toml": "96ecc9f20b1de8955dac16b0c5c01d511a771aad488b61d501d278bf0504a9bb",
+    "src/crypto/cipher/chacha20/impl/rust/src/lib.rs": "0326c54e1d2329f2b9a34864080799cdabda952488aa9033ea65853f6ff8a5cc",
+    "src/crypto/mac/poly1305/impl/rust/Cargo.toml": "58c0d2fafe8cb28f8d873007c7257c72c35d407ff015457692a19cb509fd0ebc",
+    "src/crypto/mac/poly1305/impl/rust/src/lib.rs": "7e5e177c5c72f6652e3b583515e2d8e309985677c841a73fb0a89a390ddcdc04"
+  },
+  "first": {
+    "llbc_sha256": "c875a3236e3ec11e7348331506c250acf834b694bbfe1e03cf3f0f728a87ac35",
+    "lean_model_sha256": "691623935255e1a46cc62e3f9f3fe0c5593970c4b34d7059cf635fecfeb024cf"
+  },
+  "second": {
+    "llbc_sha256": "5a12705a4f71df1e478233e8460647cd63d2244c6245e6bb2a81f517e778dedb",
+    "lean_model_sha256": "691623935255e1a46cc62e3f9f3fe0c5593970c4b34d7059cf635fecfeb024cf"
+  },
+  "theorems": {
+    "Abc.Refine.ChaCha20Poly1305.sourceLengthCheck_refines": [
+      "propext"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourcePadding_refines": [],
+    "Abc.Refine.ChaCha20Poly1305.sourceLengthBytes_refines": [],
+    "Abc.Refine.ChaCha20Poly1305.sourceChunks_refines": [
+      "propext"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourceTagDifference_refines": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourceTagCheck_refines": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourceAuthenticate_calls": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourceSeal_calls": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourceOpen_calls": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourceAuthenticate_refines": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourceSeal_refines": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourceOpen_refines": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourceSeal_overlength": [
+      "propext"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourceOpen_overlength": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourceOpen_error_preserves_bytes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourceOpen_rejects_wrong_tag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourceSeal_error_preserves_bytes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourceSeal_buffer_length": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourceOpen_buffer_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abc.Refine.ChaCha20Poly1305.sourceOpen_seal_roundtrip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "negative_checks": {
+    "payload-bound": {
+      "status": "rejected_by_lean",
+      "llbc_sha256": "060dd02a7769677d28ad5c274bcdb52278fc9a8c5dec480c0cc06c30e244a0c4",
+      "lean_model_sha256": "034b8658e789ad5bbe71e6c0fc3b0df81b6a1fbfbc4ed6805c390b02ec7fc451",
+      "log": "reject-payload-bound.log"
+    },
+    "transcript-length": {
+      "status": "rejected_by_symbolic_replay",
+      "llbc_sha256": "c5e908330ed8e516a589c2cf4b61ebbd05c6baf09320ae6a619e6dc10af7f8d2",
+      "log": "reject-transcript-length.log"
+    },
+    "tag-fold": {
+      "status": "rejected_by_symbolic_replay",
+      "llbc_sha256": "48a29550db5e14f2870cddac483d4c36c9defb99143c3f81e311eb84deb2f398",
+      "log": "reject-tag-fold.log"
+    },
+    "premature-payload-write": {
+      "status": "rejected_by_symbolic_replay",
+      "llbc_sha256": "a88293efc63476b853c08307822d551e35db1a8354d499c0099f1f105dc21b3c",
+      "log": "reject-premature-payload-write.log"
+    }
+  }
+}

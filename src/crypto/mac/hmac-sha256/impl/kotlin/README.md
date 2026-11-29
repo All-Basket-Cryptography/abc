@@ -1,5 +1,7 @@
 # Kotlin HMAC-SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
+
 `org.allbasket.abc.mac.hmacsha256.kotlin.HmacSha256` uses the independent Kotlin
 SHA-256 core for key normalization and both HMAC passes. `authenticate`
 returns the full 32-byte tag. A streaming instance accepts a full array or a

@@ -1,5 +1,7 @@
 # ML-KEM-768 in Python
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
+
 The per-profile entry point is [`abc_ml_kem_768.py`](abc_ml_kem_768.py). The Python API delegates the cryptographic primitive to the pinned cryptography wheel's OpenSSL provider.
 
 Use a 64-byte d∥z seed, a 1184-byte encapsulation key and a 1088-byte ciphertext. Encapsulation uses fresh provider randomness. A correctly sized altered ciphertext produces a 32-byte implicit-rejection secret.

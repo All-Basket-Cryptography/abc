@@ -1,5 +1,7 @@
 # Argon2id v1.3
 
+[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+
 The portable Rust core implements the Argon2id type and version `0x13`
 from RFC 9106. It uses the repository's portable BLAKE2b core for the
 parameter and initial-block hashing and the variable-length tag. The memory

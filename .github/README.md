@@ -1,6 +1,22 @@
-# Pull request assurance
+# GitHub Actions and trust domains
 
-The first pull request starts from a base commit without ABC's assurance
+[Project home](../README.md) · [Workflow definitions](workflows) · [Trust policy](../docs/security/trust-and-source-policy.md)
+
+| Workflow group | Role |
+| --- | --- |
+| [PR planner](workflows/pr-plan.yml) · [Module checks](workflows/module-check.yml) | Select impacted work, evaluate candidate receipts, and apply the reviewed baseline's gate. |
+| [Main native and Lean assurance](workflows/main-assurance.yml) | Run Windows native fuzz and main source proof jobs. A manually dispatched branch run has the scope declared by its jobs. |
+| [SHA models](workflows/sha256-model.yml) · [ChaCha20](workflows/chacha20-model.yml) · [Poly1305](workflows/poly1305-model.yml) | Re-extract relevant Rust sources using pinned tools and retain proof artifacts. |
+| [ECMAScript qualification](workflows/ecmascript-byte-views.yml) and independent Swift jobs | Exercise exact provider and runtime combinations in the [qualification matrix](../docs/plan/multi-language-qualification.md). |
+| [Swift research package](workflows/swift-package.yml) | Build the SHA-256 Swift package on macOS and run a separate consumer. |
+
+Trust the recorded revision, selected jobs, execution domain and relevant artifact digests. Read the jobs in a run to see which checks actually executed. Candidate and advisory results retain their stated scope. The [local replay guide](../docs/guides/reproducibility.md) explains how to reproduce individual tasks.
+
+CI 的候選工作、main 檢查與發行各自保留信任界線。請查閱 commit、實際執行的工作、工具鏈與證據雜湊。
+
+## Initial pull request
+
+The first pull request started from a base commit without ABC's assurance
 engine. Its **Initial candidate fixtures (advisory)** job runs strict registry
 validation and the candidate's standalone fixture suites. It runs on a hosted,
 read-only `pull_request` job without persisted checkout credentials. It also

@@ -1,5 +1,7 @@
 # HMAC-SHA-256
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#rust)
+
 Research tag generation over the ABC SHA-256 implementation. Use `authenticate`
 for a complete byte slice or `HmacSha256` for streaming input. The output is a
 caller-owned 32-byte tag. Lean checks the extracted Rust byte API against the

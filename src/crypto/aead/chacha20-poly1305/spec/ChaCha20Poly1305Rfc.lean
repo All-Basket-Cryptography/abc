@@ -137,13 +137,48 @@ theorem modeled_payload_counter_bounds (length offset : Nat)
 def keyFromBlock (block : BlockFunction) (key : Key) (nonce : Nonce) : List Byte :=
   (block key nonce 0).toList.take 32
 
-private def clampedMultiplier (polyKey : List Byte) : Nat :=
+theorem xorFrom_getElem (stream : Nat → Byte) (offset : Nat) (bytes : List Byte)
+    (index : Nat) (inside : index < bytes.length) :
+    (xorFrom stream offset bytes)[index]'(by simpa using inside) = bytes[index] ^^^ stream (offset + index) := by
+  induction bytes generalizing offset index with
+  | nil => simp at inside
+  | cons head tail ih =>
+    cases index with
+    | zero => simp [xorFrom]
+    | succ index =>
+      have tailIndex : index < tail.length := by simpa using inside
+      have position : offset + 1 + index = offset + (index + 1) := by omega
+      simpa only [xorFrom, List.getElem_cons_succ, position] using ih (offset + 1) index tailIndex
+
+@[simp] theorem xorWithBlocks_length (block : BlockFunction) (key : Key) (nonce : Nonce)
+    (counter : Nat) (bytes : List Byte) :
+    (xorWithBlocks block key nonce counter bytes).length = bytes.length :=
+  xorFrom_length _ _ _
+
+theorem xorWithBlocks_getElem (block : BlockFunction) (key : Key) (nonce : Nonce)
+    (counter : Nat) (bytes : List Byte) (index : Nat) (inside : index < bytes.length) :
+    (xorWithBlocks block key nonce counter bytes)[index]'(by simpa using inside) =
+      bytes[index] ^^^ (block key nonce (counter + index / 64))[index % 64]'(Nat.mod_lt _ (by decide)) := by
+  simp only [xorWithBlocks, xorFrom_getElem _ _ _ _ inside, Nat.zero_add]
+
+theorem zero32_xorWithBlocks_eq_keyFromBlock (block : BlockFunction) (key : Key) (nonce : Nonce) :
+    xorWithBlocks block key nonce 0 (List.replicate 32 0) = keyFromBlock block key nonce := by
+  apply List.ext_getElem
+  · simp [keyFromBlock]
+  · intro index left right
+    have fits : index < 32 := by simpa using left
+    have inside : index < 64 := by omega
+    rw [xorWithBlocks_getElem _ _ _ _ _ _ (by simpa using fits)]
+    rw [List.getElem_replicate]
+    simp [Nat.div_eq_of_lt inside, Nat.mod_eq_of_lt inside, keyFromBlock]
+
+def clampedMultiplier (polyKey : List Byte) : Nat :=
   decodeLittleEndian (polyKey.take 16) &&& 0x0ffffffc0ffffffc0ffffffc0fffffff
 
-private def polyStep (r h : Nat) (bytes : List Byte) : Nat :=
+def polyStep (r h : Nat) (bytes : List Byte) : Nat :=
   ((h + decodeLittleEndian bytes + 256^bytes.length) * r) % (2^130 - 5)
 
-private def polyAbsorb (r h : Nat) (bytes : List Byte) : Nat :=
+def polyAbsorb (r h : Nat) (bytes : List Byte) : Nat :=
   if _hEmpty : bytes.isEmpty then h
   else polyAbsorb r (polyStep r h (bytes.take 16)) (bytes.drop 16)
 termination_by bytes.length

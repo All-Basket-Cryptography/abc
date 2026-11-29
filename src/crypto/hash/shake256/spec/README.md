@@ -1,5 +1,7 @@
 # SHAKE256
 
+[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+
 FIPS 202 defines SHAKE256 over Keccak-p[1600, 24], using a 136-byte rate
 for byte-aligned messages. This API absorbs one or more chunks, applies
 the SHAKE domain suffix on finalization, and returns a reader for arbitrary

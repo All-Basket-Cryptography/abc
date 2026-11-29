@@ -1,5 +1,7 @@
 # ML-KEM-768 for C++17
 
+[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
+
 Compile `ml_kem_768.cpp` with the OpenSSL development headers
 and link libcrypto. The C++ adapter uses the OpenSSL default provider
 for cryptographic computation.
