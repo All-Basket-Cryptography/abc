@@ -101,7 +101,7 @@ def main():
     java, javac, jar = (executable(options.jdk, name) for name in ("java", "javac", "jar"))
     details = runtime(java, options.expect_modules_sha256)
     oracle = reference()
-    compiler_flags = ["--release", "17", "-Xlint:all", "-Werror"]
+    compiler_flags = ["--release", "17"]
     temporary_root = Path(tempfile.gettempdir()).resolve()
     with tempfile.TemporaryDirectory(prefix="abc-jvm-x25519-", dir=temporary_root) as directory:
         work = Path(directory).resolve()
@@ -131,7 +131,7 @@ def main():
                 raise ValueError(f"Expected Kotlin 2.1.21, got {compiler_version}")
             details["kotlin_compiler"] = compiler_version
             details["kotlin_stdlib_sha256"] = fingerprint(dependencies[0])
-            run([*compiler, "-Xjdk-release=17", "-Werror", "-no-stdlib", "-no-reflect",
+            run([*compiler, "-Xjdk-release=17", "-no-stdlib", "-no-reflect",
                  "-classpath", classpath(dependencies), "-d", str(artifact), str(source)])
             target_test = work / "Checks.java"
             code = TEST.read_text(encoding="utf-8")

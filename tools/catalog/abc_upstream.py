@@ -179,7 +179,7 @@ def affected_releases(records, implementation_id, *, revision=None, target=None,
 
 def drill(repo, records, wheel=None):
     """Exercise snapshot matching using an in-memory fictional upstream issue."""
-    fixture_path = "tools/tests/fixtures/registry/positive.json"
+    fixture_path = "tools/catalog/fixtures/upstream-registry.json"
     fixtures = parse_json((repo / fixture_path).read_text(encoding="utf-8"))
     by_type = {record["record_type"]: record for record in fixtures}
     implementation = by_type["implementation"]

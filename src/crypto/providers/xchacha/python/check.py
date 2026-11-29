@@ -22,17 +22,19 @@ def main():
         profile, operation, key, nonce, counter, aad, data, expected = row.split("|")
         secret, iv, header, payload = map(bytes.fromhex, (key, nonce, aad, data))
         if profile == "xchacha20" and operation == "xor" and not header:
+            start = int(counter)
             try:
-                actual = xor(secret, iv, int(counter), payload)
-            except ValueError as error:
-                if str(error) != "Input exceeds the XChaCha20 stream bounds":
+                actual = xor(secret, iv, start, payload)
+            except ValueError:
+                if expected != "!":
                     raise
                 actual = None
         elif profile == "xchacha20-poly1305" and operation in {"seal", "open"} and not counter:
             actual = (seal if operation == "seal" else open_authenticated)(secret, iv, header, payload)
         else:
             raise SystemExit(f"Unknown profile or operation on line {line_number}")
-        if ("!" if actual is None else actual.hex()) != expected:
+        reference = None if expected == "!" else bytes.fromhex(expected)
+        if actual != reference:
             raise SystemExit(f"XChaCha output differed on line {line_number}")
         count += 1
     if count == 0:

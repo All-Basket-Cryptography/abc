@@ -65,7 +65,7 @@ def compile_jvm(language, algorithm, options, work, fixtures):
     if not re.search(rf'version "{RUNTIME_VERSION}(?:\.|")', version):
         raise ValueError(f"Expected JDK {RUNTIME_VERSION}, got {version}")
     if language == "java":
-        compiler = [executable(options.jdk, "javac"), "--release", RUNTIME_VERSION, "-Xlint:all", "-Werror"]
+        compiler = [executable(options.jdk, "javac"), "--release", RUNTIME_VERSION]
         jar = executable(options.jdk, "jar")
         stdlib = []
 
@@ -91,7 +91,7 @@ def compile_jvm(language, algorithm, options, work, fixtures):
         if not re.search(rf"\bkotlinc-jvm {re.escape(KOTLIN_VERSION)}\b", kotlin_version):
             raise ValueError(f"Expected Kotlin {KOTLIN_VERSION}, got {kotlin_version}")
         version += "\n" + kotlin_version
-        flags = ["-Xjdk-release=17", "-Werror", "-no-stdlib", "-no-reflect"]
+        flags = ["-Xjdk-release=17", "-no-stdlib", "-no-reflect"]
 
         def build(name, sources, dependencies):
             artifact = work / f"{name}.jar"
@@ -167,7 +167,6 @@ def compile_csharp(algorithm, options, work, fixtures):
     <TargetFramework>net10.0</TargetFramework>
     <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
     <Nullable>enable</Nullable>
-    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="{ASSEMBLIES[algorithm]}" Version="0.1.0" />

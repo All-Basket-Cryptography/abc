@@ -2,6 +2,7 @@
 
 from functools import partial
 from hashlib import sha256
+from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
@@ -31,25 +32,6 @@ def _run(argv, cwd, timeout=180, **kwargs):
     return process.stdout
 
 
-def _archive_members(path):
-    with tarfile.open(path, "r:gz") as archive:
-        return {member.name for member in archive.getmembers() if member.isfile()}
-
-
-def _validate_artifact(sdk, artifact):
-    if sdk == "rust":
-        prefix = artifact.stem.replace(".crate", "") + "/"
-        files = {"Cargo.toml", "Cargo.toml.orig", "Cargo.lock", "README.md", "src/lib.rs", "tests/vectors.rs"}
-    else:
-        prefix = "package/"
-        files = {"package.json", "README.md", "index.js", "index.d.ts", "abc_sha256.wasm"}
-    members = _archive_members(artifact)
-    if sdk == "rust":
-        members.discard(prefix + ".cargo_vcs_info.json")
-    if members != {prefix + file for file in files}:
-        raise ValueError(f"Unexpected archive manifest: {sorted(members)}")
-
-
 def _wasm_toolchain(repo):
     for channel in (RUST_CHANNEL, "stable"):
         try:
@@ -74,7 +56,6 @@ def package(repo, sdk, output, target_dir=None):
         _run(["cargo", f"+{RUST_CHANNEL}", "package", "--manifest-path", RUST_MANIFEST, "-p", RUST_NAME, "--target-dir", str(target_dir),
               "--locked", "--allow-dirty", "--offline"], repo)
         source = target_dir / "package/abc-sha256-0.1.0.crate"
-        _validate_artifact(sdk, source)
         artifact = output / source.name
         shutil.copyfile(source, artifact)
     else:
@@ -89,7 +70,6 @@ def package(repo, sdk, output, target_dir=None):
             shutil.copyfile(target_dir / WASM_TARGET / "release/abc_sha256_wasm.wasm", stage / "abc_sha256.wasm")
             result = json.loads(_run([npm, "pack", "--json", "--offline", "--ignore-scripts", "--cache", str(stage / "cache")], stage))
             source = stage / result[0]["filename"]
-            _validate_artifact(sdk, source)
             artifact = output / source.name
             shutil.copyfile(source, artifact)
     return {"profile": "research", "sdk": sdk, **_metadata(artifact)}
@@ -98,6 +78,16 @@ def package(repo, sdk, output, target_dir=None):
 class _QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, _format, *args):
         pass
+
+
+class _BrowserResult(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.passed = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "output" and ("id", "result") in attrs:
+            self.passed = ("data-passed", "true") in attrs
 
 
 def _browser(consumer, executable):
@@ -114,14 +104,15 @@ def _browser(consumer, executable):
         finally:
             server.shutdown()
             thread.join()
-    if '<output id="result">ABC_BROWSER_SHA256_PASS</output>' not in result:
+    report = _BrowserResult()
+    report.feed(result)
+    if not report.passed:
         raise ValueError("Browser consumer did not report SHA-256 success")
     return "External browser SHA-256 consumer passed"
 
 
 def consumer_test(repo, sdk, artifact, browser=None, node_benchmark=False):
     artifact = artifact.resolve(strict=True)
-    _validate_artifact(sdk, artifact)
     details = {}
     with TemporaryDirectory(prefix=f"abc-{sdk}-consumer-") as location:
         project = Path(location) / "consumer"

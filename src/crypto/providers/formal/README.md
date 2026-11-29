@@ -38,8 +38,8 @@ value at or above the field modulus.
 
 ```sh
 lean --version
-lean -DwarningAsError=true src/crypto/providers/formal/MlKem768InputEncoding.lean
-lean -DwarningAsError=true src/crypto/providers/formal/X25519InputEncoding.lean
+lean -E hasSorry src/crypto/providers/formal/MlKem768InputEncoding.lean
+lean -E hasSorry src/crypto/providers/formal/X25519InputEncoding.lean
 ```
 
 Lean 4.31.0 checks both modules. The printed transitive axiom

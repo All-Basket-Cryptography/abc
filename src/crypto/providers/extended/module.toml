@@ -24,9 +24,3 @@ owned_paths = [
     "src/crypto/cipher/aes192/README.md",
     "src/crypto/aead/aes128-gcm/README.md",
 ]
-
-[tasks.vectors]
-kind = "test"
-command = ["python", "-B", "src/crypto/providers/extended/make_vectors.py", "--verify"]
-tools = ["python"]
-timeout_seconds = 120

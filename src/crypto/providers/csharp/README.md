@@ -5,9 +5,9 @@
 The checker uses .NET SDK 10.0.404 and a separate build and NuGet package
 cache per profile. It verifies the exact Bouncy Castle archive, packs
 the requested SDK, and restores a separate consumer project against
-a local-only feed with the single SDK package reference. It checks
-the complete dependency closure and matches both consumer DLLs to the
-packaged bytes. The provider archive stays outside Git.
+a local-only feed with the single SDK package reference. The consumer
+exercises the installed SDK against known answers and independent providers.
+The provider archive stays outside Git.
 [Locked Bouncy Castle release](https://www.nuget.org/packages/BouncyCastle.Cryptography/2.7.0),
 [Provider source commit](https://github.com/bcgit/bc-csharp/tree/4007498b13582d90ee1eda5d9920c324428b98b3)
 

@@ -20,8 +20,8 @@ open.
 [NIST empty sample](https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/SHAKE256_Msg0.pdf) · [NIST 1,600-bit sample](https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/SHAKE256_Msg1600.pdf) · [Encoding model](../../spec/Shake256Encoding.lean)
 
 ```sh
-python3 -B src/crypto/hash/keccak-p1600/impl/swift/make_fixtures.py shake256 --check
-swift test --package-path src/crypto/hash/shake256/impl/swift/AbcShake256Swift --configuration release -Xswiftc -warnings-as-errors
+python3 -B src/crypto/hash/keccak-p1600/impl/swift/make_fixtures.py shake256
+swift test --package-path src/crypto/hash/shake256/impl/swift/AbcShake256Swift --configuration release
 ```
 
 The macOS workflow targets Apple Swift 6.1.2 on arm64 through Xcode 16.4.

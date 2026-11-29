@@ -18,7 +18,7 @@
 Use Lean 4.31.0 from the repository root.
 
 ```sh
-lean -DwarningAsError=true src/crypto/providers/extended/rust/spec/Contracts.lean
+lean -E hasSorry src/crypto/providers/extended/rust/spec/Contracts.lean
 ```
 
 The output enumerates the transitive axioms for the exported claims. The deductive scope is the independent models and the stated provider hypotheses. Compression and permutation semantics, AES round and GHASH correctness, and correspondence with native provider code or compiled backends remain separate obligations.

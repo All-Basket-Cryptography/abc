@@ -46,7 +46,7 @@ MUTATIONS = {
 
 def replay(lean, path):
     result = subprocess.run(
-        [lean, "-DwarningAsError=true", str(path)],
+        [lean, "-E", "hasSorry", str(path)],
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8",
         timeout=120, check=False,
     )

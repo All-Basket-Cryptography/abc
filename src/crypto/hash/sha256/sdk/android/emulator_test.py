@@ -14,8 +14,7 @@ from package import ROOT, default_sdk, required_file
 
 AVD = "ABC_API36_Consumer"
 IMAGE = "system-images/android-36/google_apis_playstore/x86_64"
-APP = "org.allbasket.abc.android.consumer/.ProbeActivity"
-PASS = "SHA-256 AAR consumer passed"
+PROBE = "org.allbasket.abc.android.consumer/.ProbeInstrumentation"
 
 
 def prepare_avd(directory, sdk):
@@ -90,23 +89,15 @@ def verify(sdk, apk, port, adb_port):
                     time.sleep(3)
                 else:
                     raise RuntimeError("isolated Android emulator did not boot within 210 seconds")
-                status = control("-s", serial, "install", str(apk)).stdout.strip()
-                if status.splitlines()[-1] != "Success":
-                    raise RuntimeError(f"APK installation did not succeed: {status}")
-                control("-s", serial, "shell", "am", "start", "-W", "-n", APP)
-                deadline = time.monotonic() + 45
-                while time.monotonic() < deadline:
-                    reported = control("-s", serial, "logcat", "-d", "-s", "ABC-SDK:I", "AndroidRuntime:E", "*:S").stdout
-                    if PASS in reported:
-                        abi = control("-s", serial, "shell", "getprop", "ro.product.cpu.abi").stdout.strip()
-                        api = control("-s", serial, "shell", "getprop", "ro.build.version.sdk").stdout.strip()
-                        if abi != "x86_64" or api != "36":
-                            raise RuntimeError(f"unexpected Android consumer target: {abi} API {api}")
-                        return {"source": "emulator", "abi": abi, "api": int(api), "result": PASS}
-                    if "FATAL EXCEPTION" in reported:
-                        raise RuntimeError(reported)
-                    time.sleep(2)
-                raise RuntimeError("consumer did not produce its success marker")
+                control("-s", serial, "install", str(apk))
+                reported = control("-s", serial, "shell", "am", "instrument", "-w", "-r", PROBE).stdout
+                codes = [int(line.split(":", 1)[1]) for line in reported.splitlines()
+                         if line.startswith("INSTRUMENTATION_CODE:")]
+                if codes != [-1]:  # Activity.RESULT_OK
+                    raise RuntimeError(f"Android consumer failed:\n{reported}")
+                abi = control("-s", serial, "shell", "getprop", "ro.product.cpu.abi").stdout.strip()
+                api = control("-s", serial, "shell", "getprop", "ro.build.version.sdk").stdout.strip()
+                return {"source": "emulator", "abi": abi, "api": int(api), "result": "passed"}
             except (OSError, RuntimeError, subprocess.SubprocessError):
                 print(logfile.read_text(encoding="utf-8", errors="replace")[-8000:], flush=True)
                 raise

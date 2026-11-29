@@ -32,7 +32,7 @@ the context and clears its working arrays at Java source level.
 
 ```sh
 python -B src/crypto/cipher/chacha20/impl/java/check.py
-lean -DwarningAsError=true src/crypto/cipher/chacha20/impl/java/ChaCha20StreamingBounds.lean
+lean -E hasSorry src/crypto/cipher/chacha20/impl/java/ChaCha20StreamingBounds.lean
 ```
 
 The checker builds a standalone JAR with Java 17 and compiles an

@@ -19,8 +19,8 @@ refinement, which remains open.
 [NIST empty sample](https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/SHA3-256_Msg0.pdf) · [NIST 1,600-bit sample](https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/SHA3-256_Msg1600.pdf) · [Encoding model](../../spec/Sha3Encoding.lean)
 
 ```sh
-python3 -B src/crypto/hash/keccak-p1600/impl/swift/make_fixtures.py sha3-256 --check
-swift test --package-path src/crypto/hash/sha3-256/impl/swift/AbcSha3256Swift --configuration release -Xswiftc -warnings-as-errors
+python3 -B src/crypto/hash/keccak-p1600/impl/swift/make_fixtures.py sha3-256
+swift test --package-path src/crypto/hash/sha3-256/impl/swift/AbcSha3256Swift --configuration release
 ```
 
 The macOS workflow targets Apple Swift 6.1.2 on arm64 through Xcode 16.4.

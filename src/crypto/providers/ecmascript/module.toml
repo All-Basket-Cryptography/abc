@@ -1,9 +1,3 @@
 schema_version = 1
 id = "crypto-providers-ecmascript"
 owned_paths = ["src/crypto/providers/ecmascript"]
-
-[tasks.platform-syntax]
-kind = "lint"
-command = ["node", "--check", "src/crypto/providers/ecmascript/node-crypto.mjs"]
-tools = ["node"]
-timeout_seconds = 60

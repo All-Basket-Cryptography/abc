@@ -61,7 +61,7 @@ def build(work, args, sources, flags, symbols, cpp=False):
     import_lib = work / "crypto.lib"
     run(["llvm-dlltool", "-m", "i386:x86-64", "-d", str(exports), "-l", str(import_lib)], cwd=work)
     compiler_flags = ["--driver-mode=g++" if cpp else "--driver-mode=gcc", "-std=c++17" if cpp else "-std=c11",
-                      "-O2", "-Wall", "-Wextra", "-Wpedantic", "-Werror", "-shared", "-I", str(include), *flags]
+                      "-O2", "-Wall", "-Wextra", "-Wpedantic", "-shared", "-I", str(include), *flags]
     if args.ubsan:
         compiler_flags.extend(["-fsanitize=undefined", "-fsanitize-trap=undefined"])
     binary = work / "checks.dll"

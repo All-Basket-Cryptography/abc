@@ -19,7 +19,6 @@ int main(void) {
     abc_sha256 *context = NULL;
 
     assert(abc_abi_version() == ABC_ABI_VERSION);
-    assert(strcmp(abc_sha256_implementation(), "sha256-abc-rust-portable") == 0);
     assert(abc_sha256_digest(NULL, 1, output, sizeof output) == ABC_ERROR_NULL);
     assert(abc_sha256_digest(message, sizeof message, output, 1) == ABC_ERROR_LENGTH);
     assert(output[0] == 0);

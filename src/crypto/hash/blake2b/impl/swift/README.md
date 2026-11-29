@@ -27,5 +27,5 @@ and performance measurements remain open.
 ```sh
 export ABC_BLAKE2B_FIXTURES="${TMPDIR:-/tmp}/abc-blake2b-fixtures.txt"
 python -B src/crypto/hash/blake2b/impl/swift/make_fixtures.py "$ABC_BLAKE2B_FIXTURES"
-swift test --package-path src/crypto/hash/blake2b/impl/swift/AbcBlake2bSwift --configuration release -Xswiftc -warnings-as-errors
+swift test --package-path src/crypto/hash/blake2b/impl/swift/AbcBlake2bSwift --configuration release
 ```

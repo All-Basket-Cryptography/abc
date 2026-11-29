@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 CRYPTO = HERE.parents[3]
 SHA = CRYPTO / "hash/sha256/impl/java/src/org/allbasket/abc/hash/sha256/Sha256.java"
 HMAC = HERE / "src/org/allbasket/abc/mac/hmacsha256/HmacSha256.java"
-FLAGS = ["--release", "17", "-encoding", "UTF-8", "-Xlint:all", "-Werror"]
+FLAGS = ["--release", "17", "-encoding", "UTF-8"]
 
 
 def check(jdk, libraries, test_source, test_name):

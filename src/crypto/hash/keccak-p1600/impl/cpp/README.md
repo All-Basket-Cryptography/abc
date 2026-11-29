@@ -25,7 +25,7 @@ same cases passed with UndefinedBehaviorSanitizer.
 ```sh
 python -B src/crypto/hash/keccak-p1600/impl/cpp/check.py keccak-p1600
 python -B src/crypto/hash/keccak-p1600/impl/cpp/check.py keccak-p1600 --ubsan
-lean -DwarningAsError=true src/crypto/hash/keccak-p1600/impl/cpp/proof/KeccakCppTables.lean
+lean -E hasSorry src/crypto/hash/keccak-p1600/impl/cpp/proof/KeccakCppTables.lean
 ```
 
 Use a Visual Studio developer environment on Windows.

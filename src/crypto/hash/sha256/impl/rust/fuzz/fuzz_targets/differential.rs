@@ -3,15 +3,17 @@
 use abc_sha256::{digest, Sha256};
 use libfuzzer_sys::fuzz_target;
 use sha2::{Digest, Sha256 as Oracle};
+use std::sync::LazyLock;
+
+static INJECT_FAULT: LazyLock<bool> =
+    LazyLock::new(|| matches!(std::env::var("ABC_FUZZ_FAULT").as_deref(), Ok("1")));
 
 fuzz_target!(|input: &[u8]| {
     let (control, message) = input.split_at(input.len().min(16));
     let reference: [u8; 32] = Oracle::digest(message).into();
-    assert_eq!(
-        digest(message).unwrap(),
-        reference,
-        "SHA-256 one-shot mismatch"
-    );
+    let mut actual = digest(message).unwrap();
+    actual[0] ^= u8::from(*INJECT_FAULT);
+    assert_eq!(actual, reference, "SHA-256 one-shot mismatch");
 
     let mut stream = Sha256::new();
     let mut oracle_stream = Oracle::new();

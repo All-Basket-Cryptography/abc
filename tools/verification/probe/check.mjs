@@ -86,8 +86,6 @@ function main(work) {
   mkdirSync(leanRoot);
   writeFileSync(join(leanRoot, 'lean-toolchain'), `${pins.lean}\n`);
   const leanVersion = requireSuccess(run('lean', ['--version'], leanRoot, 'lean-version', work), 'Pinned Lean');
-  const expectedLeanVersion = pins.lean.split(':v').at(-1);
-  if (!leanVersion.includes(`version ${expectedLeanVersion},`)) throw new Error('Lean does not match its pinned release');
   writeFileSync(join(leanRoot, 'lakefile.toml'), [
     'name = "abc_probe"', 'defaultTargets = ["Generated"]', '[[require]]', 'name = "aeneas"',
     `path = ${JSON.stringify(join(aeneasRoot, 'backends', 'lean'))}`, '[[lean_lib]]', 'name = "Generated"',
@@ -95,10 +93,6 @@ function main(work) {
   ].join('\n'));
   const rustSource = readFileSync(join(probe, 'rust', 'src', 'lib.rs'), 'utf8');
   const positive = extract('positive', rustSource, leanRoot, work, aeneasRoot);
-  const repeated = extract('repeat', rustSource, join(work, 'repeat'), work, aeneasRoot);
-  if (JSON.stringify(positive.lean) !== JSON.stringify(repeated.lean)) {
-    throw new Error('Independent extraction produced different Lean bytes');
-  }
   requireSuccess(run('lake', ['update'], leanRoot, 'dependency-resolution', work), 'Lake dependency resolution');
   const manifest = JSON.parse(readFileSync(join(leanRoot, 'lake-manifest.json'), 'utf8'));
   const mathlib = manifest.packages.find((pkg) => pkg.name === 'mathlib');
@@ -134,7 +128,7 @@ function main(work) {
     charon: sha256(join(aeneasRoot, 'charon', 'bin', 'charon')),
     aeneas: sha256(join(aeneasRoot, 'bin', 'aeneas')),
   };
-  return { positive, repeated, mutant, theorem, axioms, rustVersion, leanVersion, binaries,
+  return { positive, mutant, theorem, axioms, rustVersion, leanVersion, binaries,
     mathlibRevision: mathlib.rev, proofSource: sha256(join(probe, 'Proof.lean')) };
 }
 

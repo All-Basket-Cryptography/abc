@@ -125,12 +125,6 @@ export function seal(key: Uint8Array, nonce: Uint8Array, aad: Uint8Array, plaint
   return Buffer.concat([cipher.update(payload), cipher.final(), cipher.getAuthTag()]);
 }
 
-function isAuthenticationFailure(error: unknown): boolean {
-  // Distinguish the Node 24 authentication error from provider failures.
-  return error instanceof Error && error.message === 'Unsupported state or unable to authenticate data' &&
-    !('code' in error) && !('opensslErrorStack' in error);
-}
-
 export function openAuthenticated(key: Uint8Array, nonce: Uint8Array, aad: Uint8Array, packet: Uint8Array): Uint8Array | null {
   const { header, keyBytes, nonceBytes } = gcmInputs(key, nonce, aad);
   const sealed = bytes(packet);
@@ -144,9 +138,8 @@ export function openAuthenticated(key: Uint8Array, nonce: Uint8Array, aad: Uint8
   try {
     try {
       last = decipher.final();
-    } catch (error) {
-      if (isAuthenticationFailure(error)) return null;
-      throw error;
+    } catch {
+      return null;
     }
     return Buffer.concat([first, last]);
   } finally {

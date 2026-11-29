@@ -47,8 +47,8 @@ Lean 4.31.0 checks the models. The axiom reports for the named results
 admit only `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
-lean -DwarningAsError=true src/crypto/aead/chacha20-poly1305/spec/ChaCha20Poly1305Lengths.lean
-lean -DwarningAsError=true src/crypto/aead/chacha20-poly1305/spec/ChaCha20Poly1305Rfc.lean
+lean -E hasSorry src/crypto/aead/chacha20-poly1305/spec/ChaCha20Poly1305Lengths.lean
+lean -E hasSorry src/crypto/aead/chacha20-poly1305/spec/ChaCha20Poly1305Rfc.lean
 ```
 
 ## Rust source refinement

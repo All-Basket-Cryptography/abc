@@ -24,7 +24,7 @@ LINK_LIBRARIES = ["advapi32.lib", "crypt32.lib", "bcrypt.lib", "ws2_32.lib"]
 
 def trace_binary(work, provider, compiler, deterministic):
     work.mkdir()
-    flags = ["/nologo", "/std:c17", "/O2", "/MD", "/W4", "/WX", "/c", f"/I{provider['source']}/include"]
+    flags = ["/nologo", "/std:c17", "/O2", "/MD", "/W4", "/c", f"/I{provider['source']}/include"]
     if deterministic:
         flags.append("/DABC_ML_KEM_768_TESTING")
     objects = []

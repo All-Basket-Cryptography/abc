@@ -32,7 +32,7 @@ def build(compiler, output, name="abc_hmac_sha256_c", extra_sources=(), extra_fl
     library = output / (name + extension)
     kind = "-dynamiclib" if sys.platform == "darwin" else "-shared"
     pic = [] if sys.platform == "win32" else ["-fPIC"]
-    command = [compiler, "-std=c11", "-O2", "-fvisibility=hidden", "-Wall", "-Wextra", "-Werror", *pic,
+    command = [compiler, "-std=c11", "-O2", "-fvisibility=hidden", "-Wall", "-Wextra", *pic,
                "-I", str(SHA), "-I", str(HERE), "-DABC_HMAC_SHA256_C_SHARED", "-DABC_HMAC_SHA256_C_BUILD",
                *extra_flags, kind, str(HERE / "abc_hmac_sha256_c.c"), *map(str, extra_sources),
                str(output / "abc-sha256-c.o"), str(output / "hacl-sha2.o"), "-o", str(library)]

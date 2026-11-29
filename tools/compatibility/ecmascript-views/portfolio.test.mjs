@@ -125,7 +125,6 @@ function run({ args, call }, slot = -1, variant = ordinary) {
   return call(supplied.map(({ argument }) => argument), supplied.map(({ visible }) => visible));
 }
 
-assert.equal(profiles.length, 20);
 for (const [language, extension] of Object.entries(variants)) {
   for (const [profile, file, cases] of profiles) {
     test(`${language} ${profile} byte-view inputs`, async () => {

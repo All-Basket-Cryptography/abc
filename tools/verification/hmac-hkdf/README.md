@@ -12,9 +12,9 @@ Set `ABC_AENEAS_ROOT` to the pinned Aeneas checkout and use the `x86_64-unknown-
 node tools/verification/hmac-hkdf/check.mjs
 ```
 
-The command accepts an optional path to a SHA-256 extraction `result.json` and reruns the SHA-256 proof checker against it. It extracts both construction crates twice in fresh Cargo target directories, compares the generated Lean files, and validates the external declaration names. It then compiles the original generated modules, the tracked bindings, and the proof modules. The transcript, source digests, and axiom audits appear under `.abc/hmac-hkdf-extraction/`. [Advisory workflow](../../../.github/workflows/sha256-model.yml)
+The command accepts an optional path to a SHA-256 extraction `result.json` and reruns the SHA-256 proof checker against it. It extracts each construction and checks the external declarations used to bind the generated Lean modules to their providers. It then compiles the generated modules, the tracked bindings, and the proof modules. The transcript, source digests, and axiom audits appear under `.abc/hmac-hkdf-extraction/`. [Advisory workflow](../../../.github/workflows/sha256-model.yml)
 
-The runner also extracts HMAC twice with `prepared-key` enabled and checks
+The runner also extracts HMAC with `prepared-key` enabled and checks
 that all previously proved type and function declarations remain present
 with the same bodies. It interprets the active `fork` and the actual
 SHA-256 `Clone` implementation, including both arrays and both scalar

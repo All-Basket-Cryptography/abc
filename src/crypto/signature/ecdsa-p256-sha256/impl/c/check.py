@@ -163,7 +163,7 @@ def main():
                 instrumentation = ["-fsanitize=undefined", "-fsanitize-trap=undefined"] if args.ubsan else []
                 for source in sources:
                     dest = work / (source.stem + ".obj")
-                    provider["run"](["clang", "--driver-mode=gcc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
+                    provider["run"](["clang", "--driver-mode=gcc", "-std=c11", "-O2", "-Wall", "-Wextra",
                                      "-I", str(args.openssl_include), *flags, *instrumentation, "-c", str(source), "-o", str(dest)])
                     c_objects.append(dest)
                 sources = [entry, entry.with_name("tests.cpp"), *c_objects]

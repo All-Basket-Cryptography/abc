@@ -88,7 +88,6 @@
     },
     "tasks": {
       "type": "object",
-      "minProperties": 1,
       "additionalProperties": {
         "$ref": "#/$defs/task"
       }
@@ -97,8 +96,7 @@
   "required": [
     "schema_version",
     "id",
-    "owned_paths",
-    "tasks"
+    "owned_paths"
   ],
   "additionalProperties": false,
   "$defs": {

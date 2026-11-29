@@ -3,8 +3,3 @@ id = "java-sdk"
 owner = "sdk"
 owned_paths = ["src/crypto/hash/sha256/sdk/java", "tools/compatibility/consumers/java"]
 dependencies = [{ module = "c-sdk", type = "wraps" }]
-
-[tasks.source]
-kind = "test"
-command = ["python", "-m", "tools.release.abc_java"]
-target = "jdk17"

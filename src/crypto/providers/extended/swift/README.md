@@ -7,7 +7,7 @@ The `AbcExtendedCrypto` library directly calls the system OpenSSL `libcrypto` AP
 ```sh
 export PKG_CONFIG_PATH="$(brew --prefix openssl@3)/lib/pkgconfig"
 swift run --package-path src/crypto/providers/extended/swift --configuration release \
-  -Xswiftc -warnings-as-errors abc-extended-kat src/crypto/providers/extended/vectors.txt
+  abc-extended-kat src/crypto/providers/extended/vectors.txt
 ```
 
 The release-mode consumer checks all 20 profiles and prints the loaded

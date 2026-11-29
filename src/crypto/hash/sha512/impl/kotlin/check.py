@@ -39,7 +39,7 @@ def check(jdk, kotlin, output):
 
     output.mkdir(parents=True, exist_ok=True)
     artifact = output / "abc-sha512-kotlin.jar"
-    flags = ["-Xjdk-release=17", "-Werror", "-no-stdlib", "-no-reflect"]
+    flags = ["-Xjdk-release=17", "-no-stdlib", "-no-reflect"]
     subprocess.run([*compiler, *flags, "-classpath", str(stdlib), "-d", str(artifact), str(SOURCE)],
                    check=True, timeout=90)
     with TemporaryDirectory(prefix="abc-sha512-kotlin-consumer-") as directory:

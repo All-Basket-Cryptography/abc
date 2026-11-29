@@ -151,7 +151,7 @@ def build_artifact(compiler, work, language, ubsan):
 
     leaf = HERE.parent / "cpp"
     source = leaf / "scrypt.cpp"
-    flags = ["--driver-mode=g++", "-std=c++17", "-O2", "-Wall", "-Wextra", "-Wpedantic", "-Werror", "-fvisibility=hidden"]
+    flags = ["--driver-mode=g++", "-std=c++17", "-O2", "-Wall", "-Wextra", "-Wpedantic", "-fvisibility=hidden"]
     if sys.platform != "win32":
         flags.append("-fPIC")
     link = "-dynamiclib" if sys.platform == "darwin" else "-shared"

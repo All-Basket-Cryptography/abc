@@ -13,7 +13,7 @@ Use Xcode 16.4 with Apple Swift 6.1.2 on macOS 15.
 ```sh
 DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer swift test \
   --package-path src/crypto/kdf/pbkdf2-hmac-sha256/impl/swift/AbcPbkdf2Sha256Swift \
-  --scratch-path .abc/swift-pbkdf2-tests --configuration release -Xswiftc -warnings-as-errors
+  --scratch-path .abc/swift-pbkdf2-tests --configuration release
 ```
 
 The test target checks both PBKDF2 vectors from RFC 7914 and compares

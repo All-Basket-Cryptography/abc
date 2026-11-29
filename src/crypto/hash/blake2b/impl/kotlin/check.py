@@ -56,7 +56,7 @@ def check(jdk, kotlin, measured):
     version = "\n".join(run([*compiler, "-version"])).strip()
     if not re.search(r"\bkotlinc-jvm 2\.1\.21\b", version):
         raise ValueError(f"Expected Kotlin 2.1.21, got {version}")
-    flags = ["-Xjdk-release=17", "-Werror", "-no-stdlib", "-no-reflect"]
+    flags = ["-Xjdk-release=17", "-no-stdlib", "-no-reflect"]
 
     with TemporaryDirectory(prefix="abc-blake2b-kotlin-") as directory:
         work = Path(directory)

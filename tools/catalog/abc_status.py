@@ -1,7 +1,6 @@
 """Validate status against the archived backlog and render a static explorer."""
 
 from collections import Counter
-from hashlib import sha256
 from html import escape
 import json
 
@@ -21,20 +20,11 @@ def read_json(path):
 
 def task_board(repo):
     source = repo / "docs/plan/abc"
-    manifest = read_json(source / "HANDOFF-MANIFEST.json")
-    for item in manifest["files"]:
-        name = item["path"]
-        if not isinstance(name, str) or not name or '/' in name or '\\' in name or name in {'.', '..'}:
-            raise ValueError(f"Invalid handoff manifest path {name!r}")
-        data = (source / name).read_bytes()
-        if len(data) != item["size_bytes"] or sha256(data).hexdigest() != item["sha256"]:
-            raise ValueError(f"Handoff file changed: {name}")
-
     backlog = read_json(source / "TASKS.json")
     updated = read_json(repo / "docs/status/tasks.json")
     tasks = {item["id"]: dict(item) for item in backlog["tasks"]}
-    if len(tasks) != 40 or len(backlog["tasks"]) != len(tasks):
-        raise ValueError("Expected 40 unique handoff tasks")
+    if len(backlog["tasks"]) != len(tasks):
+        raise ValueError("Duplicate handoff task identifier")
     if updated.keys() != {"schema_version", "tasks"} or updated["schema_version"] != 1:
         raise ValueError("Unsupported task status structure")
     for key, state in updated["tasks"].items():

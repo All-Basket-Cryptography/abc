@@ -42,13 +42,12 @@ def main():
             splits += len(message) + 1
     if len(entries) != limit:
         raise ValueError("Incomplete Swift conformance fixture selection")
-    fixture = json.dumps(entries, indent=2) + "\n"
     output = HASH_ROOT / args.profile / f"impl/swift/{name}/Tests/{name}Tests/oracle.json"
     if args.check:
-        if output.read_text(encoding="utf-8") != fixture:
+        if json.loads(output.read_text(encoding="utf-8")) != entries:
             raise ValueError(f"Swift fixture mismatch: {output}")
     else:
-        output.write_text(fixture, encoding="utf-8", newline="\n")
+        output.write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"known_answers={known}")
     print(f"oracle_comparisons={len(entries) - known}")
     print(f"streaming_splits={splits}")

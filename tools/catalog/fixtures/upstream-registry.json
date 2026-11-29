@@ -6,7 +6,7 @@
     "name": "Fixture fixture-sha256",
     "sources": [
       {
-        "path": "tools/tests/fixtures/registry/positive.json"
+        "path": "tools/catalog/fixtures/upstream-registry.json"
       }
     ],
     "owner": {
@@ -39,7 +39,7 @@
     "name": "Fixture fixture-sha256",
     "sources": [
       {
-        "path": "tools/tests/fixtures/registry/positive.json"
+        "path": "tools/catalog/fixtures/upstream-registry.json"
       }
     ],
     "owner": {
@@ -50,7 +50,7 @@
     "spec_ref": "abc:specification:fixture-sha256",
     "origin": "first-party",
     "revision": "fixture-1",
-    "path": "tools/tests/fixtures/registry/positive.json",
+    "path": "tools/catalog/fixtures/upstream-registry.json",
     "languages": [
       "rust"
     ],
@@ -72,7 +72,7 @@
     "name": "Fixture fixture-test",
     "sources": [
       {
-        "path": "tools/tests/fixtures/registry/positive.json"
+        "path": "tools/catalog/fixtures/upstream-registry.json"
       }
     ],
     "owner": {
@@ -100,7 +100,7 @@
     "name": "Fixture fixture-rust",
     "sources": [
       {
-        "path": "tools/tests/fixtures/registry/positive.json"
+        "path": "tools/catalog/fixtures/upstream-registry.json"
       }
     ],
     "owner": {
@@ -127,7 +127,7 @@
     "name": "Fixture fixture-refinement",
     "sources": [
       {
-        "path": "tools/tests/fixtures/registry/positive.json"
+        "path": "tools/catalog/fixtures/upstream-registry.json"
       }
     ],
     "owner": {
@@ -157,7 +157,7 @@
     "name": "Fixture fixture-refinement",
     "sources": [
       {
-        "path": "tools/tests/fixtures/registry/positive.json"
+        "path": "tools/catalog/fixtures/upstream-registry.json"
       }
     ],
     "owner": {
@@ -184,7 +184,7 @@
     "name": "Fixture fixture-research",
     "sources": [
       {
-        "path": "tools/tests/fixtures/registry/positive.json"
+        "path": "tools/catalog/fixtures/upstream-registry.json"
       }
     ],
     "owner": {
@@ -218,7 +218,7 @@
     "name": "Fixture fixture-research",
     "sources": [
       {
-        "path": "tools/tests/fixtures/registry/positive.json"
+        "path": "tools/catalog/fixtures/upstream-registry.json"
       }
     ],
     "owner": {
@@ -237,7 +237,7 @@
         "binding_ref": "abc:binding:fixture-rust",
         "artifacts": [
           {
-            "path": "tools/tests/fixtures/registry/positive.json",
+            "path": "tools/catalog/fixtures/upstream-registry.json",
             "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
             "size_bytes": 1
           }
@@ -249,12 +249,12 @@
       "abc:evidence-result:fixture-refinement"
     ],
     "sbom": {
-      "path": "tools/tests/fixtures/registry/positive.json",
+      "path": "tools/catalog/fixtures/upstream-registry.json",
       "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
       "size_bytes": 1
     },
     "provenance": {
-      "path": "tools/tests/fixtures/registry/positive.json",
+      "path": "tools/catalog/fixtures/upstream-registry.json",
       "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
       "size_bytes": 1
     },
@@ -268,7 +268,7 @@
     "name": "Fixture sha-256-example",
     "sources": [
       {
-        "path": "tools/tests/fixtures/registry/positive.json"
+        "path": "tools/catalog/fixtures/upstream-registry.json"
       }
     ],
     "owner": {
@@ -285,7 +285,7 @@
     "name": "Fixture retired-example",
     "sources": [
       {
-        "path": "tools/tests/fixtures/registry/positive.json"
+        "path": "tools/catalog/fixtures/upstream-registry.json"
       }
     ],
     "owner": {

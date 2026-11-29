@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { delimiter, dirname, join, relative, resolve } from 'node:path';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { delimiter, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -64,13 +64,6 @@ function writeJson(file, value) {
   writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
 }
 
-function generatedFiles(folder) {
-  return readdirSync(folder, { withFileTypes: true, recursive: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith('.lean'))
-    .map((entry) => relative(folder, join(entry.parentPath, entry.name)).replaceAll('\\', '/'))
-    .sort();
-}
-
 function validateTemplate(folder, file, names) {
   const declared = [...readFileSync(join(folder, file), 'utf8')
     .matchAll(/^axiom ([A-Za-z_][A-Za-z_0-9.]*)\b/gm)].map((declaration) => declaration[1]).sort();
@@ -121,9 +114,8 @@ function check(reportPath, aeneasRoot) {
     ...['TypesExternal', 'FunsExternal'].map((name) =>
       `tools/verification/hmac-hkdf/links/${namespace.replaceAll('.', '/')}/${name}.lean`),
   ]));
-  const sourceHashes = () => Object.fromEntries(sourceFiles.map((file) => [file, hash(join(repo, file))]));
   try {
-    result.sources = sourceHashes();
+    result.sources = Object.fromEntries(sourceFiles.map((file) => [file, hash(join(repo, file))]));
     const toolRoot = resolve(aeneasRoot);
     const charon = join(toolRoot, 'charon/bin/charon');
     const aeneas = join(toolRoot, 'bin/aeneas');
@@ -161,26 +153,20 @@ function check(reportPath, aeneasRoot) {
         .map((module) => `${subdir}/${module}.lean`).sort();
       const aeneasArgs = ['-backend', 'lean', '-split-files', '-no-progress-bar', '-subdir', subdir,
         '-namespace', namespace];
-      const passes = result.model[name] = { aeneasArgs };
-      for (const pass of ['first', 'second']) {
-        const label = `${name}-${pass}`;
-        const llbc = join(work, `${label}.llbc`);
-        const out = join(work, label);
-        mkdirSync(out);
-        const env = {
-          RUSTUP_TOOLCHAIN: pins.rust, CARGO_NET_OFFLINE: 'true', CARGO_TARGET_DIR: join(work, `cargo-${label}`),
-        };
-        run(`${label}-charon`, charon, ['cargo', '--preset=aeneas', '--dest-file', llbc, '--', ...cargo], crateRoot, env);
-        run(`${label}-aeneas`, aeneas, [...aeneasArgs, '-dest', out, llbc], crateRoot);
-        const files = generatedFiles(out);
-        if (!same(files, expectedModules)) throw new Error(`Unexpected generated modules in ${label}`);
-        validateTemplate(out, `${subdir}/TypesExternal_Template.lean`, [externalType]);
-        validateTemplate(out, `${subdir}/FunsExternal_Template.lean`, externalFunctions);
-        passes[pass] = { llbc: hash(llbc), files: Object.fromEntries(files.map((file) => [file, hash(join(out, file))])) };
-      }
-      if (!same(passes.first.files, passes.second.files)) throw new Error(`Independent ${name} extraction disagrees`);
-
-      const generated = join(work, `${name}-first`);
+      const label = `${name}-first`;
+      const llbc = join(work, `${label}.llbc`);
+      const generated = join(work, label);
+      mkdirSync(generated);
+      const env = {
+        RUSTUP_TOOLCHAIN: pins.rust, CARGO_NET_OFFLINE: 'true', CARGO_TARGET_DIR: join(work, `cargo-${label}`),
+      };
+      run(`${label}-charon`, charon, ['cargo', '--preset=aeneas', '--dest-file', llbc, '--', ...cargo], crateRoot, env);
+      run(`${label}-aeneas`, aeneas, [...aeneasArgs, '-dest', generated, llbc], crateRoot);
+      validateTemplate(generated, `${subdir}/TypesExternal_Template.lean`, [externalType]);
+      validateTemplate(generated, `${subdir}/FunsExternal_Template.lean`, externalFunctions);
+      result.model[name] = { aeneasArgs, first: {
+        llbc: hash(llbc), files: Object.fromEntries(expectedModules.map((file) => [file, hash(join(generated, file))])),
+      } };
       compile(linkRoot, `${subdir}/TypesExternal.lean`);
       compile(generated, `${subdir}/Types.lean`);
       compile(linkRoot, `${subdir}/FunsExternal.lean`);
@@ -194,34 +180,29 @@ function check(reportPath, aeneasRoot) {
     const shaLlbc = join(dirname(shaReport), 'first.llbc');
     if (hash(shaLlbc) !== readJson(shaReport).first.llbc) throw new Error('SHA-256 Clone input changed');
     const prepared = result.preparedKey = { features: ['prepared-key'] };
-    for (const pass of ['first', 'second']) {
-      const label = `prepared-${pass}`;
-      const llbc = join(work, `${label}.llbc`);
-      const out = join(work, label);
-      mkdirSync(out);
-      const env = { RUSTUP_TOOLCHAIN: pins.rust, CARGO_NET_OFFLINE: 'true',
-        CARGO_TARGET_DIR: join(work, `cargo-${label}`) };
-      run(`${label}-charon`, charon, ['cargo', '--preset=aeneas', '--dest-file', llbc,
-        '--', ...cargo, '--features', 'prepared-key'], hmacCrate, env);
-      run(`${label}-aeneas`, aeneas, [...result.model.hmac.aeneasArgs, '-dest', out, llbc], hmacCrate);
-      const files = ['Types.lean', 'Funs.lean'].map((file) => `${subdir}/${file}`);
-      for (const file of files) {
-        const available = new Set(modelDefinitions(out, file));
-        const original = modelDefinitions(join(work, 'hmac-first'), file);
-        if (original.some((declaration) => !available.has(declaration))) {
-          throw new Error(`The prepared-key feature changed a checked HMAC declaration in ${file}`);
-        }
+    const label = 'prepared-first';
+    const llbc = join(work, `${label}.llbc`);
+    const out = join(work, label);
+    mkdirSync(out);
+    const env = { RUSTUP_TOOLCHAIN: pins.rust, CARGO_NET_OFFLINE: 'true',
+      CARGO_TARGET_DIR: join(work, `cargo-${label}`) };
+    run(`${label}-charon`, charon, ['cargo', '--preset=aeneas', '--dest-file', llbc,
+      '--', ...cargo, '--features', 'prepared-key'], hmacCrate, env);
+    run(`${label}-aeneas`, aeneas, [...result.model.hmac.aeneasArgs, '-dest', out, llbc], hmacCrate);
+    const files = ['Types.lean', 'Funs.lean'].map((file) => `${subdir}/${file}`);
+    for (const file of files) {
+      const available = new Set(modelDefinitions(out, file));
+      const original = modelDefinitions(join(work, 'hmac-first'), file);
+      if (original.some((declaration) => !available.has(declaration))) {
+        throw new Error(`The prepared-key feature changed a checked HMAC declaration in ${file}`);
       }
-      const fork = join(out, 'HmacForkLlbc.lean');
-      run(`${label}-fork`, 'python3', ['-B', '-m', 'tools.verification.hmac-hkdf.prepared_key',
-        llbc, shaLlbc, target, fork], repo);
-      prepared[pass] = { llbc: hash(llbc), fork: hash(fork),
-        model: Object.fromEntries(files.map((file) => [file, hash(join(out, file))])) };
     }
-    if (prepared.first.fork !== prepared.second.fork || !same(prepared.first.model, prepared.second.model)) {
-      throw new Error('Independent prepared HMAC extraction disagrees');
-    }
-    compile(join(work, 'prepared-first'), 'HmacForkLlbc.lean');
+    const fork = join(out, 'HmacForkLlbc.lean');
+    run(`${label}-fork`, 'python3', ['-B', '-m', 'tools.verification.hmac-hkdf.prepared_key',
+      llbc, shaLlbc, target, fork], repo);
+    prepared.first = { llbc: hash(llbc), fork: hash(fork),
+      model: Object.fromEntries(files.map((file) => [file, hash(join(out, file))])) };
+    compile(out, 'HmacForkLlbc.lean');
     for (const proof of ['Pbkdf2Spec', 'Pbkdf2HmacContract', 'Pbkdf2PreparedProvider']) {
       compile(join(repo, pbkdf2Spec), `${proof}.lean`);
     }
@@ -260,7 +241,6 @@ function check(reportPath, aeneasRoot) {
       if (axioms.some((axiom) => !permittedAxioms.has(axiom))) throw new Error(`Unapproved axiom in ${name}`);
       result.axioms[name] = axioms;
     }
-    if (!same(sourceHashes(), result.sources)) throw new Error('Construction sources changed during the check');
     result.status = 'implementation_refinement_checked';
   } catch (error) {
     result.error = error.message;

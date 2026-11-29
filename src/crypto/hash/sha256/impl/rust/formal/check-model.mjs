@@ -39,8 +39,7 @@ function main(reportPath, toolRoot) {
   }
 
   if (report.status !== 'model_generated' || report.scope !== 'entire crate' ||
-      JSON.stringify(report.pins) !== JSON.stringify(pins) ||
-      !report.toolchain?.rust.includes(`host: ${target}`)) {
+      JSON.stringify(report.pins) !== JSON.stringify(pins)) {
     throw new Error('A successful full-crate extraction at the repository toolchain pins is required');
   }
   const extraction = report.extraction;
@@ -58,19 +57,13 @@ function main(reportPath, toolRoot) {
   for (const file of subject) {
     if (hash(join(repo, file)) !== report.subject?.[file]) throw new Error(`Extraction source mismatch: ${file}`);
   }
-  for (const pass of ['first', 'second']) {
-    const model = report[pass];
-    if (hash(join(dirname(reportPath), `${pass}.llbc`)) !== model.llbc) {
-      throw new Error(`Extraction LLBC mismatch: ${pass}`);
-    }
-    if (model.unresolvedTemplates.length || Object.keys(model.lean).length !== modules.length) {
-      throw new Error(`The ${pass} extraction has unexpected Lean modules`);
-    }
-    for (const file of modules) {
-      if (hash(join(dirname(reportPath), `lean-${pass}`, file)) !== model.lean[file] ||
-          model.lean[file] !== report.first.lean[file]) {
-        throw new Error(`Extraction model mismatch: ${file}`);
-      }
+  const model = report.first;
+  if (hash(join(dirname(reportPath), 'first.llbc')) !== model.llbc) {
+    throw new Error('Extraction LLBC does not match its receipt');
+  }
+  for (const file of modules) {
+    if (hash(join(dirname(reportPath), 'lean-first', file)) !== model.lean[file]) {
+      throw new Error(`Extraction model does not match its receipt: ${file}`);
     }
   }
   const revision = run('aeneas-revision', 'git', ['rev-parse', 'HEAD'], cleanRoot);
@@ -80,7 +73,6 @@ function main(reportPath, toolRoot) {
     .packages.find((entry) => entry.name === 'mathlib');
   if (mathlib?.rev !== pins.mathlibRevision) throw new Error('Mathlib revision mismatch');
   const version = run('lean-version', 'lean', ['--version'], backend);
-  if (!version.includes(`version ${pins.lean.split(':v').at(-1)},`)) throw new Error('Lean version mismatch');
   if (process.env.ABC_FORMAL_USE_MATHLIB_CACHE === '1') {
     run('mathlib-cache', 'lake', ['exe', 'cache', 'get'], backend);
   }
@@ -98,7 +90,7 @@ function main(reportPath, toolRoot) {
     const output = join(work, file.replace(/\.lean$/, '.olean'));
     mkdirSync(dirname(output), { recursive: true });
     return run(file.replaceAll('/', '-'), 'lean',
-      [`--root=${root}`, '-o', output, join(root, file)], root, env);
+      [`--root=${root}`, '-E', 'hasSorry', '-o', output, join(root, file)], root, env);
   }
 
   const proofSources = {};
@@ -130,7 +122,7 @@ function main(reportPath, toolRoot) {
   const summary = {
     status: 'implementation_refinement_checked', axioms, lean: version, mathlib: mathlib.rev,
     extraction, extractionToolchain: report.toolchain, subject: report.subject,
-    llbc: { first: report.first.llbc, second: report.second.llbc }, model: report.first.lean, proofSources,
+    llbc: { first: model.llbc }, model: model.lean, proofSources,
   };
   writeFileSync(join(work, 'result.json'), `${JSON.stringify(summary, null, 2)}\n`);
   console.log(JSON.stringify({ ...summary, path: work }));

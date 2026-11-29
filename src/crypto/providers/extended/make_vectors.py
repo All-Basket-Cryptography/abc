@@ -3,6 +3,8 @@ import argparse
 import hashlib
 import hmac
 from pathlib import Path
+import subprocess
+import sys
 
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -135,12 +137,12 @@ def main():
     parser.add_argument("--output", type=Path, default=default)
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    generated = vectors().encode("ascii")
     if args.verify:
-        if args.output.read_bytes() != generated:
-            raise SystemExit("Conformance vectors differ from the recorded inputs and outputs")
-    else:
-        args.output.write_bytes(generated)
+        checker = Path(__file__).parent / "python/check.py"
+        subprocess.run([sys.executable, "-B", str(checker), str(args.output)], check=True)
+        return
+    generated = vectors().encode("ascii")
+    args.output.write_bytes(generated)
     print(f"{sum(1 for line in generated.splitlines() if not line.startswith(b'#'))} public vectors")
 
 

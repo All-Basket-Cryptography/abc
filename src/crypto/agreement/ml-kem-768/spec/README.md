@@ -78,7 +78,7 @@ Lean 4.31.0 checks 16 named results. The axiom reports allow only
 `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
-lean -DwarningAsError=true src/crypto/agreement/ml-kem-768/spec/MlKemCoefficient.lean
+lean -E hasSorry src/crypto/agreement/ml-kem-768/spec/MlKemCoefficient.lean
 ```
 
 ## Reproduce the checks

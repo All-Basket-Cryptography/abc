@@ -2,6 +2,7 @@
 import argparse
 from hashlib import shake_256
 from pathlib import Path
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
@@ -114,9 +115,9 @@ if __name__ == "__main__":
     parser.add_argument("--write", action="store_true", help="Replace the checked-in fixture")
     args = parser.parse_args()
     path = ROOT / "vectors.txt"
-    expected = render()
     if args.write:
+        expected = render()
         path.write_bytes(expected)
-    elif expected != path.read_bytes():
-        raise SystemExit("XChaCha fixture differs from its reproducible generator")
-    print(f"verified {sum(not row.startswith(b'#') for row in expected.splitlines())} XChaCha vectors")
+        print(f"wrote {sum(not row.startswith(b'#') for row in expected.splitlines())} XChaCha vectors")
+    else:
+        subprocess.run([sys.executable, "-B", str(ROOT / "python/check.py"), str(path)], check=True)

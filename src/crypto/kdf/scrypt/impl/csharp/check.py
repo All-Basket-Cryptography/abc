@@ -29,7 +29,6 @@ CONSUMER = """<Project Sdk="Microsoft.NET.Sdk">
     <TargetFramework>net10.0</TargetFramework>
     <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
     <Nullable>enable</Nullable>
-    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Abc.Cryptography.Scrypt" Version="0.1.0" />

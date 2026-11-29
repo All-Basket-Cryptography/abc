@@ -17,8 +17,8 @@ def main():
             continue
         profile, operation, *fields, expected = row.split("|")
         actual = operations[operation](profile, *map(bytes.fromhex, fields))
-        value = "!" if actual is None else actual.hex()
-        if value != expected:
+        reference = None if expected == "!" else bytes.fromhex(expected)
+        if actual != reference:
             raise SystemExit(f"Row {number}: {profile}/{operation} differed from reference")
         count += 1
     if count == 0:

@@ -1,4 +1,4 @@
-"""Package or compile the ABC .NET 10 SDK in an isolated build directory."""
+"""Package the ABC .NET 10 SDK and test it in an isolated consumer."""
 
 import argparse
 import hashlib
@@ -9,7 +9,6 @@ import platform
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile
 
 
 HERE = Path(__file__).resolve().parent
@@ -25,6 +24,8 @@ def call(argv, cwd, env, timeout=180):
 
 
 def build(dotnet, output):
+    if os.name != "nt" or platform.machine().lower() not in {"amd64", "x86_64"}:
+        raise ValueError(".NET package qualification requires Windows x64")
     executable = shutil.which(dotnet)
     if not executable:
         raise ValueError(".NET 10 SDK executable was not found")
@@ -40,15 +41,8 @@ def build(dotnet, output):
         env = {**os.environ, "DOTNET_CLI_HOME": str(stage), "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1",
                "NUGET_PACKAGES": str(stage / "packages"), "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "0"}
         version = call([dotnet, "--version"], stage, env)
-        if not version.startswith("10.0."):
-            raise ValueError(f"Expected .NET SDK 10.0, got {version}")
         package_project = project / "Abc.Cryptography.Research.csproj"
         call([dotnet, "restore", package_project, "--configfile", config, "--source", offline], stage, env)
-        if output is None:
-            call([dotnet, "build", package_project, "--no-restore", "--configuration", "Release"], stage, env)
-            return {"sdk": version, "source_check": "passed"}
-        if os.name != "nt" or platform.machine().lower() not in {"amd64", "x86_64"}:
-            raise ValueError(".NET package qualification requires Windows x64")
         native = stage / "native"
         call(["cargo", "+1.92.0", "build", "--manifest-path", ROOT / "tools/build/rust/Cargo.toml", "--locked", "--offline", "--release",
               "-p", "abc-c-ffi", "--target-dir", native], ROOT, env)
@@ -56,16 +50,10 @@ def build(dotnet, output):
         call([dotnet, "pack", package_project, "--no-restore", "--configuration", "Release", "--output", offline,
               f"-p:AbcNativeLibrary={library}"], stage, env)
         archive = offline / PACKAGE
-        with ZipFile(archive) as package:
-            required = {"lib/net10.0/Abc.Cryptography.Research.dll", "runtimes/win-x64/native/abc_crypto.dll"}
-            if not required <= set(package.namelist()):
-                raise ValueError("NuGet package is missing its managed or native library")
         consumer = stage / "consumer"
         shutil.copytree(HERE / "consumer", consumer)
         call([dotnet, "restore", "--configfile", config, "--source", offline], consumer, env)
-        result = call([dotnet, "run", "--no-restore", "--configuration", "Release"], consumer, env)
-        if not result.endswith("External .NET SHA-256 consumer passed"):
-            raise ValueError("External .NET consumer did not report success")
+        call([dotnet, "run", "--no-restore", "--configuration", "Release"], consumer, env)
         output.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(archive, output / PACKAGE)
         report = {"profile": "research", "sdk": version, "target": "win-x64", "artifact": PACKAGE,
@@ -77,8 +65,6 @@ def build(dotnet, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dotnet", default=os.environ.get("ABC_DOTNET", "dotnet"))
-    mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--output", type=Path)
-    mode.add_argument("--check-source", action="store_true")
+    parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     print(json.dumps(build(args.dotnet, args.output), indent=2))

@@ -54,7 +54,7 @@ and JavaScript runtime timing open.
 cargo +1.92.0 test --manifest-path tools/build/rust/Cargo.toml --locked --offline -p abc-poly1305
 python -B src/crypto/mac/poly1305/spec/verify.py
 lean src/crypto/mac/poly1305/spec/Poly1305Reduction.lean
-lean -DwarningAsError=true src/crypto/mac/poly1305/spec/Poly1305Radix13.lean
+lean -E hasSorry src/crypto/mac/poly1305/spec/Poly1305Radix13.lean
 ```
 
 ## Rust streaming benchmark

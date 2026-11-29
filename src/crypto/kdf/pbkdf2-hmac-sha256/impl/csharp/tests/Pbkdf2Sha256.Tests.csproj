@@ -4,7 +4,6 @@
     <TargetFramework>net10.0</TargetFramework>
     <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
     <Nullable>enable</Nullable>
-    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Abc.Cryptography.Pbkdf2Sha256.csproj" />

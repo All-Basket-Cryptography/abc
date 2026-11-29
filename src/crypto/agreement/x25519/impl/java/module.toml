@@ -13,6 +13,6 @@ timeout_seconds = 240
 
 [tasks.encoding-model]
 kind = "formal"
-command = ["lean", "-DwarningAsError=true", "src/crypto/agreement/x25519/impl/java/X25519JvmEncoding.lean"]
+command = ["lean", "-E", "hasSorry", "src/crypto/agreement/x25519/impl/java/X25519JvmEncoding.lean"]
 tools = ["lean"]
 timeout_seconds = 60

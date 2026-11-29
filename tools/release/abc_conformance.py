@@ -1,7 +1,6 @@
 """Test the Windows research packages in clean consumers across seven SDKs."""
 
 from contextlib import redirect_stdout
-import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -15,6 +14,7 @@ from tools.verification.abc_runner import _write_json
 def check_all(repo, directory, browser=None):
     _require_windows()
     from src.crypto.hash.sha256.sdk.c.package import consumer as native_consumer
+    from src.crypto.hash.sha256.sdk.python.wheel import test_distribution, write_sdist, write_wheel
 
     directory = directory.resolve()
     directory.mkdir(parents=True, exist_ok=False)
@@ -36,10 +36,11 @@ def check_all(repo, directory, browser=None):
     results.append(check_go(repo, Path(go["file"])))
     java = package_java(repo, directory)
     results.append(check_java(repo, Path(java["file"])))
-    python_output = _run([sys.executable, "src/crypto/hash/sha256/sdk/python/wheel.py", "--sdist", "--consumer-test", "--output", str(directory)], repo)
-    python_result = json.loads(python_output[python_output.rfind("\n{") + 1:])
-    wheel_path = Path(python_result["wheel"])
-    results.append({"sdk": "python", **_metadata(wheel_path), "checks": {"python": python_result["consumer_test"]}})
+    with redirect_stdout(sys.stderr):
+        wheel_path = write_wheel(directory)
+        test_distribution(wheel_path)
+        test_distribution(write_sdist(directory))
+    results.append({"sdk": "python", **_metadata(wheel_path), "checks": {"python": "passed"}})
 
     artifacts = [{**_metadata(path), "file": path.name} for path in sorted(directory.iterdir()) if path.is_file()]
     report = {"schema_version": 1, "profile": "research", "target": "windows-amd64", "common_vector": "nist-sha256-abc",

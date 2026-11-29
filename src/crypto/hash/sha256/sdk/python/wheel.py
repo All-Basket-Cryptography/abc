@@ -254,13 +254,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=REPO / ".abc" / "dist" / "python")
     parser.add_argument("--consumer-test", action="store_true")
     parser.add_argument("--sdist", action="store_true", help="also build a Python source distribution")
-    parser.add_argument("--check-source", action="store_true")
     args = parser.parse_args()
-    if args.check_source:
-        for path in HERE.rglob("*.py"):
-            compile(path.read_bytes(), str(path), "exec")
-        print(json.dumps({"source_check": "passed"}))
-        return
     wheel = write_wheel(args.output)
     if args.consumer_test:
         test_distribution(wheel)

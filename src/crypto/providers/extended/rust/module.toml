@@ -18,6 +18,6 @@ timeout_seconds = 360
 
 [tasks.contracts]
 kind = "formal"
-command = ["lean", "-DwarningAsError=true", "src/crypto/providers/extended/rust/spec/Contracts.lean"]
+command = ["lean", "-E", "hasSorry", "src/crypto/providers/extended/rust/spec/Contracts.lean"]
 tools = ["lean"]
 timeout_seconds = 120

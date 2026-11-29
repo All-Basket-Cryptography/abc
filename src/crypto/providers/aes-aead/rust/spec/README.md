@@ -24,7 +24,7 @@ platform-level side-channel properties remain separate obligations.
 Use Lean 4.31.0 with warnings treated as errors.
 
 ```powershell
-lean -DwarningAsError=true src/crypto/providers/aes-aead/rust/spec/AesAeadProfiles.lean
+lean -E hasSorry src/crypto/providers/aes-aead/rust/spec/AesAeadProfiles.lean
 python -B src/crypto/providers/aes-aead/rust/spec/check.py --negative-controls
 ```
 

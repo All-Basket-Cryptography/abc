@@ -5,7 +5,7 @@ shared_inputs = ["src/crypto/providers/aes-aead/vectors.txt"]
 
 [tasks.conformance]
 kind = "test"
-command = ["swift","run","--package-path","src/crypto/providers/aes-aead/swift","--scratch-path",".abc/swift-aes-aead","--configuration","release","-Xswiftc","-warnings-as-errors","abc-aes-aead-kat","src/crypto/providers/aes-aead/vectors.txt"]
+command = ["swift","run","--package-path","src/crypto/providers/aes-aead/swift","--scratch-path",".abc/swift-aes-aead","--configuration","release","abc-aes-aead-kat","src/crypto/providers/aes-aead/vectors.txt"]
 tools = ["swift"]
 timeout_seconds = 360
 target = "macos-arm64"

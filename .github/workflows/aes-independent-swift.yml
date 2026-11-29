@@ -36,7 +36,7 @@ jobs:
           xcodebuild -version | tee "$evidence/xcode.txt"
           sysctl -n machdep.cpu.brand_string | tee "$evidence/cpu.txt"
           node --version | tee "$evidence/node.txt"
-          python -B src/crypto/cipher/aes256/impl/swift/check.py all --benchmark | tee "$evidence/results.json"
+          python -B src/crypto/cipher/aes256/impl/swift/check.py all | tee "$evidence/results.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: abc-swift-aes-macos-arm64

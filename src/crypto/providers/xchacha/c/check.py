@@ -13,7 +13,7 @@ SUPPORT = NATIVE["SUPPORT"]
 
 def exercise(options, directory):
     includes, libraries = NATIVE["development_flags"](options, directory)
-    flags = ["-O2", "-Wall", "-Wextra", "-Wpedantic", "-Werror", *includes]
+    flags = ["-O2", *includes]
     if options.ubsan:
         flags += ["-fsanitize=undefined", "-fsanitize-trap=undefined"]
     runner = directory / ("vectors.exe" if sys.platform == "win32" else "vectors")

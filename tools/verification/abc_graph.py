@@ -158,7 +158,7 @@ def _task_ref(module, value):
 def _load_modules(snapshot):
     modules, tasks = {}, {}
     for path in sorted(snapshot.entries):
-        if posixpath.basename(path) != "module.toml" or path.startswith("tools/tests/fixtures/"):
+        if posixpath.basename(path) != "module.toml":
             continue
         data = snapshot.toml(path)
         allowed = {"schema_version", "id", "owner", "source", "owned_paths", "shared_inputs",
@@ -185,9 +185,9 @@ def _load_modules(snapshot):
             and _token(edge["module"]) and isinstance(edge["type"], str) and edge["type"] in EDGE_TYPES
             for edge in dependencies
         ), path, "dependencies must contain module ids and recognized dependency types")
-        definitions = data.get("tasks")
-        _require(bool(owned_paths) and isinstance(definitions, dict) and bool(definitions),
-                 path, "owned_paths and tasks must be nonempty")
+        definitions = data.get("tasks", {})
+        _require(bool(owned_paths) and isinstance(definitions, dict),
+                 path, "expected nonempty owned_paths and a tasks table when provided")
         modules[module] = {
             "manifest": path, "owned_paths": sorted(set([path, *owned_paths, *manifests])),
             "shared_inputs": sorted(shared_inputs), "cargo_manifests": sorted(manifests),
@@ -269,8 +269,7 @@ def _unique_edges(edges):
 
 
 def _cargo_manifest_edges(snapshot, owners, modules):
-    paths = {path for path in snapshot.entries if posixpath.basename(path) == "Cargo.toml"
-             and not path.startswith("tools/tests/fixtures/")}
+    paths = {path for path in snapshot.entries if posixpath.basename(path) == "Cargo.toml"}
     tables = {path: snapshot.toml(path) for path in sorted(paths)}
     workspaces = {path: data["workspace"] for path, data in tables.items() if "workspace" in data}
     edges, auxiliary, diagnostics = [], defaultdict(set), []
@@ -384,7 +383,7 @@ def _lean_edges(snapshot, owners, modules):
     prefixes, names, auxiliary = {}, {}, defaultdict(set)
     edges, diagnostics = [], []
     paths = [path for path in sorted(snapshot.entries) if path.endswith(".lean")
-             and not path.startswith("tools/tests/fixtures/") and snapshot.entries[path] is not None]
+             and snapshot.entries[path] is not None]
     for module, info in modules.items():
         for prefix, dependency in info["lean_external_imports"].items():
             _expand(snapshot, [dependency], info["manifest"])
@@ -766,8 +765,7 @@ def create_plan(repo, base=None, head="WORKTREE", *, merge_base=False):
     head_graph = _assemble(head_snapshot)
     base_graph = None
     if base_snapshot:
-        has_modules = any(posixpath.basename(path) == "module.toml" and not path.startswith("tools/tests/fixtures/")
-                          for path in base_snapshot.entries)
+        has_modules = any(posixpath.basename(path) == "module.toml" for path in base_snapshot.entries)
         if has_modules:
             base_graph = _assemble(base_snapshot)
         else:

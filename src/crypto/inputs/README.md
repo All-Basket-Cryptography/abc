@@ -22,5 +22,5 @@ points on Node 24.12.0. [View model](TypedArrayView.lean) · [20-profile contrac
 
 ```sh
 node --test src/crypto/inputs/bytes.test.mjs
-lean -DwarningAsError=true src/crypto/inputs/TypedArrayView.lean
+lean -E hasSorry src/crypto/inputs/TypedArrayView.lean
 ```

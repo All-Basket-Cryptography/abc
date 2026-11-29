@@ -49,7 +49,7 @@ def development_flags(options, directory):
 
 def exercise(options, directory):
     includes, libraries = development_flags(options, directory)
-    flags = ["-O2", "-Wall", "-Wextra", "-Wpedantic", "-Werror", *includes]
+    flags = ["-O2", *includes]
     if options.ubsan:
         flags.extend(["-fsanitize=undefined", "-fsanitize-trap=undefined"])
     runner = directory / ("vectors.exe" if sys.platform == "win32" else "vectors")

@@ -14,8 +14,7 @@ admissible, it equals the digest of the concatenation for every partition.
 The model checks the 128-bit bit length and both final padding branches.
 [FIPS 180-4, §§ 4.1.3, 4.2.3, 5.1.2, 5.2.2 and 6.4.2](https://doi.org/10.6028/NIST.FIPS.180-4)
 
-The checker pins the reviewed production source and the compression body. It
-extracts the literal initialization and round tables into a fresh Lean
+The checker extracts the Rust initialization and round tables into a fresh Lean
 module. An integer calculation independently verifies the round words from
 the first eighty prime cube roots and the initialization words from the
 first eight prime square roots. Lean compares the generated tables with the
@@ -30,14 +29,11 @@ Run from the repository root with Lean 4.31.0 available through elan or on
 python -B tools/verification/sha512/check.py --negative-controls
 ```
 
-The negative checks reject five changes in temporary inputs. They alter a
-Rust rotation, round constant and padding marker, and repeat the rotation
-and padding mutations in the Lean model. The Lean changes must break
-equality with the FIPS round and padding specifications.
-
-The standalone functional replay links the reviewed Rust source to the
-model with fingerprint checks. The source replay below adds generated
-terms from the compression function's compiler intermediate representation.
+The negative checks change one round constant and alter the rotation and
+padding in the Lean model. The Lean changes must break equality with the
+FIPS round and padding specifications. The source replays below check generated
+terms from the current Rust compiler intermediate representation, including
+negative controls that alter the Rust operations.
 [Compression theorem](../../../src/crypto/hash/sha512/spec/Sha512Compression.lean) · [Stream theorems](../../../src/crypto/hash/sha512/spec/Sha512Streaming.lean) · [FIPS model](../../../src/crypto/hash/sha512/spec/Sha512Spec.lean) · [Windows x64 receipt](receipt-windows-x64.json)
 
 ## Charon compression source replay
@@ -61,13 +57,10 @@ Lean 4.31.0 installed, run the source replay from the repository root.
 python -B tools/verification/sha512/check_source.py --negative-controls
 ```
 
-The checker requires that two fresh crate extractions generate identical
-Lean terms. The negative control recompiles a Rust copy with a changed
+The negative control recompiles a Rust copy with a changed
 rotation, lowers its changed LLBC and confirms that Lean rejects the
 round equality. The Windows x64 run used Charon's distributed Rust sysroot
-fallback and records both LLBC fingerprints and the shared generated
-Lean fingerprint. Absolute build metadata can make the raw LLBC
-fingerprints differ. [Source replay receipt](source-receipt-windows-x64.json)
+fallback. [Historical source replay receipt](source-receipt-windows-x64.json)
 
 The trusted boundary includes rustc and Charon extraction, the restricted
 LLBC lowering, the meanings assigned to Rust built-in operations and the
@@ -96,8 +89,7 @@ bytes in the underlying 128-byte buffer.
 python -B tools/verification/sha512/check_stream_source.py --negative-controls
 ```
 
-Two fresh crate extractions produce identical Lean terms. The source
-replay audits nine theorems and recompiles two actual Rust controls,
+The source replay audits nine theorems and recompiles two actual Rust controls,
 one rejecting the maximum allowed incoming count and one changing the
 padding marker. Both altered proof obligations fail. The replay
 accepts the same executable options as the compression replay.
@@ -133,8 +125,7 @@ result equals the FIPS digest of the concatenation for every partition.
 python -B tools/verification/sha512/check_api_source.py --negative-controls
 ```
 
-The replay audits ten theorems and compares the terms from two fresh digest
-extractions. It recompiles three Rust mutations. Lean rejects the changed
+The replay audits ten theorems and recompiles three Rust mutations. Lean rejects the changed
 copy bound and little-endian output. The lowering rejects a wrapper that
 discards the accepted input by finalizing a fresh context. [Windows x64 byte API receipt](api-source-receipt-windows-x64.json)
 

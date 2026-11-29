@@ -5,9 +5,8 @@
 The pinned Charon and Aeneas tools translate the public `authenticate`
 entry point and its reachable bodies, including `Poly1305::new`, `update`,
 and `finalize`. Extraction targets `x86_64-unknown-linux-gnu` with default
-features disabled. The
-extraction workflow runs the translation twice and publishes `result.json`,
-both generated models and the tool logs. The same workflow builds the
+features disabled. The extraction workflow publishes `result.json`,
+the generated model and the tool logs. The same workflow builds the
 pinned Lean backend, checks the theorems and publishes the replay receipt.
 
 `Poly1305EncodingRefinement.lean` proves the exact `limbs` helper returns
@@ -68,7 +67,7 @@ Start with the extraction artifact for a checkout with identical extraction
 inputs, or generate it on the pinned Linux host by running
 `node tools/verification/poly1305/check.mjs` with `ABC_AENEAS_ROOT` set to
 the pinned checkout. Use the directory inside the artifact that contains
-`result.json`, `first` and `second` as the replay argument.
+`result.json` and `first` as the replay argument.
 
 Use Lean 4.31.0 and the compiled Lean libraries from the pinned Aeneas
 checkout and all its Lake dependencies. If those libraries are already
@@ -82,8 +81,7 @@ pin in [`toolchain-candidate.json`](../probe/toolchain-candidate.json).
 node tools/verification/poly1305/replay.mjs /path/to/artifact/run-directory
 ```
 
-The runner checks input hashes against the current checkout, compares both
-generated models with the extraction receipt, compiles the actual
+The runner binds the reused model to its recorded extraction inputs and compiles the
 generated files and the proof modules, and checks the theorem axiom
 reports. It saves the result and compiler logs under `.abc/poly1305-replay`.
 [Recorded extraction and theorem audit](source-receipt.json)

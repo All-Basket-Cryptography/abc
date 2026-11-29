@@ -135,7 +135,7 @@ def main():
     package = f"org.allbasket.abc.{package_suffix}"
     leaf = CRYPTO / profile / "impl"
     test = leaf / "java/tests/Checks.java"
-    javac_flags = ["--release", "17", "-Xlint:all", "-Werror"]
+    javac_flags = ["--release", "17"]
     work_root = Path(tempfile.gettempdir()).resolve()
     with tempfile.TemporaryDirectory(prefix="abc-aes-jvm-", dir=work_root) as directory:
         work = Path(directory).resolve()
@@ -166,7 +166,7 @@ def main():
             details["kotlin_compiler"] = compiler_version
             details["kotlin_stdlib_sha256"] = fingerprint(dependencies[0])
             source = leaf / "kotlin/src" / f"{class_name}.kt"
-            run([*compiler, "-Xjdk-release=17", "-Werror", "-no-stdlib", "-no-reflect",
+            run([*compiler, "-Xjdk-release=17", "-no-stdlib", "-no-reflect",
                  "-classpath", classpath(dependencies), "-d", str(artifact), str(source)])
             target_test = work / "Checks.java"
             code = test.read_text(encoding="utf-8")

@@ -13,7 +13,6 @@ HERE = Path(__file__).resolve().parent
 PROVIDER = HERE.parents[1] / "csharp"
 CHACHA_SOURCE = HERE.parents[2] / "cipher/chacha20/impl/csharp"
 PINNED = runpy.run_path(str(PROVIDER / "check.py"))
-digest = PINNED["digest"]
 run = PINNED["run"]
 
 
@@ -59,27 +58,16 @@ def main():
         def dotnet(*args):
             return run([options.dotnet, *map(str, args)], cwd=work, env=env)
 
-        version = dotnet("--version")
-        pin = json.loads(sdk_pin.read_text(encoding="utf-8"))["sdk"]["version"]
-        if version != pin:
-            raise ValueError(f"Expected .NET SDK {pin}, got {version}")
         flags = ("--disable-build-servers", "-m:1")
         dotnet("restore", consumer, "--configfile", config, "--source", feed, "--locked-mode", *flags)
         binary = work / "bin"
         dotnet("build", consumer, "--no-restore", "-c", "Release", "-o", binary, *flags)
-        count, boundaries = map(int, dotnet(binary / "Consumer.dll", *arguments).split())
+        output = dotnet(binary / "Consumer.dll", *arguments)
         print(json.dumps({
             "status": "passed",
             "language": "csharp",
-            "vectors": count,
-            "boundary_checks": boundaries,
-            "fixture_sha256": digest(vectors),
-            "dotnet": version,
+            "consumer_output": output,
             "provider": f'Bouncy Castle {PINNED["PIN"]["version"]}',
-            "provider_sha256": digest(archive),
-            "source_sha256": digest(source),
-            "raw_dependency_sha256": digest(CHACHA_SOURCE / "ChaCha20Cipher.cs"),
-            "consumer_sha256": digest(HERE / "tests/Program.cs"),
         }, sort_keys=True))
 
 

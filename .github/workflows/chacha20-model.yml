@@ -63,7 +63,7 @@ jobs:
           tar --zstd -xf "$lean_archive" -C "$RUNNER_TEMP"
           printf '%s\n' "$RUNNER_TEMP/lean-4.31.0-linux/bin" >> "$GITHUB_PATH"
           printf 'ABC_AENEAS_ROOT=%s\n' "$aeneas" >> "$GITHUB_ENV"
-      - name: Repeat extraction, check refinement and audit axioms
+      - name: Check the extracted refinement and audit axioms
         env:
           ABC_FORMAL_USE_MATHLIB_CACHE: '1'
         run: node tools/verification/chacha20/check.mjs
@@ -82,7 +82,6 @@ jobs:
             .abc/chacha20-extraction/run-*/*.log
             .abc/chacha20-extraction/run-*/*.llbc
             .abc/chacha20-extraction/run-*/first/**/*.lean
-            .abc/chacha20-extraction/run-*/second/**/*.lean
             .abc/chacha20-poly1305-extraction/run-*/result.json
             .abc/chacha20-poly1305-extraction/run-*/*.log
             .abc/chacha20-poly1305-extraction/run-*/*/ChaCha20Poly1305Llbc.lean

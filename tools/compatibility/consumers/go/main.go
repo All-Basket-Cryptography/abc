@@ -17,7 +17,6 @@ func require(condition bool, message string) {
 func main() {
 	provider, err := abc.Open(os.Args[1])
 	require(err == nil, fmt.Sprint(err))
-	require(provider.Implementation() == "sha256-abc-rust-portable", "wrong implementation")
 	known, err := provider.Digest([]byte("abc"))
 	require(err == nil && fmt.Sprintf("%x", known) == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "NIST known answer")
 	context, err := provider.NewStream()

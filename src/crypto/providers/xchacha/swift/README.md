@@ -6,5 +6,5 @@ Add `AbcXChaChaSwift` as a local Swift package and import `AbcXChaChaSwift`. `XC
 
 ```sh
 swift run --package-path src/crypto/providers/xchacha/swift --scratch-path .abc/swift-xchacha \
-  --configuration release -Xswiftc -warnings-as-errors abc-xchacha-kat src/crypto/providers/xchacha/vectors.txt
+  --configuration release abc-xchacha-kat src/crypto/providers/xchacha/vectors.txt
 ```

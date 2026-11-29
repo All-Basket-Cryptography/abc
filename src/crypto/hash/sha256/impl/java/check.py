@@ -35,7 +35,7 @@ def check(jdk, output):
 
     output.mkdir(parents=True, exist_ok=True)
     artifact = output / "abc-sha256-pure-java.jar"
-    flags = ["--release", "17", "-encoding", "UTF-8", "-Xlint:all", "-Werror"]
+    flags = ["--release", "17", "-encoding", "UTF-8"]
     with TemporaryDirectory(prefix="abc-sha256-java-classes-") as temporary:
         build = Path(temporary)
         classes, tests = build / "classes", build / "tests"

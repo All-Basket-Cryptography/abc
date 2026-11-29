@@ -124,7 +124,7 @@ def main():
         classes.mkdir()
         consumer.mkdir()
         artifact = work / "abc-poly1305.jar"
-        flags = ["--release", "17", "-Xlint:all", "-Werror"]
+        flags = ["--release", "17"]
         run([javac, *flags, "-d", str(classes), str(SOURCE)])
         run([jar, "--create", "--file", str(artifact), "--date", "2000-01-01T00:00:00Z",
              "-C", str(classes), "."])

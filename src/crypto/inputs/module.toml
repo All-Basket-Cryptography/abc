@@ -12,6 +12,6 @@ timeout_seconds = 120
 
 [tasks.view-model]
 kind = "formal"
-command = ["lean", "-DwarningAsError=true", "src/crypto/inputs/TypedArrayView.lean"]
+command = ["lean", "-E", "hasSorry", "src/crypto/inputs/TypedArrayView.lean"]
 tools = ["lean"]
 timeout_seconds = 60

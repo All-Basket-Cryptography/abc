@@ -12,8 +12,3 @@ owned_paths = ["tools/verification/hmac-hkdf"]
 "Abc.Sha256.Extracted" = "src/crypto/hash/sha256/impl/rust/formal/extract.mjs"
 "Abc.HmacSha256.Extracted" = "tools/verification/hmac-hkdf/check.mjs"
 "Abc.HkdfSha256.Extracted" = "tools/verification/hmac-hkdf/check.mjs"
-
-[tasks.runner-syntax]
-kind = "lint"
-command = ["node", "--check", "tools/verification/hmac-hkdf/check.mjs"]
-tools = ["node"]

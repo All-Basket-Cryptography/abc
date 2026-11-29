@@ -5,7 +5,7 @@ shared_inputs = ["src/crypto/providers/extended/vectors.txt"]
 
 [tasks.conformance]
 kind = "test"
-command = ["swift","run","--package-path","src/crypto/providers/extended/swift","--configuration","release","-Xswiftc","-warnings-as-errors","abc-extended-kat","src/crypto/providers/extended/vectors.txt"]
+command = ["swift","run","--package-path","src/crypto/providers/extended/swift","--configuration","release","abc-extended-kat","src/crypto/providers/extended/vectors.txt"]
 tools = ["swift","pkg-config"]
 timeout_seconds = 360
 target = "macos-arm64"

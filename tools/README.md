@@ -12,4 +12,3 @@ Start with [build setup](build/README.md) for toolchain and provider requirement
 | Statistical and paired performance measurements | [Benchmarks](benchmarks/README.md) |
 | Research packages, consumers, and manifests | [Release tooling](release/README.md) |
 | Canonical records and generated views | [Catalog tooling](catalog/README.md) |
-| Tests for the project tooling itself | [Tool tests](tests/README.md) |

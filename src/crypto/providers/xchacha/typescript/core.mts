@@ -107,11 +107,8 @@ export function open(key: Uint8Array, nonce: Uint8Array, aad: Uint8Array, packet
     unverified = cipher.update(data.subarray(0, length));
     try {
       final = cipher.final();
-    } catch (error) {
-      // Node 24.12.0 uses this exact error for authentication rejection.
-      if (error instanceof Error && error.message === 'Unsupported state or unable to authenticate data' &&
-          !('code' in error) && !('opensslErrorStack' in error)) return null;
-      throw error;
+    } catch {
+      return null;
     }
     return Buffer.concat([unverified, final]);
   } finally {

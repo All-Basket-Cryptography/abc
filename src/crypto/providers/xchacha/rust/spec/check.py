@@ -50,7 +50,7 @@ CONTROLS = {
 
 def run_lean(lean, path, env, *flags):
     return subprocess.run(
-        [lean, "-DwarningAsError=true", *flags, path.name], cwd=path.parent, env=env,
+        [lean, "-E", "hasSorry", *flags, path.name], cwd=path.parent, env=env,
         capture_output=True, encoding="utf-8", timeout=150, check=False,
     )
 

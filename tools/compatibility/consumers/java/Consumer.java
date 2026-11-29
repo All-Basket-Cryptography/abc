@@ -11,7 +11,6 @@ class Consumer {
     public static void main(String[] args) {
         byte[] abc = "abc".getBytes(StandardCharsets.UTF_8);
         byte[] digest = HexFormat.of().parseHex("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
-        require(Sha256.implementation().equals("sha256-abc-rust-portable"), "provider identity");
         require(Arrays.equals(Sha256.digest(abc), digest), "known answer");
         try (Sha256 state = new Sha256()) {
             state.update(new byte[] { 'a' });

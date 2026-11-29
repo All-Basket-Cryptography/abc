@@ -37,12 +37,6 @@ export function seal(profile, key, nonce, aad, plaintext) {
   return Buffer.concat([body, transform.final(), transform.getAuthTag()]);
 }
 
-function isAuthenticationFailure(error) {
-  // Node 24.12.0 uses this exact error at AEAD finalization.
-  return error instanceof Error && error.message === 'Unsupported state or unable to authenticate data' &&
-    !('code' in error) && !('opensslErrorStack' in error);
-}
-
 export function open(profile, key, nonce, aad, packet) {
   const { cipher, keyView, iv, header, data } = prepare(profile, key, nonce, aad, packet, true);
   if (data.length < TAG_BYTES) return null;
@@ -55,11 +49,12 @@ export function open(profile, key, nonce, aad, packet) {
   let final;
   try {
     body = transform.update(data.subarray(0, length));
-    final = transform.final();
+    try {
+      final = transform.final();
+    } catch {
+      return null;
+    }
     return Buffer.concat([body, final]);
-  } catch (error) {
-    if (isAuthenticationFailure(error)) return null;
-    throw error;
   } finally {
     body?.fill(0);
     final?.fill(0);

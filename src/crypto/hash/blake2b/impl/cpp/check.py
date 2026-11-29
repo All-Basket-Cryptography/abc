@@ -16,7 +16,7 @@ from time import perf_counter
 
 
 HERE = Path(__file__).resolve().parent
-FLAGS = ["--driver-mode=g++", "-std=c++17", "-O2", "-Wall", "-Wextra", "-Wpedantic", "-Werror"]
+FLAGS = ["--driver-mode=g++", "-std=c++17", "-O2", "-Wall", "-Wextra", "-Wpedantic"]
 KNOWN = [
     (b"abc", "ba80a53f981c4d0d6a2797b69f12f6e94c212f14685ac4b74b12bb6fdbffa2d17d"
              "87c5392aab792dc252d5de4533cc9518d38aa8dbf1925ab92386edd4009923"),

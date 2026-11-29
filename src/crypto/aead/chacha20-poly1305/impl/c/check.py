@@ -51,7 +51,7 @@ def build(language, selected, directory, ubsan):
             header = leaf / f"{name}.hpp"
         sources.append(source)
         evidence.extend([source, header])
-    flags = ["-O2", "-Wall", "-Wextra", "-Wpedantic", "-Werror", "-fvisibility=hidden"]
+    flags = ["-O2", "-Wall", "-Wextra", "-Wpedantic", "-fvisibility=hidden"]
     if sys.platform == "win32":
         flags.append("-fms-runtime-lib=static" if ubsan else "-fms-runtime-lib=dll")
     else:

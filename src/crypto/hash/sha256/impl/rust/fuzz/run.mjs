@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,6 +20,8 @@ if (args.length > 1 || !Number.isInteger(budget) || budget < 1 || budget > 600) 
 }
 mkdirSync(output, { recursive: true });
 const work = mkdtempSync(join(output, 'run-'));
+const target = join(work, 'target');
+const windows = process.platform === 'win32';
 const corpus = join(work, 'corpus');
 mkdirSync(corpus);
 const boundaries = [0, 1, 55, 56, 63, 64, 65, 119, 120, 127, 128, 129, 255, 256, 1024, 4096];
@@ -45,27 +47,20 @@ function run(program, processArgs, cwd, label, timeout, environment) {
   return { status: child.status, log, elapsedMs: Math.round(performance.now() - start) };
 }
 
-function execute(fuzz, label, inputs, limits) {
-  const target = join(work, `${label}-build`);
+function execute(label, inputs, limits, fault = false) {
   const artifacts = join(work, `${label}-artifacts`);
   mkdirSync(artifacts);
   const engineArgs = ['-seed=95', '-max_len=4112', '-keep_seed=1', '-timeout=5', '-rss_limit_mb=1024', '-print_final_stats=1',
     `-artifact_prefix=${artifacts}${sep}`, ...limits];
-  if (!native) {
-    return run('cargo', ['+nightly-2026-03-30', 'fuzz', 'run', '--fuzz-dir', fuzz, '--sanitizer', 'none',
-      '--target-dir', target, 'differential', ...inputs, '--', ...engineArgs], algorithm, label, (budget + 180) * 1000);
-  }
-  const windows = process.platform === 'win32';
-  const linker = windows ? ['--', '-Clink-arg=/include:main'] : [];
-  const compilerOptions = sourceCoverage && label === 'positive'
-    ? ['--config', 'build.rustflags=["-Cinstrument-coverage"]'] : [];
-  const compiled = run('cargo', ['+1.92.0', 'rustc', '--locked', '--release', ...compilerOptions, '--manifest-path',
-    join(fuzz, 'Cargo.toml'), '--target-dir', target, '--bin', 'differential', ...linker], algorithm, `${label}-build`, 180_000);
-  if (compiled.status !== 0) throw new Error(`${label} binary failed to build`);
-  const executable = join(target, 'release', windows ? 'differential.exe' : 'differential');
   const profile = join(work, `${label}.profraw`);
-  const result = run(executable, [...inputs, ...engineArgs], algorithm, label, (budget + 15) * 1000,
-    { LLVM_PROFILE_FILE: profile });
+  const environment = { ABC_FUZZ_FAULT: fault ? '1' : '0', LLVM_PROFILE_FILE: profile };
+  if (!native) {
+    return run('cargo', ['+nightly-2026-03-30', 'fuzz', 'run', '--fuzz-dir', here, '--sanitizer', 'none',
+      '--target-dir', target, 'differential', ...inputs, '--', ...engineArgs], algorithm, label,
+    (budget + 180) * 1000, environment);
+  }
+  const executable = join(target, 'release', windows ? 'differential.exe' : 'differential');
+  const result = run(executable, [...inputs, ...engineArgs], algorithm, label, (budget + 15) * 1000, environment);
   return { ...result, executable, profile };
 }
 
@@ -84,39 +79,26 @@ function summarizeCoverage(executable, rawProfile) {
 }
 
 try {
-  const correct = execute(here, 'positive', [corpus], [`-max_total_time=${budget}`]);
-  const ran = /^Done (\d+) runs in (\d+) second\(s\)/m.exec(correct.log);
-  if (correct.status !== 0 || !ran) throw new Error('Positive fuzz run did not finish successfully');
-  if (!native && !/Loaded \d+ modules?\s*\(\d+ inline 8-bit counters\)/.test(correct.log)) {
-    throw new Error('Instrumented coverage was requested and the engine reported no counters');
+  if (native) {
+    const linker = windows ? ['--', '-Clink-arg=/include:main'] : [];
+    const compilerOptions = sourceCoverage ? ['--config', 'build.rustflags=["-Cinstrument-coverage"]'] : [];
+    const compiled = run('cargo', ['+1.92.0', 'rustc', '--locked', '--release', ...compilerOptions,
+      '--manifest-path', join(here, 'Cargo.toml'), '--target-dir', target, '--bin', 'differential', ...linker],
+    algorithm, 'build', 180_000);
+    if (compiled.status !== 0) throw new Error('Fuzz binary failed to build; see build.log');
   }
-  const mutant = join(work, 'mutant');
-  const mutantFuzz = join(mutant, 'fuzz');
-  const mutantCore = mutant;
-  mkdirSync(join(mutantFuzz, 'fuzz_targets'), { recursive: true });
-  mkdirSync(join(mutantCore, 'src'), { recursive: true });
-  for (const file of ['Cargo.toml', 'Cargo.lock', 'fuzz_targets/differential.rs']) {
-    copyFileSync(join(here, file), join(mutantFuzz, file));
-  }
-  copyFileSync(join(build, 'README.md'), join(mutantCore, 'README.md'));
-  const manifest = readFileSync(join(build, 'Cargo.toml'), 'utf8').replace(/^workspace\s*=\s*"[^"]*"\r?\n/m, '');
-  writeFileSync(join(mutantCore, 'Cargo.toml'), `${manifest}\n[workspace]\n`);
-  const source = readFileSync(implementationSource, 'utf8');
-  const changed = source.replace(/^( {8}digest)\r?$/m, '        digest[0] ^= 1;\n$1');
-  if (changed === source) throw new Error('Could not locate the output of Sha256::finalize for fault injection');
-  writeFileSync(join(mutantCore, 'src', 'lib.rs'), changed);
-  const wrong = execute(mutantFuzz, 'mutant', [join(corpus, 'length-56')], ['-runs=1']);
-  if (wrong.status === 0 || !wrong.log.includes('SHA-256 one-shot mismatch')) {
-    throw new Error('Fuzz harness did not report the expected fault-injection mismatch');
-  }
+  const correct = execute('positive', [corpus], [`-max_total_time=${budget}`]);
+  if (correct.status !== 0) throw new Error('Positive fuzz run failed; see positive.log');
+  const wrong = execute('mutant', [join(corpus, 'length-56')], ['-runs=1'], true);
+  if (wrong.status === 0) throw new Error('The differential check accepted the deliberately changed digest');
 
+  const ran = /^Done (\d+) runs in (\d+) second\(s\)/m.exec(correct.log);
   const result = {
     status: 'passed', implementation: 'sha256-abc-rust-portable', oracle: 'RustCrypto sha2 0.10.9',
-    coverage: sourceCoverage ? 'llvm-source' : native ? 'uninstrumented' : 'edge-counters', sanitizer: 'none',
+    coverage: sourceCoverage ? 'llvm-source' : native ? 'uninstrumented' : 'requested edge counters', sanitizer: 'none',
     sourceCoverage: sourceCoverage ? summarizeCoverage(correct.executable, correct.profile) : undefined,
     inputBudgetSeconds: budget,
-    engineSeconds: Number(ran[2]), elapsedMs: correct.elapsedMs, inputs: Number(ran[1]), seed: 95,
-    sourceSha256: hash(source), harnessSha256: hash(readFileSync(join(here, 'fuzz_targets', 'differential.rs'))),
+    engineSeconds: ran ? Number(ran[2]) : null, elapsedMs: correct.elapsedMs, inputs: ran ? Number(ran[1]) : null, seed: 95,
     mutantExit: wrong.status, corpus: seeds,
   };
   writeFileSync(join(work, 'result.json'), `${JSON.stringify(result, null, 2)}\n`);

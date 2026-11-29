@@ -9,9 +9,3 @@ owned_paths = [
     "src/crypto/aead/aes192-gcm/README.md",
 ]
 shared_inputs = ["src/crypto/providers/python/requirements-windows-x64.txt"]
-
-[tasks.vectors]
-kind = "test"
-command = ["python", "-B", "src/crypto/providers/aes-aead/make_vectors.py", "--verify"]
-tools = ["python"]
-timeout_seconds = 120

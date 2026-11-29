@@ -11,9 +11,9 @@ cargo +1.92.0 test --locked --manifest-path tools/verification/probe/rust/Cargo.
 node tools/verification/probe/fuzz.mjs --native
 ```
 
-Native fuzzing requires a C++ compiler supported by Cargo. Windows MSVC builds require the compiler, linker, and SDK environment. The driver retains four seed inputs, runs libFuzzer against widened arithmetic, saves the actual command and output, and rebuilds a scratch copy with a deliberately incorrect return value. It requires the mutated program to fail with the differential diagnostic. The native run uses neither sanitizer instrumentation nor edge counters.
+Native fuzzing requires a C++ compiler supported by Cargo. Windows MSVC builds also require the linker and SDK environment. The driver retains four seed inputs and runs libFuzzer against widened arithmetic. A second run injects an incorrect value in the harness and must fail the differential check. Both runs use the same compiled library.
 
-Run `node tools/verification/probe/fuzz.mjs` on a provisioned nightly host with `cargo-fuzz` to request edge instrumentation. The command fails if the engine reports zero coverage modules. Results appear in `.abc/probe-fuzz/`.
+Run `node tools/verification/probe/fuzz.mjs` on a provisioned nightly host with `cargo-fuzz` to request edge instrumentation. Native runs use neither a sanitizer nor edge counters. The command lines and engine logs are saved in `.abc/probe-fuzz/`.
 
 ## Formal reproduction
 
@@ -25,6 +25,6 @@ Build the pinned Aeneas checkout and its Charon checkout using the upstream OCam
 ABC_AENEAS_ROOT=/absolute/path/to/pinned/aeneas node tools/verification/probe/check.mjs
 ```
 
-The driver checks checkout revisions and tracked modifications, re-extracts the source twice in fresh Cargo target directories, compares the generated Lean bytes, and checks the Lean axiom report. The negative fixtures exercise a transitive `sorry`, a custom axiom, native evaluation, and an altered Rust result. Each run uses a fresh directory under `.abc/formal-probe/` for commands, digests, and checker output. The local checker is for the repository's research probe. Independent proof comparison, sandboxed checking, and evidence for compiler or machine-code claims require additional work. [Lean proof validation](https://lean-lang.org/doc/reference/4.31.0/ValidatingProofs/)
+The driver translates the Rust probe, checks the generated Lean model and audits the proof's axiom dependencies. The negative fixtures exercise a transitive `sorry`, a custom axiom, native evaluation, and an altered Rust result. Each run uses a fresh directory under `.abc/formal-probe/` for commands, digests, and checker output. Evidence for compiler or machine-code claims requires additional work. [Lean proof validation](https://lean-lang.org/doc/reference/4.31.0/ValidatingProofs/)
 
 The advisory Linux pull-request workflow provisions the same pinned public toolchain on an isolated runner. It may use the official Mathlib build cache for the pinned checkout. Its logs and generated probe files remain candidate diagnostics. [Workflow](../../../.github/workflows/formal-probe.yml)

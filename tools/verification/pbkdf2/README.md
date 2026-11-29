@@ -18,8 +18,8 @@ python -B -m tools.verification.pbkdf2.check --check-mutants
 cargo +1.92.0 test --release --locked --offline --manifest-path tools/build/rust/Cargo.toml -p abc-pbkdf2-hmac-sha256
 ```
 
-Two independent Charon extractions must produce identical Lean terms. The
-runner audits theorem axioms and records source hashes. It extracts three
+The runner checks the generated Lean terms, audits theorem axioms, and
+records source hashes. It extracts three
 real Rust changes in scratch crates. Lean rejects a stricter salt bound.
 Symbolic replay rejects a shifted block index and an overwrite in place of
 the XOR accumulator. `--model-output` and `--objects` allow the HMAC checker

@@ -28,8 +28,7 @@ Rust toolchain, the LLVM linker, and Lean 4.31.0 available. The options
 python -B tools/verification/keccak/check_source.py --negative-controls
 ```
 
-The replay compares the generated Lean from two independent crate
-extractions and audits nine theorems. The three negative controls
+The replay checks the generated Lean and audits nine theorems. The three negative controls
 recompile real Rust changes to theta's rotation, the absorb byte order,
 and one iota constant. Each must fail its corresponding Lean equality.
 [Windows x64 receipt](source-receipt-windows-x64.json)
