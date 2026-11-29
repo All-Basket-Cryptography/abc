@@ -4,7 +4,7 @@
 
 ## Profile coverage
 
-ABC documents 46 profiles across 11 programming languages. Each qualification report names the exact parameters, implementation paths, tested platforms, primary references, and scope of proofs and measurements.
+ABC documents 66 profiles across 11 programming languages. Each qualification report names the exact parameters, implementation paths, tested platforms, primary references, and scope of proofs and measurements.
 
 | Profiles | Qualification report |
 | --- | --- |
@@ -12,6 +12,7 @@ ABC documents 46 profiles across 11 programming languages. Each qualification re
 | 20 additional SHA-2, SHA-3, SHAKE, BLAKE2s, MAC, KDF and AES profiles | [Extended portfolio](extended-qualification.md) |
 | 4 additional AES authentication and encryption profiles | [AES-192-GCM and AES-CCM](aes-aead-qualification.md) |
 | 2 extended-nonce ChaCha profiles in the candidate portfolio | [XChaCha20 and XChaCha20-Poly1305](xchacha-qualification.md) |
+| 20 Keccak- and Ascon-based hash, XOF and MAC profiles | [Sponge portfolio](sponge-qualification.md) |
 
 ## Open research
 

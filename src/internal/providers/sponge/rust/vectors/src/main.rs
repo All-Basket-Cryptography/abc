@@ -165,7 +165,7 @@ fn benchmark() -> RunResult<()> {
     println!("profile,size,repetitions,elapsed_ns");
     for &(profile, run) in PROFILES {
         for size in [64, 4096, 65536] {
-            let message = (0..size).map(|byte| byte as u8).collect::<Vec<_>>();
+            let message = (0..size).map(|byte| (byte % 251) as u8).collect::<Vec<_>>();
             let v = Inputs {
                 message: &message,
                 custom: b"ABC benchmark",

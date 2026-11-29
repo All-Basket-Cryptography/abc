@@ -150,6 +150,7 @@ structure AsconWords (α : Type) where
   x2 : α
   x3 : α
   x4 : α
+  deriving DecidableEq
 
 abbrev AsconState := AsconWords (BitVec 64)
 
@@ -189,9 +190,11 @@ def asconXor (state : AsconState) (block : Bytes) : AsconState :=
 def asconOutput (state : AsconState) : Bytes :=
   List.ofFn fun (byte : Fin 8) => state.x0.extractLsb' (8 * byte.val) 8
 
+def asconPad (message : Bytes) : Bytes :=
+  message ++ [1] ++ List.replicate (7 - message.length % 8) 0
+
 def asconState (iv : BitVec 64) (message : Bytes) : AsconState :=
-  let padded := message ++ [1] ++ List.replicate ((7 - message.length % 8)) 0
-  (splitBlocks 8 padded).foldl (fun state block => asconP (asconXor state block))
+  (splitBlocks 8 (asconPad message)).foldl (fun state block => asconP (asconXor state block))
     (asconP ⟨iv, 0, 0, 0, 0⟩)
 
 def ascon (iv : BitVec 64) (message : Bytes) (length : Nat) : Bytes :=
@@ -268,6 +271,42 @@ theorem finalPad_is_aligned (width : Nat) (suffix : Byte) (input : Bytes)
     rw [Nat.mul_add, Nat.mul_one]
     omega
   simp [aligned]
+
+theorem splitBlocksAux_full (width fuel : Nat) (data block : Bytes) (aligned : data.length % width = 0)
+    (member : block ∈ splitBlocksAux width fuel data) : block.length = width := by
+  induction fuel generalizing data with
+  | zero => simp [splitBlocksAux] at member
+  | succ fuel ih =>
+    cases data with
+    | nil => simp [splitBlocksAux] at member
+    | cons head tail =>
+      have enough : width ≤ (head :: tail : Bytes).length := by
+        by_cases fits : width ≤ (head :: tail : Bytes).length
+        · exact fits
+        · have short : (head :: tail : Bytes).length < width := by omega
+          rw [Nat.mod_eq_of_lt short] at aligned
+          simp at aligned
+      simp only [splitBlocksAux, List.mem_cons] at member
+      rcases member with first | rest
+      · rw [first, List.length_take, Nat.min_eq_left enough]
+      · apply ih ((head :: tail : Bytes).drop width) _ rest
+        rw [List.length_drop]
+        apply Nat.sub_mod_eq_zero_of_mod_eq
+        rw [aligned, Nat.mod_self]
+
+theorem keccak_padded_blocks_full (strength : Strength) (suffix : Byte) (input block : Bytes)
+    (member : block ∈ splitBlocks (rate strength) (finalPad (rate strength) suffix input)) :
+    block.length = rate strength := by
+  apply splitBlocksAux_full _ _ _ _ _ member
+  apply finalPad_is_aligned
+  cases strength <;> decide
+
+theorem ascon_padded_blocks_full (input block : Bytes)
+    (member : block ∈ splitBlocks 8 (asconPad input)) : block.length = 8 := by
+  apply splitBlocksAux_full _ _ _ _ _ member
+  unfold asconPad
+  simp only [List.length_append, List.length_cons, List.length_nil, List.length_replicate]
+  omega
 
 theorem vectorOfFn_get {α : Type} {n : Nat} (f : Fin n → α) (i : Fin n) :
     (Vector.ofFn f).get i = f i :=
@@ -532,6 +571,15 @@ theorem ascon_length (iv : BitVec 64) (message : Bytes) (length : Nat) :
 theorem asconHash256_length (message : Bytes) : (asconHash256 message).length = 32 :=
   ascon_length _ _ _
 
+theorem asconXof128_length (message output : Bytes) (length : Nat)
+    (success : asconXof128 message length = some output) : output.length = length := by
+  unfold asconXof128 at success
+  split at success
+  · contradiction
+  · injection success with exactOutput
+    rw [← exactOutput]
+    exact ascon_length _ _ _
+
 theorem asconXof128_prefix (message : Bytes) (small large : Nat)
     (positive : 0 < small) (ordered : small ≤ large) :
     (asconXof128 message large).map (List.take small) = asconXof128 message small := by
@@ -551,12 +599,12 @@ def asconBits (s : AsconState) : AsconBits :=
   ⟨fun z => s.x0.getLsbD z.val, fun z => s.x1.getLsbD z.val, fun z => s.x2.getLsbD z.val,
     fun z => s.x3.getLsbD z.val, fun z => s.x4.getLsbD z.val⟩
 
-def asconSubSlice (s : AsconBits) (z : Fin 64) : AsconWords Bool :=
-  let a := s.x0 z ^^ s.x4 z
-  let b := s.x1 z
-  let c := s.x2 z ^^ b
-  let d := s.x3 z
-  let e := s.x4 z ^^ d
+def asconSbox (s : AsconWords Bool) : AsconWords Bool :=
+  let a := s.x0 ^^ s.x4
+  let b := s.x1
+  let c := s.x2 ^^ b
+  let d := s.x3
+  let e := s.x4 ^^ d
   let a' := a ^^ (!b && c)
   let b' := b ^^ (!c && d)
   let c' := c ^^ (!d && e)
@@ -564,13 +612,41 @@ def asconSubSlice (s : AsconBits) (z : Fin 64) : AsconWords Bool :=
   let e' := e ^^ (!a && b)
   ⟨a' ^^ e', b' ^^ a', !c', d' ^^ c', e'⟩
 
+def asconSubSlice (s : AsconBits) (z : Fin 64) : AsconWords Bool :=
+  asconSbox ⟨s.x0 z, s.x1 z, s.x2 z, s.x3 z, s.x4 z⟩
+
+-- NIST SP 800-232, Table 6.
+def asconSboxTable : Vector Nat 32 :=
+  #v[0x04, 0x0b, 0x1f, 0x14, 0x1a, 0x15, 0x09, 0x02,
+     0x1b, 0x05, 0x08, 0x12, 0x1d, 0x03, 0x06, 0x1c,
+     0x1e, 0x13, 0x07, 0x0e, 0x00, 0x0d, 0x11, 0x18,
+     0x10, 0x0c, 0x01, 0x19, 0x16, 0x0a, 0x0f, 0x17]
+
+def asconSboxIndex (value : Nat) : Nat :=
+  let y := asconSbox ⟨value.testBit 4, value.testBit 3, value.testBit 2, value.testBit 1, value.testBit 0⟩
+  16 * y.x0.toNat + 8 * y.x1.toNat + 4 * y.x2.toNat + 2 * y.x3.toNat + y.x4.toNat
+
+theorem ascon_sbox_matches_table :
+    ∀ value : Fin 32, asconSboxIndex value.val = asconSboxTable.get value := by decide
+
+-- NIST SP 800-232, Table 12.
+theorem ascon_hash_initial_state :
+    asconP ⟨0x0000080100cc0002, 0, 0, 0, 0⟩ =
+      ⟨0x9b1e5494e934d681, 0x4bc3a01e333751d2, 0xae65396c6b34b81a, 0x3c7fd4a4d56a4db3, 0x1a5c464906c5976d⟩ := by
+  decide
+
+theorem ascon_xof_initial_state :
+    asconP ⟨0x0000080000cc0003, 0, 0, 0, 0⟩ =
+      ⟨0xda82ce768d9447eb, 0xcc7ce6c75f1ef969, 0xe7508fd780085631, 0x0ee0ea53416b58cc, 0xe0547524db6f0bde⟩ := by
+  decide
+
 def asconSubstituteBits (s : AsconBits) : AsconBits :=
   ⟨fun z => (asconSubSlice s z).x0, fun z => (asconSubSlice s z).x1, fun z => (asconSubSlice s z).x2,
     fun z => (asconSubSlice s z).x3, fun z => (asconSubSlice s z).x4⟩
 
 theorem ascon_substitute_bits (state : AsconState) :
     asconBits (asconSubstitute state) = asconSubstituteBits (asconBits state) := by
-  simp only [asconSubstitute, asconBits, asconSubstituteBits, asconSubSlice]
+  simp only [asconSubstitute, asconBits, asconSubstituteBits, asconSubSlice, asconSbox]
   congr 1 <;> funext z <;>
     simp only [BitVec.getLsbD_xor, BitVec.getLsbD_and, BitVec.getLsbD_not, z.isLt, decide_true, Bool.true_and]
 
@@ -714,7 +790,7 @@ theorem ascon_squeeze_bits (blocks : Nat) (state : AsconState) :
 theorem ascon_model_bits (iv : BitVec 64) (message : Bytes) (length : Nat) :
     (ascon iv message length).map byteBits =
       (squeezeBlocks asconOutputBits asconPermutationBits (blocksFor 8 length)
-        ((splitBlocks 8 (message ++ [1] ++ List.replicate (7 - message.length % 8) 0)).foldl
+        ((splitBlocks 8 (asconPad message)).foldl
           (fun state block => asconPermutationBits (asconXorBits state block))
           (asconPermutationBits (asconBits ⟨iv, 0, 0, 0, 0⟩)))).take length := by
   simp only [ascon, squeeze, asconState, List.map_take, ascon_squeeze_bits, asconAbsorb_blocks_bits,
@@ -722,6 +798,8 @@ theorem ascon_model_bits (iv : BitVec 64) (message : Bytes) (length : Nat) :
 
 #print axioms splitBlocks_reassemble
 #print axioms finalPad_is_aligned
+#print axioms keccak_padded_blocks_full
+#print axioms ascon_padded_blocks_full
 #print axioms keccakP_reference
 #print axioms keccak_last_twelve_bits
 #print axioms keccak_model_bits
@@ -732,6 +810,9 @@ theorem ascon_model_bits (iv : BitVec 64) (message : Bytes) (length : Nat) :
 #print axioms turboshake_prefix
 #print axioms kangaroo_domain
 #print axioms kangaroo_prefix
+#print axioms ascon_sbox_matches_table
+#print axioms ascon_hash_initial_state
+#print axioms ascon_xof_initial_state
 #print axioms ascon_p12_bits
 #print axioms ascon_model_bits
 #print axioms asconHash256_length

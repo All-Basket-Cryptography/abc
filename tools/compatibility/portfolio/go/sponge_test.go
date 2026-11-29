@@ -187,7 +187,7 @@ func BenchmarkSpongeProfiles(b *testing.B) {
 			b.Run(fmt.Sprintf("%s/%d", profile, size), func(b *testing.B) {
 				message := make([]byte, size)
 				for i := range message {
-					message[i] = byte(i)
+					message[i] = byte(i % 251)
 				}
 				v := inputs{message: message, custom: []byte("ABC benchmark"), key: bytes.Repeat([]byte{0xa5}, 32),
 					tuple: [][]byte{message}, blockSize: 8192, domain: 0x1f}

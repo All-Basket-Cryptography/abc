@@ -44,6 +44,15 @@ def measurements(language, output, profiles):
 
 def processor():
     name = platform.processor() or os.environ.get("PROCESSOR_IDENTIFIER")
+    if sys.platform == "win32":
+        import winreg
+
+        try:
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE,
+                                r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as key:
+                name, _ = winreg.QueryValueEx(key, "ProcessorNameString")
+        except OSError:
+            pass
     if sys.platform == "darwin":
         result = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], text=True,
                                 capture_output=True, check=False)
@@ -54,6 +63,39 @@ def processor():
                 name = line.split(":", 1)[1].strip()
                 break
     return name or platform.machine()
+
+
+def toolchain_versions(languages):
+    java = "java"
+    if java_home := os.environ.get("ABC_JAVA_HOME"):
+        java = str(Path(java_home) / "bin" / ("java.exe" if sys.platform == "win32" else "java"))
+    jvm = [[java, "-version"]]
+    kotlin = list(jvm)
+    if kotlin_home := os.environ.get("ABC_KOTLIN_HOME"):
+        kotlin.append([java, "-classpath", str(Path(kotlin_home) / "lib" / "*"),
+                       "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler", "-version"])
+    commands = {
+        "c": [["clang", "--version"]],
+        "cpp": [[os.environ.get("CXX", "clang++"), "--version"]],
+        "csharp": [[os.environ.get("ABC_DOTNET") or "dotnet", "--version"]],
+        "go": [["go", "version"]],
+        "java": jvm,
+        "javascript": [["node", "--version"]],
+        "kotlin": kotlin,
+        "python": [[sys.executable, "--version"]],
+        "rust": [["rustc", "+1.92.0", "--version"]],
+        "swift": [["swift", "--version"]],
+        "typescript": [["node", "--version"]],
+    }
+    versions = {}
+    for language in languages:
+        versions[language] = []
+        for command in commands[language]:
+            result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=30, check=False)
+            details = (result.stdout + result.stderr).splitlines()
+            if details:
+                versions[language].append(details[0])
+    return versions
 
 
 def main():
@@ -89,7 +131,7 @@ def main():
         writer.writerows(rows)
     report = {"platform": platform.platform(), "machine": platform.machine(), "processor": processor(),
               "workload": {"sizes": GROUP_SIZES, "output_bytes": 32}, "measurements": len(rows),
-              "commands": commands}
+              "commands": commands, "toolchains": toolchain_versions(languages)}
     (options.output / "metadata.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
 

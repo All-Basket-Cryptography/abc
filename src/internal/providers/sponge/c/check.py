@@ -79,7 +79,7 @@ def benchmark(run):
     print("profile,size,repetitions,elapsed_ns")
     for index, profile in enumerate(PROFILES):
         for size in (64, 4096, 65536):
-            message = bytes(range(256)) * (size // 256) + bytes(range(size % 256))
+            message = bytes(range(251)) * (size // 251) + bytes(range(size % 251))
             vector = inputs(message, b"", b"ABC benchmark", bytes([0xa5]) * 32, [message], 8192, 0x1f)
             output = (c.c_uint8 * 32)()
             repetitions = 1

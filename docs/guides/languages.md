@@ -2,7 +2,11 @@
 
 [Guides](README.md) · [Algorithm families](../../src/crypto/README.md) · [Languages for documentation](../i18n/README.md)
 
-Each algorithm's implementation index links to the SDK for your language. Start with the [extended profiles](../../src/internal/providers/extended/README.md#profiles), the [additional AES AEAD profiles](../../src/internal/providers/aes-aead/README.md#profiles), or the [XChaCha profiles](../../src/internal/providers/xchacha/README.md#profiles). The language sections below link to provider setup and to individual implementations of the original 20 profiles and the Keccak permutation. [Qualification index](../plan/README.md) · [Packaged SDKs](#packaged-research-sdks)
+Each algorithm's implementation index links to the SDK for your language.
+The sponge portfolio includes source and consumption paths for all 11
+languages. The sections below link to provider setup and implementations of
+the original profiles and the Keccak permutation.
+[Sponge profiles](../../src/internal/providers/sponge/README.md#profiles) · [Extended profiles](../../src/internal/providers/extended/README.md#profiles) · [Additional AES AEAD](../../src/internal/providers/aes-aead/README.md#profiles) · [XChaCha](../../src/internal/providers/xchacha/README.md#profiles) · [Qualification](../plan/README.md) · [Packaged SDKs](#packaged-research-sdks)
 
 [C](#c) · [C++ (cpp)](#c-cpp) · [C# (csharp)](#c-csharp) · [Go](#go) · [Java](#java) · [JavaScript](#javascript) · [Kotlin](#kotlin) · [Python](#python) · [Rust](#rust) · [Swift](#swift) · [TypeScript](#typescript)
 
@@ -54,7 +58,7 @@ Build and test [extended profiles](../../src/internal/providers/extended/go/READ
 
 Use the Go version and module workflow recorded by the leaf. A provider may require an isolated module or cache.
 
-To import the 26 algorithm packages from an existing Go module outside the
+To import algorithm packages from an existing Go module outside the
 checkout, run `go work init . /path/to/abc/src/crypto` from your module
 directory, then use the import path shown in the algorithm's Go guide.
 
