@@ -90,8 +90,9 @@ def toolchain_versions(languages):
     versions = {}
     for language in languages:
         versions[language] = []
+        directory = ROOT / "src/internal/providers/csharp" if language == "csharp" else ROOT
         for command in commands[language]:
-            result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=30, check=False)
+            result = subprocess.run(command, cwd=directory, capture_output=True, text=True, timeout=30, check=False)
             details = (result.stdout + result.stderr).splitlines()
             if details:
                 versions[language].append(details[0])

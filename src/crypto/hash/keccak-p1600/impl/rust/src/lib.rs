@@ -49,20 +49,11 @@ pub fn absorb_rate_block(state: &mut [u64; 25], block: &[u8; RATE_BYTES]) {
     keccak_p1600(state);
 }
 
-pub fn keccak_p1600(state: &mut [u64; 25]) {
-    permute(state, &ROUND_CONSTANTS);
-}
-
-/// Applies the last twelve Keccak-p[1600] rounds.
-pub fn keccak_p1600_12(state: &mut [u64; 25]) {
-    permute(state, &ROUND_CONSTANTS[12..]);
-}
-
-fn permute(state: &mut [u64; 25], constants: &[u64]) {
-    // The flattened lane index is x + 5y.
-    for &constant in constants {
+// Keep the round operations at their call sites in the lowered Rust IR.
+macro_rules! keccak_round {
+    ($state:ident, $constant:ident) => {
         let mut parity = [0; 5];
-        for row in state.as_chunks::<5>().0 {
+        for row in $state.as_chunks::<5>().0 {
             for (column, lane) in parity.iter_mut().zip(row) {
                 *column ^= lane;
             }
@@ -73,10 +64,10 @@ fn permute(state: &mut [u64; 25], constants: &[u64]) {
                 // Theta, rho and pi.
                 let theta = parity[(x + 4) % 5] ^ parity[(x + 1) % 5].rotate_left(1);
                 shuffled[y + 5 * ((2 * x + 3 * y) % 5)] =
-                    (state[x + 5 * y] ^ theta).rotate_left(*rotation);
+                    ($state[x + 5 * y] ^ theta).rotate_left(*rotation);
             }
         }
-        for (row, source) in state
+        for (row, source) in $state
             .as_chunks_mut::<5>()
             .0
             .iter_mut()
@@ -88,6 +79,20 @@ fn permute(state: &mut [u64; 25], constants: &[u64]) {
             }
         }
         // Iota.
-        state[0] ^= constant;
+        $state[0] ^= $constant;
+    };
+}
+
+pub fn keccak_p1600(state: &mut [u64; 25]) {
+    // The flattened lane index is x + 5y.
+    for constant in ROUND_CONSTANTS {
+        keccak_round!(state, constant);
+    }
+}
+
+/// Applies the last twelve Keccak-p[1600] rounds.
+pub fn keccak_p1600_12(state: &mut [u64; 25]) {
+    for &constant in &ROUND_CONSTANTS[12..] {
+        keccak_round!(state, constant);
     }
 }
