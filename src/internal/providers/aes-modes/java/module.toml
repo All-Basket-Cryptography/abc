@@ -1,0 +1,36 @@
+schema_version = 1
+id = "aes-modes-java"
+owned_paths = [
+  "src/internal/providers/aes-modes/java",
+  "src/crypto/cipher/aes128-cbc/impl/java",
+  "src/crypto/cipher/aes192-cbc/impl/java",
+  "src/crypto/cipher/aes256-cbc/impl/java",
+  "src/crypto/cipher/aes128-ctr/impl/java",
+  "src/crypto/cipher/aes192-ctr/impl/java",
+  "src/crypto/cipher/aes256-ctr/impl/java",
+  "src/crypto/mac/aes128-cmac/impl/java",
+  "src/crypto/mac/aes192-cmac/impl/java",
+  "src/crypto/mac/aes256-cmac/impl/java",
+  "src/crypto/aead/aes128-siv/impl/java",
+  "src/crypto/aead/aes192-siv/impl/java",
+  "src/crypto/aead/aes256-siv/impl/java",
+  "src/crypto/cipher/aes128-kw/impl/java",
+  "src/crypto/cipher/aes192-kw/impl/java",
+  "src/crypto/cipher/aes256-kw/impl/java",
+  "src/crypto/cipher/aes128-kwp/impl/java",
+  "src/crypto/cipher/aes192-kwp/impl/java",
+  "src/crypto/cipher/aes256-kwp/impl/java",
+  "src/crypto/cipher/aes128-xts/impl/java",
+  "src/crypto/cipher/aes256-xts/impl/java",
+]
+shared_inputs = [
+  "src/internal/providers/aes-modes/vectors.txt",
+  "src/internal/providers/profile_sources.py",
+]
+
+[tasks.conformance]
+kind = "test"
+command = ["python", "-B", "src/internal/providers/aes-modes/java/check.py", "--language", "java"]
+tools = ["python", "java", "javac", "jar"]
+timeout_seconds = 240
+target = "jvm-jdk17"

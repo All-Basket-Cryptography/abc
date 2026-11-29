@@ -6,6 +6,7 @@ toolchain go1.27.4
 
 require (
 	github.com/All-Basket-Cryptography/abc/src/internal/providers/aes-aead/go v0.0.0
+	github.com/All-Basket-Cryptography/abc/src/internal/providers/aes-modes/go v0.0.0
 	github.com/All-Basket-Cryptography/abc/src/internal/providers/extended/go v0.0.0
 	github.com/All-Basket-Cryptography/abc/src/internal/providers/key-derivation/go v0.0.0
 	github.com/All-Basket-Cryptography/abc/src/internal/providers/sponge/go v0.0.0
@@ -21,6 +22,7 @@ require (
 
 replace (
 	github.com/All-Basket-Cryptography/abc/src/internal/providers/aes-aead/go => ../internal/providers/aes-aead/go
+	github.com/All-Basket-Cryptography/abc/src/internal/providers/aes-modes/go => ../internal/providers/aes-modes/go
 	github.com/All-Basket-Cryptography/abc/src/internal/providers/extended/go => ../internal/providers/extended/go
 	github.com/All-Basket-Cryptography/abc/src/internal/providers/key-derivation/go => ../internal/providers/key-derivation/go
 	github.com/All-Basket-Cryptography/abc/src/internal/providers/sponge/go => ../internal/providers/sponge/go

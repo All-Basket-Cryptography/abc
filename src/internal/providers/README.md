@@ -10,6 +10,7 @@
 | [Formal tools](formal/README.md) | Shared formal replay provider setup. |
 | [Extended profiles](extended/README.md) | Shared cores, language-specific build instructions, and vectors for 20 profiles. |
 | [AES AEAD profiles](aes-aead/README.md) | Shared cores and vectors for AES-192-GCM and AES-128/192/256-CCM. |
+| [AES mode profiles](aes-modes/README.md) | Shared providers and vectors for CBC, CTR, CMAC, SIV, KW, KWP, and XTS. |
 | [XChaCha profiles](xchacha/README.md) | Shared HChaCha20 implementations and conformance vectors for XChaCha20 and XChaCha20-Poly1305. |
 | [Sponge profiles](sponge/README.md) | Shared Keccak and Ascon composition code, standards vectors, and language build instructions for 20 profiles. |
 | [Key derivation profiles](key-derivation/README.md) | Shared derivation code, standards vectors, and language build instructions for 20 profiles. |
