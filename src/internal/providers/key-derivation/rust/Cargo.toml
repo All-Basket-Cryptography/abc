@@ -1,0 +1,38 @@
+[package]
+name = "abc-key-derivation"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
+
+[workspace]
+members = [
+    "vectors",
+    "../../../../crypto/kdf/kbkdf-ctr-hmac-sha256/impl/rust",
+    "../../../../crypto/kdf/kbkdf-ctr-hmac-sha384/impl/rust",
+    "../../../../crypto/kdf/kbkdf-ctr-hmac-sha512/impl/rust",
+    "../../../../crypto/kdf/kbkdf-ctr-hmac-sha3-256/impl/rust",
+    "../../../../crypto/kdf/onestep-sha256/impl/rust",
+    "../../../../crypto/kdf/onestep-sha384/impl/rust",
+    "../../../../crypto/kdf/onestep-sha512/impl/rust",
+    "../../../../crypto/kdf/onestep-sha3-256/impl/rust",
+    "../../../../crypto/kdf/onestep-hmac-sha256/impl/rust",
+    "../../../../crypto/kdf/onestep-hmac-sha384/impl/rust",
+    "../../../../crypto/kdf/onestep-hmac-sha512/impl/rust",
+    "../../../../crypto/kdf/onestep-hmac-sha3-256/impl/rust",
+    "../../../../crypto/kdf/x963kdf-sha256/impl/rust",
+    "../../../../crypto/kdf/x963kdf-sha384/impl/rust",
+    "../../../../crypto/kdf/x963kdf-sha512/impl/rust",
+    "../../../../crypto/kdf/x963kdf-sha3-256/impl/rust",
+    "../../../../crypto/kdf/tls13-expand-label-sha256/impl/rust",
+    "../../../../crypto/kdf/tls13-expand-label-sha384/impl/rust",
+    "../../../../crypto/kdf/kbkdf-kmac128/impl/rust",
+    "../../../../crypto/kdf/kbkdf-kmac256/impl/rust",
+]
+
+[dependencies]
+abc-sponge = { path = "../../sponge/rust" }
+hmac = { version = "=0.12.1", default-features = false }
+sha2 = { version = "=0.10.9", default-features = false }
+sha3 = { version = "=0.10.9", default-features = false }

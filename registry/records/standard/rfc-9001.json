@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "abc:standard:rfc-9001",
+  "record_type": "standard",
+  "name": "Using TLS to Secure QUIC",
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9001.html"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "version": "RFC 9001",
+  "authors": [
+    "M. Thomson (editor)",
+    "S. Turner (editor)"
+  ],
+  "publisher": "RFC Editor",
+  "published": "2021-05",
+  "accessed": "2026-11-29",
+  "license": "See the RFC's copyright notice and applicable RFC publication terms.",
+  "redistribution": "link-only",
+  "sections": [
+    "Section 5.2 (initial secrets)",
+    "Appendix A.1 (keys)"
+  ],
+  "errata_urls": [
+    "https://www.rfc-editor.org/info/rfc9001/"
+  ],
+  "citation_refs": [
+    "abc:standard:rfc-8446"
+  ],
+  "doi": "10.17487/RFC9001"
+}

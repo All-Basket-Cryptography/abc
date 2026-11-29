@@ -1,0 +1,11 @@
+schema_version = 1
+id = "key-derivation-spec"
+owned_paths = ["src/internal/providers/key-derivation/spec"]
+shared_inputs = ["src/internal/providers/key-derivation/vectors.txt"]
+lean_sources = { KeyDerivation = "src/internal/providers/key-derivation/spec", KeyDerivationReference = "src/internal/providers/key-derivation/spec", KeyDerivationVectors = "src/internal/providers/key-derivation/spec" }
+
+[tasks.model]
+kind = "formal"
+command = ["python", "-B", "src/internal/providers/key-derivation/spec/check.py"]
+tools = ["python", "lean"]
+timeout_seconds = 480

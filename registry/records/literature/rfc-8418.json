@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "abc:literature:rfc-8418",
+  "record_type": "literature",
+  "name": "Use of the Elliptic Curve Diffie-Hellman Key Agreement Algorithm with X25519 and X448 in the Cryptographic Message Syntax (CMS)",
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8418.html"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "version": "RFC 8418 (Standards Track)",
+  "authors": [
+    "R. Housley"
+  ],
+  "publisher": "RFC Editor",
+  "published": "2018-08",
+  "accessed": "2026-11-29",
+  "license": "See the RFC's copyright notice and applicable RFC publication terms.",
+  "redistribution": "link-only",
+  "sections": [
+    "Section 2.1 (ANSI X9.63 KDF)"
+  ],
+  "errata_urls": [
+    "https://www.rfc-editor.org/info/rfc8418/"
+  ],
+  "citation_refs": [],
+  "doi": "10.17487/RFC8418"
+}

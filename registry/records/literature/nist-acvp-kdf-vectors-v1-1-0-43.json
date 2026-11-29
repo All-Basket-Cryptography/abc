@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "abc:literature:nist-acvp-kdf-vectors-v1-1-0-43",
+  "record_type": "literature",
+  "name": "NIST ACVP sample key-derivation vectors",
+  "sources": [
+    {
+      "url": "https://github.com/usnistgov/ACVP-Server/tree/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/KDF-1.0",
+      "locator": "KDF-1.0"
+    },
+    {
+      "url": "https://github.com/usnistgov/ACVP-Server/tree/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/KDA-OneStep-Sp800-56Cr2",
+      "locator": "KDA-OneStep-Sp800-56Cr2"
+    },
+    {
+      "url": "https://github.com/usnistgov/ACVP-Server/tree/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/kdf-components-ansix9.63-1.0",
+      "locator": "kdf-components-ansix9.63-1.0"
+    },
+    {
+      "url": "https://github.com/usnistgov/ACVP-Server/tree/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/KDF-KMAC-Sp800-108r1",
+      "locator": "KDF-KMAC-Sp800-108r1"
+    },
+    {
+      "url": "https://github.com/usnistgov/ACVP-Server/commit/975de31eb83d87039ec88934fdc47d8c312b892d",
+      "locator": "Pinned sample-vector revision"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "version": "ACVP-Server v1.1.0.43 (975de31eb83d87039ec88934fdc47d8c312b892d)",
+  "authors": [
+    "National Institute of Standards and Technology"
+  ],
+  "publisher": "NIST",
+  "published": "2026-08",
+  "accessed": "2026-11-29",
+  "license": "See the ACVP-Server repository's announced terms.",
+  "redistribution": "link-only",
+  "sections": [
+    "KDF-1.0",
+    "KDA-OneStep-Sp800-56Cr2",
+    "kdf-components-ansix9.63-1.0",
+    "KDF-KMAC-Sp800-108r1"
+  ],
+  "errata_urls": [],
+  "citation_refs": [
+    "abc:standard:nist-sp-800-108r1-upd1",
+    "abc:standard:nist-sp-800-56cr2",
+    "abc:literature:rfc-8418"
+  ]
+}

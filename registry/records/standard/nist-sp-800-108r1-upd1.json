@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "abc:standard:nist-sp-800-108r1-upd1",
+  "record_type": "standard",
+  "name": "Recommendation for Key Derivation Using Pseudorandom Functions",
+  "sources": [
+    {
+      "url": "https://doi.org/10.6028/NIST.SP.800-108r1-upd1"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "version": "NIST SP 800-108 Rev. 1 with updates as of February 2, 2024",
+  "authors": [
+    "Lily Chen"
+  ],
+  "publisher": "NIST",
+  "published": "2024-02",
+  "accessed": "2026-11-29",
+  "license": "See NIST publication and rights information at the linked source.",
+  "redistribution": "link-only",
+  "sections": [
+    "Section 4.1 (counter mode)",
+    "Section 4.4 (KMAC)",
+    "Section 5.1 (input encoding)"
+  ],
+  "errata_urls": [
+    "https://csrc.nist.gov/pubs/sp/800/108/r1/upd1/final"
+  ],
+  "citation_refs": [
+    "abc:standard:nist-sp-800-185-2016"
+  ],
+  "doi": "10.6028/NIST.SP.800-108r1-upd1"
+}

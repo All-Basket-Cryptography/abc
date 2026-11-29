@@ -1,0 +1,33 @@
+schema_version = 1
+id = "key-derivation-javascript"
+owned_paths = [
+    "src/internal/providers/key-derivation/javascript",
+    "src/crypto/kdf/kbkdf-ctr-hmac-sha256/impl/javascript",
+    "src/crypto/kdf/kbkdf-ctr-hmac-sha384/impl/javascript",
+    "src/crypto/kdf/kbkdf-ctr-hmac-sha512/impl/javascript",
+    "src/crypto/kdf/kbkdf-ctr-hmac-sha3-256/impl/javascript",
+    "src/crypto/kdf/onestep-sha256/impl/javascript",
+    "src/crypto/kdf/onestep-sha384/impl/javascript",
+    "src/crypto/kdf/onestep-sha512/impl/javascript",
+    "src/crypto/kdf/onestep-sha3-256/impl/javascript",
+    "src/crypto/kdf/onestep-hmac-sha256/impl/javascript",
+    "src/crypto/kdf/onestep-hmac-sha384/impl/javascript",
+    "src/crypto/kdf/onestep-hmac-sha512/impl/javascript",
+    "src/crypto/kdf/onestep-hmac-sha3-256/impl/javascript",
+    "src/crypto/kdf/x963kdf-sha256/impl/javascript",
+    "src/crypto/kdf/x963kdf-sha384/impl/javascript",
+    "src/crypto/kdf/x963kdf-sha512/impl/javascript",
+    "src/crypto/kdf/x963kdf-sha3-256/impl/javascript",
+    "src/crypto/kdf/tls13-expand-label-sha256/impl/javascript",
+    "src/crypto/kdf/tls13-expand-label-sha384/impl/javascript",
+    "src/crypto/kdf/kbkdf-kmac128/impl/javascript",
+    "src/crypto/kdf/kbkdf-kmac256/impl/javascript",
+]
+shared_inputs = ["src/internal/providers/key-derivation/vectors.txt", "src/internal/providers/key-derivation/check-ecmascript.mjs"]
+dependencies = [{ module = "sponge-javascript", type = "calls" }, { module = "crypto-byte-views-ecmascript", type = "calls" }]
+
+[tasks.conformance]
+kind = "test"
+command = ["node", "src/internal/providers/key-derivation/check-ecmascript.mjs", "javascript", "src/internal/providers/key-derivation/vectors.txt"]
+tools = ["node"]
+timeout_seconds = 120

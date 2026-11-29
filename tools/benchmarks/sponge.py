@@ -99,22 +99,22 @@ def toolchain_versions(languages):
     return versions
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--languages", nargs="+", choices=BENCHMARKS)
+def run_benchmarks(description, benchmarks, fixture, size_column, sizes, workload):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--languages", nargs="+", choices=benchmarks)
     parser.add_argument("--output", type=Path, required=True)
     options = parser.parse_args()
     options.output.mkdir(parents=True)
-    profiles = {line.split("|", 1)[0] for line in (ROOT / FIXTURE).read_text().splitlines()
+    profiles = {line.split("|", 1)[0] for line in (ROOT / fixture).read_text().splitlines()
                 if line and not line.startswith("#")}
-    expected = {(profile, size) for profile in profiles for size in GROUP_SIZES}
+    expected = {(profile, size) for profile in profiles for size in sizes}
     languages = list(dict.fromkeys(options.languages or [
-        language for language in BENCHMARKS if language != "swift" or sys.platform == "darwin"
+        language for language in benchmarks if language != "swift" or sys.platform == "darwin"
     ]))
     rows = []
     commands = {}
     for language in languages:
-        command = BENCHMARKS[language]
+        command = benchmarks[language]
         commands[language] = command
         result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=420, check=False)
         (options.output / f"{language}.log").write_text(result.stdout + result.stderr, encoding="utf-8")
@@ -128,13 +128,14 @@ def main():
 
     with (options.output / "results.csv").open("w", encoding="ascii", newline="") as result:
         writer = csv.writer(result)
-        writer.writerow(("language", "profile", "input_bytes", "repetitions", "ns_per_op", "mib_per_second"))
+        writer.writerow(("language", "profile", size_column, "repetitions", "ns_per_op", "mib_per_second"))
         writer.writerows(rows)
     report = {"platform": platform.platform(), "machine": platform.machine(), "processor": processor(),
-              "workload": {"sizes": GROUP_SIZES, "output_bytes": 32}, "measurements": len(rows),
+              "workload": workload, "measurements": len(rows),
               "commands": commands, "toolchains": toolchain_versions(languages)}
     (options.output / "metadata.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    run_benchmarks(__doc__, BENCHMARKS, FIXTURE, "input_bytes", GROUP_SIZES,
+                   {"sizes": GROUP_SIZES, "output_bytes": 32})

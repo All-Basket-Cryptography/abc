@@ -1,0 +1,34 @@
+schema_version = 1
+id = "key-derivation-rust"
+owned_paths = [
+    "src/internal/providers/key-derivation/rust",
+    "src/crypto/kdf/kbkdf-ctr-hmac-sha256/impl/rust",
+    "src/crypto/kdf/kbkdf-ctr-hmac-sha384/impl/rust",
+    "src/crypto/kdf/kbkdf-ctr-hmac-sha512/impl/rust",
+    "src/crypto/kdf/kbkdf-ctr-hmac-sha3-256/impl/rust",
+    "src/crypto/kdf/onestep-sha256/impl/rust",
+    "src/crypto/kdf/onestep-sha384/impl/rust",
+    "src/crypto/kdf/onestep-sha512/impl/rust",
+    "src/crypto/kdf/onestep-sha3-256/impl/rust",
+    "src/crypto/kdf/onestep-hmac-sha256/impl/rust",
+    "src/crypto/kdf/onestep-hmac-sha384/impl/rust",
+    "src/crypto/kdf/onestep-hmac-sha512/impl/rust",
+    "src/crypto/kdf/onestep-hmac-sha3-256/impl/rust",
+    "src/crypto/kdf/x963kdf-sha256/impl/rust",
+    "src/crypto/kdf/x963kdf-sha384/impl/rust",
+    "src/crypto/kdf/x963kdf-sha512/impl/rust",
+    "src/crypto/kdf/x963kdf-sha3-256/impl/rust",
+    "src/crypto/kdf/tls13-expand-label-sha256/impl/rust",
+    "src/crypto/kdf/tls13-expand-label-sha384/impl/rust",
+    "src/crypto/kdf/kbkdf-kmac128/impl/rust",
+    "src/crypto/kdf/kbkdf-kmac256/impl/rust",
+]
+shared_inputs = ["src/internal/providers/key-derivation/vectors.txt"]
+dependencies = [{ module = "sponge-rust", type = "calls" }]
+cargo_manifests = ["src/internal/providers/key-derivation/rust/Cargo.toml"]
+
+[tasks.conformance]
+kind = "test"
+command = ["cargo","+1.92.0","run","--release","--locked","--offline","--manifest-path","src/internal/providers/key-derivation/rust/Cargo.toml","-p","abc-key-derivation-vectors","--bin","abc-key-derivation-kat","--","src/internal/providers/key-derivation/vectors.txt"]
+tools = ["cargo","rustc","rustup"]
+timeout_seconds = 360

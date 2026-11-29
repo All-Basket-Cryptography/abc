@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "abc:standard:nist-sp-800-56cr2",
+  "record_type": "standard",
+  "name": "Recommendation for Key-Derivation Methods in Key-Establishment Schemes",
+  "sources": [
+    {
+      "url": "https://doi.org/10.6028/NIST.SP.800-56Cr2"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "version": "NIST SP 800-56C Rev. 2",
+  "authors": [
+    "Elaine Barker",
+    "Lily Chen",
+    "Richard Davis"
+  ],
+  "publisher": "NIST",
+  "published": "2020-08",
+  "accessed": "2026-11-29",
+  "license": "See NIST publication and rights information at the linked source.",
+  "redistribution": "link-only",
+  "sections": [
+    "Section 4 (one-step derivation)"
+  ],
+  "errata_urls": [
+    "https://csrc.nist.gov/pubs/sp/800/56/c/r2/final"
+  ],
+  "citation_refs": [
+    "abc:standard:nist-sp-800-108r1-upd1"
+  ],
+  "doi": "10.6028/NIST.SP.800-56Cr2"
+}
