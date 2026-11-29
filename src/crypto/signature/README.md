@@ -14,6 +14,35 @@ remain part of the enclosing system.
 | [Deterministic ECDSA P-256/SHA-256](ecdsa-p256-sha256/README.md) | SEC 1 public point and a 64-byte fixed-width signature. Match the protocol's DER or raw representation and S policy explicitly. |
 | [Pure deterministic ML-DSA-65](ml-dsa-65/README.md) | FIPS 204 post-quantum signature with a 1,952-byte public key, 3,309-byte signature and an optional context. Check record and certificate size budgets. |
 
+## Public verification profiles
+
+These SDKs take the public modulus or uncompressed elliptic curve point,
+the raw message and a fixed-width signature. Use the exact tuple named
+by your protocol. [Provider setup and input formats](../../internal/providers/signature-verification/README.md) · [Proofs and measurements](../../../docs/plan/signature-verification-qualification.md)
+
+| Profile | Parameter set |
+| --- | --- |
+| [`rsa2048-pkcs1-sha256`](rsa2048-pkcs1-sha256/README.md) | RSA-2048 PKCS #1 v1.5 with SHA-256 |
+| [`rsa2048-pkcs1-sha384`](rsa2048-pkcs1-sha384/README.md) | RSA-2048 PKCS #1 v1.5 with SHA-384 |
+| [`rsa2048-pkcs1-sha512`](rsa2048-pkcs1-sha512/README.md) | RSA-2048 PKCS #1 v1.5 with SHA-512 |
+| [`rsa2048-pss-sha256`](rsa2048-pss-sha256/README.md) | RSA-2048 PSS with SHA-256 |
+| [`rsa2048-pss-sha384`](rsa2048-pss-sha384/README.md) | RSA-2048 PSS with SHA-384 |
+| [`rsa2048-pss-sha512`](rsa2048-pss-sha512/README.md) | RSA-2048 PSS with SHA-512 |
+| [`rsa3072-pkcs1-sha256`](rsa3072-pkcs1-sha256/README.md) | RSA-3072 PKCS #1 v1.5 with SHA-256 |
+| [`rsa3072-pkcs1-sha384`](rsa3072-pkcs1-sha384/README.md) | RSA-3072 PKCS #1 v1.5 with SHA-384 |
+| [`rsa3072-pkcs1-sha512`](rsa3072-pkcs1-sha512/README.md) | RSA-3072 PKCS #1 v1.5 with SHA-512 |
+| [`rsa3072-pss-sha256`](rsa3072-pss-sha256/README.md) | RSA-3072 PSS with SHA-256 |
+| [`rsa3072-pss-sha384`](rsa3072-pss-sha384/README.md) | RSA-3072 PSS with SHA-384 |
+| [`rsa3072-pss-sha512`](rsa3072-pss-sha512/README.md) | RSA-3072 PSS with SHA-512 |
+| [`rsa4096-pkcs1-sha256`](rsa4096-pkcs1-sha256/README.md) | RSA-4096 PKCS #1 v1.5 with SHA-256 |
+| [`rsa4096-pss-sha512`](rsa4096-pss-sha512/README.md) | RSA-4096 PSS with SHA-512 |
+| [`ecdsa-p384-sha256`](ecdsa-p384-sha256/README.md) | ECDSA P-384 with SHA-256 |
+| [`ecdsa-p384-sha384`](ecdsa-p384-sha384/README.md) | ECDSA P-384 with SHA-384 |
+| [`ecdsa-p384-sha512`](ecdsa-p384-sha512/README.md) | ECDSA P-384 with SHA-512 |
+| [`ecdsa-p521-sha512`](ecdsa-p521-sha512/README.md) | ECDSA P-521 with SHA-512 |
+| [`ecdsa-secp256k1-sha256`](ecdsa-secp256k1-sha256/README.md) | ECDSA secp256k1 with SHA-256 |
+| [`ecdsa-p256-sha384`](ecdsa-p256-sha384/README.md) | ECDSA P-256 with SHA-384 |
+
 Where multiple suites are possible, the protocol or signed envelope
 should bind the selected algorithm and message interpretation. Use each
 SDK's conformance evidence for key import, strict decoding, negative

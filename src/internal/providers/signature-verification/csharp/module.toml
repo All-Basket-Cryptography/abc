@@ -1,0 +1,37 @@
+schema_version = 1
+id = "signature-verification-csharp"
+owner = "csharp"
+owned_paths = [
+    "src/internal/providers/signature-verification/csharp",
+    "src/crypto/signature/rsa2048-pkcs1-sha256/impl/csharp",
+    "src/crypto/signature/rsa2048-pkcs1-sha384/impl/csharp",
+    "src/crypto/signature/rsa2048-pkcs1-sha512/impl/csharp",
+    "src/crypto/signature/rsa2048-pss-sha256/impl/csharp",
+    "src/crypto/signature/rsa2048-pss-sha384/impl/csharp",
+    "src/crypto/signature/rsa2048-pss-sha512/impl/csharp",
+    "src/crypto/signature/rsa3072-pkcs1-sha256/impl/csharp",
+    "src/crypto/signature/rsa3072-pkcs1-sha384/impl/csharp",
+    "src/crypto/signature/rsa3072-pkcs1-sha512/impl/csharp",
+    "src/crypto/signature/rsa3072-pss-sha256/impl/csharp",
+    "src/crypto/signature/rsa3072-pss-sha384/impl/csharp",
+    "src/crypto/signature/rsa3072-pss-sha512/impl/csharp",
+    "src/crypto/signature/rsa4096-pkcs1-sha256/impl/csharp",
+    "src/crypto/signature/rsa4096-pss-sha512/impl/csharp",
+    "src/crypto/signature/ecdsa-p384-sha256/impl/csharp",
+    "src/crypto/signature/ecdsa-p384-sha384/impl/csharp",
+    "src/crypto/signature/ecdsa-p384-sha512/impl/csharp",
+    "src/crypto/signature/ecdsa-p521-sha512/impl/csharp",
+    "src/crypto/signature/ecdsa-secp256k1-sha256/impl/csharp",
+    "src/crypto/signature/ecdsa-p256-sha384/impl/csharp",
+]
+shared_inputs = [
+    "src/internal/providers/signature-verification/vectors.txt",
+    "src/internal/providers/csharp/global.json",
+]
+
+[tasks.conformance]
+kind = "test"
+command = ["python", "-B", "src/internal/providers/signature-verification/csharp/check.py"]
+tools = ["python", "dotnet"]
+timeout_seconds = 240
+target = "dotnet10"

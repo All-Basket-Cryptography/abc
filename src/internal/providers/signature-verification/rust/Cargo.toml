@@ -1,0 +1,40 @@
+[package]
+name = "abc-signature-verification"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
+
+[workspace]
+members = [
+    "vectors",
+    "../../../../crypto/signature/rsa2048-pkcs1-sha256/impl/rust",
+    "../../../../crypto/signature/rsa2048-pkcs1-sha384/impl/rust",
+    "../../../../crypto/signature/rsa2048-pkcs1-sha512/impl/rust",
+    "../../../../crypto/signature/rsa2048-pss-sha256/impl/rust",
+    "../../../../crypto/signature/rsa2048-pss-sha384/impl/rust",
+    "../../../../crypto/signature/rsa2048-pss-sha512/impl/rust",
+    "../../../../crypto/signature/rsa3072-pkcs1-sha256/impl/rust",
+    "../../../../crypto/signature/rsa3072-pkcs1-sha384/impl/rust",
+    "../../../../crypto/signature/rsa3072-pkcs1-sha512/impl/rust",
+    "../../../../crypto/signature/rsa3072-pss-sha256/impl/rust",
+    "../../../../crypto/signature/rsa3072-pss-sha384/impl/rust",
+    "../../../../crypto/signature/rsa3072-pss-sha512/impl/rust",
+    "../../../../crypto/signature/rsa4096-pkcs1-sha256/impl/rust",
+    "../../../../crypto/signature/rsa4096-pss-sha512/impl/rust",
+    "../../../../crypto/signature/ecdsa-p384-sha256/impl/rust",
+    "../../../../crypto/signature/ecdsa-p384-sha384/impl/rust",
+    "../../../../crypto/signature/ecdsa-p384-sha512/impl/rust",
+    "../../../../crypto/signature/ecdsa-p521-sha512/impl/rust",
+    "../../../../crypto/signature/ecdsa-secp256k1-sha256/impl/rust",
+    "../../../../crypto/signature/ecdsa-p256-sha384/impl/rust",
+]
+
+[dependencies]
+ring = { version = "=0.17.14", default-features = false, features = ["alloc"] }
+sha2 = { version = "=0.10.9", default-features = false }
+p256 = { version = "=0.14.0", default-features = false, features = ["ecdsa"] }
+p384 = { version = "=0.13.1", default-features = false, features = ["ecdsa"] }
+p521 = { version = "=0.13.3", default-features = false, features = ["ecdsa"] }
+k256 = { version = "=0.13.4", default-features = false, features = ["ecdsa"] }

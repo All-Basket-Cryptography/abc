@@ -11,5 +11,9 @@ The upstream license and copyright texts are in:
 The exact upstream revisions and file digests are recorded in:
   src/crypto/hash/sha256/impl/c/upstream/source.json
 
+Selected verification test vectors incorporate Wycheproof data distributed
+under the Apache License, Version 2.0. Upstream case IDs, provenance and the
+license link are recorded in src/internal/providers/signature-verification/.
+
 Other components retain applicable notices identified in their sources
 and distribution records. See docs/governance/licensing.md.

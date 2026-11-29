@@ -5,6 +5,26 @@ let package = Package(
     name: "AbcCrypto",
     platforms: [.macOS(.v13)],
     products: [
+        .library(name: "AbcRsa2048Pkcs1Sha256", targets: ["AbcRsa2048Pkcs1Sha256"]),
+        .library(name: "AbcRsa2048Pkcs1Sha384", targets: ["AbcRsa2048Pkcs1Sha384"]),
+        .library(name: "AbcRsa2048Pkcs1Sha512", targets: ["AbcRsa2048Pkcs1Sha512"]),
+        .library(name: "AbcRsa2048PssSha256", targets: ["AbcRsa2048PssSha256"]),
+        .library(name: "AbcRsa2048PssSha384", targets: ["AbcRsa2048PssSha384"]),
+        .library(name: "AbcRsa2048PssSha512", targets: ["AbcRsa2048PssSha512"]),
+        .library(name: "AbcRsa3072Pkcs1Sha256", targets: ["AbcRsa3072Pkcs1Sha256"]),
+        .library(name: "AbcRsa3072Pkcs1Sha384", targets: ["AbcRsa3072Pkcs1Sha384"]),
+        .library(name: "AbcRsa3072Pkcs1Sha512", targets: ["AbcRsa3072Pkcs1Sha512"]),
+        .library(name: "AbcRsa3072PssSha256", targets: ["AbcRsa3072PssSha256"]),
+        .library(name: "AbcRsa3072PssSha384", targets: ["AbcRsa3072PssSha384"]),
+        .library(name: "AbcRsa3072PssSha512", targets: ["AbcRsa3072PssSha512"]),
+        .library(name: "AbcRsa4096Pkcs1Sha256", targets: ["AbcRsa4096Pkcs1Sha256"]),
+        .library(name: "AbcRsa4096PssSha512", targets: ["AbcRsa4096PssSha512"]),
+        .library(name: "AbcEcdsaP384Sha256", targets: ["AbcEcdsaP384Sha256"]),
+        .library(name: "AbcEcdsaP384Sha384", targets: ["AbcEcdsaP384Sha384"]),
+        .library(name: "AbcEcdsaP384Sha512", targets: ["AbcEcdsaP384Sha512"]),
+        .library(name: "AbcEcdsaP521Sha512", targets: ["AbcEcdsaP521Sha512"]),
+        .library(name: "AbcEcdsaSecp256k1Sha256", targets: ["AbcEcdsaSecp256k1Sha256"]),
+        .library(name: "AbcEcdsaP256Sha384", targets: ["AbcEcdsaP256Sha384"]),
         .library(name: "AbcSha1", targets: ["AbcSha1"]),
         .library(name: "AbcSm3", targets: ["AbcSm3"]),
         .library(name: "AbcRipemd160", targets: ["AbcRipemd160"]),
@@ -113,6 +133,7 @@ let package = Package(
         .library(name: "AbcKbkdfKmac256", targets: ["AbcKbkdfKmac256"]),
     ],
     dependencies: [
+        .package(path: "../internal/providers/signature-verification"),
         .package(path: "../internal/providers/interop"),
         .package(path: "../internal/providers/aes-modes"),
         .package(path: "../internal/providers/extended"),
@@ -122,6 +143,66 @@ let package = Package(
         .package(path: "../internal/providers/key-derivation"),
     ],
     targets: [
+        .target(name: "AbcRsa2048Pkcs1Sha256", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/rsa2048-pkcs1-sha256/impl/swift"),
+        .target(name: "AbcRsa2048Pkcs1Sha384", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/rsa2048-pkcs1-sha384/impl/swift"),
+        .target(name: "AbcRsa2048Pkcs1Sha512", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/rsa2048-pkcs1-sha512/impl/swift"),
+        .target(name: "AbcRsa2048PssSha256", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/rsa2048-pss-sha256/impl/swift"),
+        .target(name: "AbcRsa2048PssSha384", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/rsa2048-pss-sha384/impl/swift"),
+        .target(name: "AbcRsa2048PssSha512", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/rsa2048-pss-sha512/impl/swift"),
+        .target(name: "AbcRsa3072Pkcs1Sha256", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/rsa3072-pkcs1-sha256/impl/swift"),
+        .target(name: "AbcRsa3072Pkcs1Sha384", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/rsa3072-pkcs1-sha384/impl/swift"),
+        .target(name: "AbcRsa3072Pkcs1Sha512", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/rsa3072-pkcs1-sha512/impl/swift"),
+        .target(name: "AbcRsa3072PssSha256", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/rsa3072-pss-sha256/impl/swift"),
+        .target(name: "AbcRsa3072PssSha384", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/rsa3072-pss-sha384/impl/swift"),
+        .target(name: "AbcRsa3072PssSha512", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/rsa3072-pss-sha512/impl/swift"),
+        .target(name: "AbcRsa4096Pkcs1Sha256", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/rsa4096-pkcs1-sha256/impl/swift"),
+        .target(name: "AbcRsa4096PssSha512", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/rsa4096-pss-sha512/impl/swift"),
+        .target(name: "AbcEcdsaP384Sha256", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/ecdsa-p384-sha256/impl/swift"),
+        .target(name: "AbcEcdsaP384Sha384", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/ecdsa-p384-sha384/impl/swift"),
+        .target(name: "AbcEcdsaP384Sha512", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/ecdsa-p384-sha512/impl/swift"),
+        .target(name: "AbcEcdsaP521Sha512", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/ecdsa-p521-sha512/impl/swift"),
+        .target(name: "AbcEcdsaSecp256k1Sha256", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/ecdsa-secp256k1-sha256/impl/swift"),
+        .target(name: "AbcEcdsaP256Sha384", dependencies: [
+            .product(name: "AbcSignatureVerification", package: "signature-verification"),
+        ], path: "signature/ecdsa-p256-sha384/impl/swift"),
         .target(name: "AbcSha1", dependencies: [
             .product(name: "AbcInterop", package: "interop"),
         ], path: "hash/sha1/impl/swift"),

@@ -1,0 +1,241 @@
+name: ABC signature verification profiles
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/signature-verification.yml'
+      - 'src/internal/providers/signature-verification/**'
+      - 'src/internal/providers/interop/spec/check.py'
+      - 'src/internal/providers/csharp/global.json'
+      - 'src/internal/providers/profile_sources.py'
+      - 'src/crypto/signature/**'
+      - 'src/crypto/hash/sha256/spec/**'
+      - 'src/crypto/hash/sha512/spec/**'
+      - 'src/crypto/go.mod'
+      - 'src/crypto/go.sum'
+      - 'src/crypto/Package.swift'
+      - 'src/lean/lean-toolchain'
+      - 'src/lean/Abc/Foundation/Encoding.lean'
+      - 'tools/compatibility/portfolio/signature_verification*'
+      - 'tools/compatibility/portfolio/go/*signature*'
+      - 'tools/compatibility/portfolio/aes_modes_native.py'
+      - 'tools/compatibility/portfolio/aes_modes.py'
+      - 'tools/compatibility/portfolio/extended.py'
+      - 'tools/compatibility/portfolio/interop.py'
+  push:
+    branches: [main, codex/signature-verification]
+    paths:
+      - '.github/workflows/signature-verification.yml'
+      - 'src/internal/providers/signature-verification/**'
+      - 'src/internal/providers/interop/spec/check.py'
+      - 'src/internal/providers/csharp/global.json'
+      - 'src/internal/providers/profile_sources.py'
+      - 'src/crypto/signature/**'
+      - 'src/crypto/hash/sha256/spec/**'
+      - 'src/crypto/hash/sha512/spec/**'
+      - 'src/crypto/go.mod'
+      - 'src/crypto/go.sum'
+      - 'src/crypto/Package.swift'
+      - 'src/lean/lean-toolchain'
+      - 'src/lean/Abc/Foundation/Encoding.lean'
+      - 'tools/compatibility/portfolio/signature_verification*'
+      - 'tools/compatibility/portfolio/go/*signature*'
+      - 'tools/compatibility/portfolio/aes_modes_native.py'
+      - 'tools/compatibility/portfolio/aes_modes.py'
+      - 'tools/compatibility/portfolio/extended.py'
+      - 'tools/compatibility/portfolio/interop.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: abc-signature-verification-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portable:
+    name: Signature verification · ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: native
+            languages: c cpp go rust
+          - group: scripting
+            languages: javascript typescript python
+          - group: jvm
+            languages: java kotlin
+          - group: dotnet
+            languages: csharp
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.14'
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        if: matrix.group == 'native'
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - name: Install the pinned Rust toolchain
+        if: matrix.group == 'native'
+        run: rustup toolchain install 1.92.0 --profile minimal
+      - name: Locate the OpenSSL development package
+        if: matrix.group == 'native'
+        run: pkg-config --modversion libcrypto
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903
+        if: matrix.group == 'scripting'
+        with:
+          node-version: '24.12.0'
+          package-manager-cache: false
+      - name: Install the Python signature provider
+        if: matrix.group == 'scripting'
+        run: python -m pip install cryptography==50.0.2
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        if: matrix.group == 'jvm'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install pinned Bouncy Castle for Java and Kotlin
+        if: matrix.group == 'jvm'
+        run: |
+          provider="$RUNNER_TEMP/bcprov-jdk18on-1.87.jar"
+          curl --fail --location --retry 3 --output "$provider" \
+            https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.87/bcprov-jdk18on-1.87.jar
+          printf '%s  %s\n' 12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa "$provider" | sha256sum --check --strict
+          printf 'ABC_BCPROV_JAR=%s\n' "$provider" >> "$GITHUB_ENV"
+      - name: Install Kotlin 2.1.21
+        if: matrix.group == 'jvm'
+        run: |
+          curl --fail --location --retry 3 \
+            --output "$RUNNER_TEMP/kotlin.zip" \
+            https://github.com/JetBrains/kotlin/releases/download/v2.1.21/kotlin-compiler-2.1.21.zip
+          unzip -q "$RUNNER_TEMP/kotlin.zip" -d "$RUNNER_TEMP/abc-kotlin"
+          printf 'ABC_KOTLIN_HOME=%s\n' "$RUNNER_TEMP/abc-kotlin/kotlinc" >> "$GITHUB_ENV"
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        if: matrix.group == 'dotnet'
+        with:
+          global-json-file: src/internal/providers/csharp/global.json
+      - name: Install pinned Bouncy Castle for .NET
+        if: matrix.group == 'dotnet'
+        run: |
+          provider="$RUNNER_TEMP/BouncyCastle.Cryptography.2.7.0.nupkg"
+          curl --fail --location --retry 3 --output "$provider" \
+            https://api.nuget.org/v3-flatcontainer/bouncycastle.cryptography/2.7.0/bouncycastle.cryptography.2.7.0.nupkg
+          printf '%s  %s\n' f091ffccab4d03993e660bace277659a79dee0972f54d7f1f4bd46d680966241 "$provider" | sha256sum --check --strict
+          printf 'ABC_BC_NUGET=%s\n' "$provider" >> "$GITHUB_ENV"
+      - name: Verify and benchmark all 20 public profiles
+        env:
+          LANGUAGES: ${{ matrix.languages }}
+          LANGUAGE_GROUP: ${{ matrix.group }}
+        shell: bash
+        run: |
+          read -r -a lanes <<< "$LANGUAGES"
+          options=()
+          output="$RUNNER_TEMP/signature-verification"
+          mkdir -p "$output"
+          if [[ "$LANGUAGE_GROUP" == native ]]; then
+            options+=(--ubsan)
+          fi
+          {
+            python --version
+            case "$LANGUAGE_GROUP" in
+              native)
+                clang --version
+                pkg-config --modversion libcrypto
+                go version
+                rustc +1.92.0 --version
+                ;;
+              scripting)
+                node --version
+                node -p 'process.versions.openssl'
+                python -c 'import cryptography; print(cryptography.__version__)'
+                ;;
+              jvm)
+                java -version
+                "$ABC_KOTLIN_HOME/bin/kotlinc" -version
+                printf '%s\n' "$ABC_BCPROV_JAR"
+                ;;
+              dotnet)
+                dotnet --version
+                printf '%s\n' "$ABC_BC_NUGET"
+                ;;
+            esac
+          } > "$output/toolchain.txt" 2>&1
+          python -B -m tools.compatibility.portfolio.signature_verification \
+            --languages "${lanes[@]}" --output "$output" --bench "${options[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: abc-signature-verification-${{ matrix.group }}
+          path: ${{ runner.temp }}/signature-verification/
+          if-no-files-found: error
+          retention-days: 14
+
+  swift:
+    name: Signature verification · Swift 6.1.2
+    runs-on: macos-15
+    timeout-minutes: 18
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.14'
+      - name: Select OpenSSL and Swift
+        shell: bash
+        run: |
+          openssl="$(brew --prefix openssl@3)"
+          export PKG_CONFIG_PATH="$openssl/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+          pkg-config --modversion libcrypto
+          swift --version
+          printf 'PKG_CONFIG_PATH=%s\n' "$PKG_CONFIG_PATH" >> "$GITHUB_ENV"
+      - name: Verify and benchmark the independent SwiftPM consumer
+        run: |
+          output="$RUNNER_TEMP/signature-verification"
+          mkdir -p "$output"
+          { swift --version; pkg-config --modversion libcrypto; } > "$output/toolchain.txt" 2>&1
+          python -B -m tools.compatibility.portfolio.signature_verification \
+            --languages swift --output "$output" --bench
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: abc-signature-verification-swift
+          path: ${{ runner.temp }}/signature-verification/
+          if-no-files-found: error
+          retention-days: 14
+
+  lean:
+    name: Signature verification · Lean 4.31.0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        run: |
+          archive="$RUNNER_TEMP/lean-4.31.0-linux.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" \
+            https://github.com/leanprover/lean4/releases/download/v4.31.0/lean-4.31.0-linux.tar.zst
+          printf '%s  %s\n' 07a633cc8d9151cbc08825ea4cdda50d4b02a2c9cb852c0131b13046f49cad7f "$archive" | sha256sum --check --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          printf '%s\n' "$RUNNER_TEMP/lean-4.31.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Replay the Lean construction proofs and axiom audit
+        shell: bash
+        run: python3 -B src/internal/providers/signature-verification/spec/check.py 2>&1 | tee "$RUNNER_TEMP/signature-verification-proofs.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: abc-signature-verification-lean
+          path: ${{ runner.temp }}/signature-verification-proofs.log
+          if-no-files-found: error
+          retention-days: 14

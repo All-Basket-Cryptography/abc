@@ -152,17 +152,23 @@ C_HELPERS += "#define ABI EXPORT\n"
 CPP_HELPERS += '#define ABI extern "C" EXPORT\n'
 
 
-def openssl_flags(directory):
+def openssl_library():
+    return Path(os.environ.get("ABC_OPENSSL_LIBRARY", "C:/Program Files/Git/mingw64/bin/libcrypto-3-x64.dll"))
+
+
+def openssl_flags(directory, symbols=OPENSSL_SYMBOLS, *, copy_dll=True):
     if sys.platform != "win32":
         return (shlex.split(command(["pkg-config", "--cflags", "libcrypto"])),
                 shlex.split(command(["pkg-config", "--libs", "libcrypto"])))
     include = os.environ.get("ABC_OPENSSL_INCLUDE")
     if not include or not (Path(include) / "openssl/evp.h").is_file():
         raise ValueError("Set ABC_OPENSSL_INCLUDE to the OpenSSL include directory")
-    dll = Path(os.environ.get("ABC_OPENSSL_LIBRARY", "C:/Program Files/Git/mingw64/bin/libcrypto-3-x64.dll"))
-    shutil.copyfile(dll, directory / "libcrypto-3-x64.dll")
+    dll = openssl_library()
+    dll_name = "libcrypto-3-x64.dll" if copy_dll else dll.name
+    if copy_dll:
+        shutil.copyfile(dll, directory / dll_name)
     exports = directory / "libcrypto.def"
-    exports.write_text("LIBRARY libcrypto-3-x64.dll\nEXPORTS\n" + "\n".join(OPENSSL_SYMBOLS) + "\n",
+    exports.write_text(f"LIBRARY {dll_name}\nEXPORTS\n" + "\n".join(symbols) + "\n",
                        encoding="ascii")
     library = directory / "libcrypto.lib"
     command(["llvm-dlltool", "-m", "i386:x86-64", "-d", str(exports), "-l", str(library)])

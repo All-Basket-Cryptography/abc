@@ -2,7 +2,7 @@
 
 [en](../../../README.md) · [de](../de/README.md) · [es](../es/README.md) · [fr](../fr/README.md) · **ja** · [ko](../ko/README.md) · [pt-BR](../pt-BR/README.md) · [zh-Hans](../zh-Hans/README.md) · [zh-Hant](../zh-Hant/README.md)
 
-All-Basket Cryptography（ABC）は、暗号アルゴリズムを実装、検証、比較するためのオープンソースプロジェクトです。126 のプロファイルを 11 のプログラミング言語から利用できます。プロファイルは、特定の用途を想定したアルゴリズムとパラメーターの組み合わせです。
+All-Basket Cryptography（ABC）は、暗号アルゴリズムを実装、検証、比較するためのオープンソースプロジェクトです。146 のプロファイルを 11 のプログラミング言語から利用できます。プロファイルは、特定の用途を想定したアルゴリズムとパラメーターの組み合わせです。
 
 ## はじめに
 
