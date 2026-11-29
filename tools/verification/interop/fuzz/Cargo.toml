@@ -1,0 +1,42 @@
+[package]
+name = "abc-interop-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+abc-interop = { path = "../../../../src/internal/providers/interop/rust" }
+abc-sha1 = { path = "../../../../src/crypto/hash/sha1/impl/rust" }
+abc-sm3 = { path = "../../../../src/crypto/hash/sm3/impl/rust" }
+abc-ripemd160 = { path = "../../../../src/crypto/hash/ripemd160/impl/rust" }
+abc-keccak-256 = { path = "../../../../src/crypto/hash/keccak-256/impl/rust" }
+abc-hmac-sha1 = { path = "../../../../src/crypto/mac/hmac-sha1/impl/rust" }
+abc-hmac-sm3 = { path = "../../../../src/crypto/mac/hmac-sm3/impl/rust" }
+abc-hmac-ripemd160 = { path = "../../../../src/crypto/mac/hmac-ripemd160/impl/rust" }
+abc-hmac-sha224 = { path = "../../../../src/crypto/mac/hmac-sha224/impl/rust" }
+abc-hmac-sha512-224 = { path = "../../../../src/crypto/mac/hmac-sha512-224/impl/rust" }
+abc-hmac-sha512-256 = { path = "../../../../src/crypto/mac/hmac-sha512-256/impl/rust" }
+abc-hmac-sha3-224 = { path = "../../../../src/crypto/mac/hmac-sha3-224/impl/rust" }
+abc-hmac-sha3-384 = { path = "../../../../src/crypto/mac/hmac-sha3-384/impl/rust" }
+abc-hotp-sha1 = { path = "../../../../src/crypto/otp/hotp-sha1/impl/rust" }
+abc-totp-sha1 = { path = "../../../../src/crypto/otp/totp-sha1/impl/rust" }
+abc-totp-sha256 = { path = "../../../../src/crypto/otp/totp-sha256/impl/rust" }
+abc-totp-sha512 = { path = "../../../../src/crypto/otp/totp-sha512/impl/rust" }
+abc-pbkdf2-hmac-sha1 = { path = "../../../../src/crypto/kdf/pbkdf2-hmac-sha1/impl/rust" }
+abc-hkdf-sha3-256 = { path = "../../../../src/crypto/kdf/hkdf-sha3-256/impl/rust" }
+abc-hkdf-sha3-512 = { path = "../../../../src/crypto/kdf/hkdf-sha3-512/impl/rust" }
+abc-hkdf-sm3 = { path = "../../../../src/crypto/kdf/hkdf-sm3/impl/rust" }
+libfuzzer-sys = "=0.4.13"
+libloading = "=0.9.0"
+
+[[bin]]
+name = "interop_differential"
+path = "fuzz_targets/differential.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]

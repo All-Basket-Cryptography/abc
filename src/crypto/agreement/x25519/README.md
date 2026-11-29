@@ -33,7 +33,8 @@ interface.
 The portable Rust implementation has a five-limb radix-`2^51`
 representation and a fixed 255-step ladder. Lean checks the
 high-term reduction and canonical threshold, five-limb carry
-bounds, three-sweep normalization and inversion exponent.
+bounds, multiplication modulo `2^255 - 19` through every carry
+sweep, and the inversion exponent.
 A shared input model checks the coordinate masking and complete
 alias classes. RFC iteration and Alice/Bob vectors, low-order
 rejection and OpenSSL exchanges cover the published SDK behavior.

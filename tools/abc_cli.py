@@ -11,6 +11,15 @@ import sys
 from tools.catalog.abc_status import build_docs, task_board
 
 
+FUZZ_RUNNERS = {
+    "sha256-abc-rust-portable": "src/crypto/hash/sha256/impl/rust/fuzz/run.mjs",
+    "aead-abc-rust-portable": "tools/verification/aead/fuzz/run.mjs",
+    "aes-modes-abc-rust-portable": "tools/verification/aes-modes/fuzz/run.mjs",
+    "interop-abc-rust-portable": "tools/verification/interop/fuzz/run.mjs",
+    "signature-verification-abc-rust": "tools/verification/signature-verification/fuzz/run.mjs",
+}
+
+
 def doctor(repo):
     tools = {}
     for name in ("git", "cargo", "rustc", "lean", "lake", "charon", "aeneas", "node", "npm", "go", "javac", "clang"):
@@ -79,10 +88,12 @@ def parser():
     conformance = commands.add_parser("conformance", help="package and test all seven Windows research SDKs")
     conformance.add_argument("--output", type=Path, required=True)
     conformance.add_argument("--browser", type=Path)
-    fuzz = commands.add_parser("fuzz", help="run stateful SHA-256 differential fuzzing")
-    fuzz.add_argument("--implementation", choices=("sha256-abc-rust-portable",), required=True)
+    fuzz = commands.add_parser("fuzz", help="run cryptographic differential fuzzing")
+    fuzz.add_argument("--implementation", choices=FUZZ_RUNNERS, required=True)
     fuzz.add_argument("--budget", default="5s", help="an integer number of seconds from 1s to 600s")
-    fuzz.add_argument("--coverage", action="store_true", help="collect LLVM source coverage on Windows")
+    fuzz_mode = fuzz.add_mutually_exclusive_group()
+    fuzz_mode.add_argument("--coverage", action="store_true", help="collect LLVM source coverage")
+    fuzz_mode.add_argument("--asan", action="store_true", help="use Linux AddressSanitizer and edge instrumentation")
     docs = commands.add_parser("docs").add_subparsers(dest="action", required=True).add_parser("build")
     docs.add_argument("--output", type=Path, default=Path(".abc/explorer"))
     release = commands.add_parser("release", help="prepare or replay a local research release set").add_subparsers(dest="action", required=True)
@@ -149,9 +160,13 @@ def main():
             seconds = int(args.budget[:-1])
             if not 1 <= seconds <= 600:
                 raise ValueError("fuzz budget must be between 1s and 600s")
-            engine = ["node", "src/crypto/hash/sha256/impl/rust/fuzz/run.mjs"]
-            if sys.platform == "win32":
-                engine.append("--source-coverage" if args.coverage else "--native")
+            engine = ["node", FUZZ_RUNNERS[args.implementation]]
+            if args.asan:
+                engine.append("--asan")
+            elif args.coverage:
+                engine.append("--source-coverage")
+            elif sys.platform == "win32" or args.implementation != "sha256-abc-rust-portable":
+                engine.append("--native")
             result = subprocess.run([*engine, str(seconds)], cwd=repo, timeout=seconds + 400, check=False)
             return result.returncode
         elif args.command == "docs":

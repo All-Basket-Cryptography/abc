@@ -26,6 +26,7 @@ param(
         ABC_DATA_ROOT                  = $storage
         ABC_ARTIFACT_DIR               = Join-Path $storage 'artifacts'
         ABC_LOG_DIR                    = $logs
+        ABC_FUZZ_TARGET_DIR            = Join-Path $storage 'cache/fuzz-targets'
         TEMP                           = $temp
         TMP                            = $temp
         TMPDIR                         = $temp

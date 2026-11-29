@@ -105,23 +105,18 @@ jobs:
           printf '%s\n' "$RUNNER_TEMP/lean-4.31.0-linux/bin" >> "$GITHUB_PATH"
       - name: Check new arithmetic and encoding lemmas
         run: |
-          for algorithm in sha512 shake256 chacha20 hmac pbkdf2; do
-            python3 src/lean/check.py "$algorithm"
-          done
+          python3 -B src/lean/check.py foundation sha256 sha512 sha3 shake256 keccak-reader \
+            hmac hkdf pbkdf2 chacha20 poly1305 scrypt x25519
           lean src/crypto/hash/blake2b/spec/Blake2bBuffer.lean
           lean -E hasSorry src/internal/inputs/TypedArrayView.lean
           lean src/crypto/mac/poly1305/spec/Poly1305Reduction.lean
-          python3 -B src/lean/check.py poly1305
           lean -E hasSorry src/crypto/cipher/chacha20/impl/java/ChaCha20StreamingBounds.lean
           lean -E hasSorry src/crypto/mac/poly1305/impl/java/Poly1305JavaWords.lean
-          lean src/crypto/agreement/x25519/spec/X25519Field.lean
-          lean src/crypto/agreement/x25519/spec/X25519CarryBounds.lean
           lean src/crypto/hash/sha512/spec/Sha512Ring.lean
           lean src/crypto/hash/sha512/spec/Sha512SplitWord.lean
           lean src/crypto/hash/sha512/impl/c/proof/Sha512LengthHalves.lean
           lean src/crypto/hash/keccak-p1600/spec/KeccakRound.lean
           lean src/crypto/hash/keccak-p1600/spec/KeccakSplitWord.lean
-          python3 -B src/lean/check.py keccak-reader
           lean src/crypto/hash/keccak-p1600/impl/cpp/proof/KeccakCppTables.lean
           lean src/crypto/mac/poly1305/impl/go/Poly1305GoModel.lean
           lean src/crypto/cipher/aes256/impl/go/Aes256GoSquare.lean
@@ -131,7 +126,6 @@ jobs:
           lean -E hasSorry src/crypto/agreement/ml-kem-768/spec/MlKemCoefficient.lean
           python3 -B tools/verification/sha512/check.py --negative-controls
           lean src/crypto/kdf/scrypt/spec/ScryptBounds.lean
-          python3 -B src/lean/check.py scrypt
           lean src/crypto/kdf/argon2id/spec/Argon2idBounds.lean
           lean src/crypto/cipher/aes256/spec/Aes256Byte.lean
           lean src/crypto/aead/aes256-gcm/spec/Aes256GcmBounds.lean

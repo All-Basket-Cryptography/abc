@@ -1,0 +1,41 @@
+[package]
+name = "abc-signature-verification-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+abc-rsa2048-pkcs1-sha256 = { path = "../../../../src/crypto/signature/rsa2048-pkcs1-sha256/impl/rust" }
+abc-rsa2048-pkcs1-sha384 = { path = "../../../../src/crypto/signature/rsa2048-pkcs1-sha384/impl/rust" }
+abc-rsa2048-pkcs1-sha512 = { path = "../../../../src/crypto/signature/rsa2048-pkcs1-sha512/impl/rust" }
+abc-rsa2048-pss-sha256 = { path = "../../../../src/crypto/signature/rsa2048-pss-sha256/impl/rust" }
+abc-rsa2048-pss-sha384 = { path = "../../../../src/crypto/signature/rsa2048-pss-sha384/impl/rust" }
+abc-rsa2048-pss-sha512 = { path = "../../../../src/crypto/signature/rsa2048-pss-sha512/impl/rust" }
+abc-rsa3072-pkcs1-sha256 = { path = "../../../../src/crypto/signature/rsa3072-pkcs1-sha256/impl/rust" }
+abc-rsa3072-pkcs1-sha384 = { path = "../../../../src/crypto/signature/rsa3072-pkcs1-sha384/impl/rust" }
+abc-rsa3072-pkcs1-sha512 = { path = "../../../../src/crypto/signature/rsa3072-pkcs1-sha512/impl/rust" }
+abc-rsa3072-pss-sha256 = { path = "../../../../src/crypto/signature/rsa3072-pss-sha256/impl/rust" }
+abc-rsa3072-pss-sha384 = { path = "../../../../src/crypto/signature/rsa3072-pss-sha384/impl/rust" }
+abc-rsa3072-pss-sha512 = { path = "../../../../src/crypto/signature/rsa3072-pss-sha512/impl/rust" }
+abc-rsa4096-pkcs1-sha256 = { path = "../../../../src/crypto/signature/rsa4096-pkcs1-sha256/impl/rust" }
+abc-rsa4096-pss-sha512 = { path = "../../../../src/crypto/signature/rsa4096-pss-sha512/impl/rust" }
+abc-ecdsa-p384-sha256 = { path = "../../../../src/crypto/signature/ecdsa-p384-sha256/impl/rust" }
+abc-ecdsa-p384-sha384 = { path = "../../../../src/crypto/signature/ecdsa-p384-sha384/impl/rust" }
+abc-ecdsa-p384-sha512 = { path = "../../../../src/crypto/signature/ecdsa-p384-sha512/impl/rust" }
+abc-ecdsa-p521-sha512 = { path = "../../../../src/crypto/signature/ecdsa-p521-sha512/impl/rust" }
+abc-ecdsa-secp256k1-sha256 = { path = "../../../../src/crypto/signature/ecdsa-secp256k1-sha256/impl/rust" }
+abc-ecdsa-p256-sha384 = { path = "../../../../src/crypto/signature/ecdsa-p256-sha384/impl/rust" }
+libfuzzer-sys = "=0.4.13"
+libloading = "=0.9.0"
+
+[[bin]]
+name = "signature_verification_differential"
+path = "fuzz_targets/differential.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]
