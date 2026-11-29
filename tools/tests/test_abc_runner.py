@@ -1,15 +1,17 @@
 """Exercise actual processes, authentication, and final receipt checking."""
 
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from tools.verification.abc_ci import gate
 from tools.verification.abc_graph import create_plan
-from tools.verification.abc_runner import _digest, execute, verify_receipt
+from tools.verification.abc_runner import _digest, _environment, execute, verify_receipt
 
 
 MANIFEST = """schema_version = 1
@@ -37,6 +39,20 @@ print('fixture ran')
 
 
 class RunnerTest(unittest.TestCase):
+    def test_storage_paths_are_only_forwarded_with_local_opt_in(self):
+        project = str(self.root)
+        cache = str(self.root / "pip")
+        with patch.dict(os.environ, {"ABC_DATA_ROOT": project, "PIP_CACHE_DIR": cache,
+                                     "ABC_UNUSED_VALUE": "ignored"}, clear=True):
+            local = _environment("local")
+            self.assertEqual(local["PIP_CACHE_DIR"], cache)
+            self.assertEqual(local["ABC_DATA_ROOT"], project)
+            self.assertNotIn("ABC_UNUSED_VALUE", local)
+            self.assertNotIn("PIP_CACHE_DIR", _environment("untrusted-pr"))
+            self.assertNotIn("ABC_DATA_ROOT", _environment("untrusted-pr"))
+        with patch.dict(os.environ, {"PIP_CACHE_DIR": cache}, clear=True):
+            self.assertNotIn("PIP_CACHE_DIR", _environment("local"))
+
     def setUp(self):
         location = tempfile.TemporaryDirectory()
         self.addCleanup(location.cleanup)
