@@ -1,6 +1,6 @@
-import { asUint8Array } from '../../../../inputs/bytes.mjs';
-import { nativePublicKey, nativeEd25519Sign, nativeEd25519Verify } from '../../../../providers/ecmascript/node-crypto.mjs';
-import { ed25519 } from '../../../../providers/ecmascript/noble.mjs';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mjs';
+import { nativePublicKey, nativeEd25519Sign, nativeEd25519Verify } from '../../../../../internal/providers/ecmascript/node-crypto.mjs';
+import { ed25519 } from '../../../../../internal/providers/ecmascript/noble.mjs';
 
 const KEY_BYTES = 32;
 const SIGNATURE_BYTES = 64;

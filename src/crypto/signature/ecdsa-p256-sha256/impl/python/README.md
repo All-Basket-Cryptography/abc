@@ -17,7 +17,7 @@ returns a 64-byte IEEE P1363 `r || s` signature and preserves the
 original S representative.
 [RFC 6979 Appendix A.2.5](https://www.rfc-editor.org/rfc/rfc6979.html#appendix-A.2.5)
 
-On Windows x64, install the pinned [Python wheels](../../../../providers/python/README.md)
+On Windows x64, install the pinned [Python wheels](../../../../../internal/providers/python/README.md)
 and set `ABC_OPENSSL_INCLUDE` to the OpenSSL development headers that
 match the libcrypto build. Run the checker from the repository root
 with Clang, `llvm-dlltool` and Node on `PATH`. `--output` keeps the two

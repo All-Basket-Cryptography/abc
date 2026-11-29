@@ -1,0 +1,18 @@
+[package]
+name = "abc-aes-aead-vectors"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+publish = false
+license = "Apache-2.0"
+description = "Known-answer runner for ABC aes-aead profile crates"
+
+[[bin]]
+name = "abc-aes-aead-kat"
+path = "src/main.rs"
+
+[dependencies]
+aes192_gcm = { package = "abc-aes192-gcm", path = "../../../../../crypto/aead/aes192-gcm/impl/rust" }
+aes128_ccm = { package = "abc-aes128-ccm", path = "../../../../../crypto/aead/aes128-ccm/impl/rust" }
+aes192_ccm = { package = "abc-aes192-ccm", path = "../../../../../crypto/aead/aes192-ccm/impl/rust" }
+aes256_ccm = { package = "abc-aes256-ccm", path = "../../../../../crypto/aead/aes256-ccm/impl/rust" }

@@ -14,7 +14,7 @@
       "path": "src/crypto/kdf/argon2id/impl/csharp/packages.lock.json"
     },
     {
-      "path": "src/crypto/providers/csharp/provider.toml"
+      "path": "src/internal/providers/csharp/provider.toml"
     }
   ],
   "owner": {

@@ -1,5 +1,5 @@
-import { asUint8Array } from '../../../../inputs/bytes.mjs';
-import { nativePublicKey, nativeX25519 } from '../../../../providers/ecmascript/node-crypto.mjs';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mjs';
+import { nativePublicKey, nativeX25519 } from '../../../../../internal/providers/ecmascript/node-crypto.mjs';
 
 const WIDTH = 32;
 

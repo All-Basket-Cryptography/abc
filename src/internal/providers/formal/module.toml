@@ -1,0 +1,16 @@
+schema_version = 1
+id = "provider-input-encoding-models"
+owned_paths = ["src/internal/providers/formal"]
+lean_sources = { MlKem768InputEncoding = "src/internal/providers/formal", X25519InputEncoding = "src/internal/providers/formal" }
+
+[tasks.ml-kem-768-input-encoding]
+kind = "formal"
+command = ["lean", "-E", "hasSorry", "src/internal/providers/formal/MlKem768InputEncoding.lean"]
+tools = ["lean"]
+timeout_seconds = 60
+
+[tasks.x25519-input-encoding]
+kind = "formal"
+command = ["lean", "-E", "hasSorry", "src/internal/providers/formal/X25519InputEncoding.lean"]
+tools = ["lean"]
+timeout_seconds = 60

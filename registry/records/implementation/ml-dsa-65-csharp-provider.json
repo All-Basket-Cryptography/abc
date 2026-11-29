@@ -14,7 +14,7 @@
       "path": "src/crypto/signature/ml-dsa-65/impl/csharp/packages.lock.json"
     },
     {
-      "path": "src/crypto/providers/csharp/provider.toml"
+      "path": "src/internal/providers/csharp/provider.toml"
     }
   ],
   "owner": {

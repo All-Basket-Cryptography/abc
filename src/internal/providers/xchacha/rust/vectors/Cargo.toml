@@ -1,0 +1,16 @@
+[package]
+name = "abc-xchacha-vectors"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+publish = false
+license = "Apache-2.0"
+description = "Known-answer runner for ABC xchacha profile crates"
+
+[[bin]]
+name = "abc-xchacha-kat"
+path = "src/main.rs"
+
+[dependencies]
+xchacha20 = { package = "abc-xchacha20", path = "../../../../../crypto/cipher/xchacha20/impl/rust" }
+xchacha20_poly1305 = { package = "abc-xchacha20-poly1305", path = "../../../../../crypto/aead/xchacha20-poly1305/impl/rust" }

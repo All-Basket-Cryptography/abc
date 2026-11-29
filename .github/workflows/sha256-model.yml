@@ -8,7 +8,7 @@ on:
       - 'src/crypto/hash/sha256/spec/**'
       - 'tools/build/rust/**'
       - 'src/lean/**'
-      - 'src/crypto/inputs/**'
+      - 'src/internal/inputs/**'
       - 'src/crypto/hash/sha512/spec/**'
       - 'src/crypto/hash/blake2b/spec/**'
       - 'src/crypto/hash/sha3-256/impl/rust/**'
@@ -109,7 +109,7 @@ jobs:
             python3 src/lean/check.py "$algorithm"
           done
           lean src/crypto/hash/blake2b/spec/Blake2bBuffer.lean
-          lean -E hasSorry src/crypto/inputs/TypedArrayView.lean
+          lean -E hasSorry src/internal/inputs/TypedArrayView.lean
           lean src/crypto/mac/poly1305/spec/Poly1305Reduction.lean
           python3 -B src/lean/check.py poly1305
           lean -E hasSorry src/crypto/cipher/chacha20/impl/java/ChaCha20StreamingBounds.lean

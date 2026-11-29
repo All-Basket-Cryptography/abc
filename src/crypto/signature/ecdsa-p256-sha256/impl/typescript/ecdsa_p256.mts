@@ -1,5 +1,5 @@
-import { asUint8Array } from '../../../../inputs/bytes.mts';
-import { p256 } from '../../../../providers/ecmascript/noble.mts';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mts';
+import { p256 } from '../../../../../internal/providers/ecmascript/noble.mts';
 
 function fixedPrivate(key: Uint8Array) {
   const bytes = asUint8Array(key);

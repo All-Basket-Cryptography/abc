@@ -1,4 +1,4 @@
-import { asUint8Array } from '../../../../inputs/bytes.mts';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mts';
 import { derive as pbkdf2, MAX_OUTPUT_BYTES } from '../../../pbkdf2-hmac-sha256/impl/typescript/pbkdf2.mts';
 
 export interface ScryptOptions {

@@ -1,4 +1,4 @@
-import { asUint8Array } from '../../../../inputs/bytes.mts';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mts';
 
 /** Byte-oriented FIPS 180-4 SHA-256 with an expanded message schedule. */
 const bytesPerBlock = 64;

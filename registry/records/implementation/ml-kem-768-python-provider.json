@@ -11,10 +11,10 @@
       "path": "src/crypto/agreement/ml-kem-768/impl/python/README.md"
     },
     {
-      "path": "src/crypto/providers/python/requirements-windows-x64.txt"
+      "path": "src/internal/providers/python/requirements-windows-x64.txt"
     },
     {
-      "path": "src/crypto/providers/python/bytes_input.py"
+      "path": "src/internal/inputs/bytes_input.py"
     }
   ],
   "owner": {

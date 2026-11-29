@@ -1,5 +1,5 @@
 import { applyKeystream, block } from '../../../../cipher/chacha20/impl/typescript/chacha20.mts';
-import { asUint8Array } from '../../../../inputs/bytes.mts';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mts';
 import { Poly1305 } from '../../../../mac/poly1305/impl/typescript/poly1305.mts';
 
 const MAX_PAYLOAD = 0xffffffff * 64;

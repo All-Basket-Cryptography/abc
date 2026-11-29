@@ -8,7 +8,7 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec, utils
 
-from src.crypto.providers.python.bytes_input import fixed, snapshot, view
+from src.internal.inputs.bytes_input import fixed, snapshot, view
 
 _ORDER = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551
 _CURVE = ec.SECP256R1()

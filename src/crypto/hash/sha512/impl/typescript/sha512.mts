@@ -1,4 +1,4 @@
-import { asUint8Array } from '../../../../inputs/bytes.mts';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mts';
 
 // Byte-oriented FIPS 180-4 SHA-512 using two unsigned limbs per word.
 const BLOCK_SIZE = 128;

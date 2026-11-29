@@ -39,7 +39,7 @@ alias classes. RFC iteration and Alice/Bob vectors, low-order
 rejection and OpenSSL exchanges cover the published SDK behavior.
 Exact arithmetic and ladder source refinement, peer authentication
 and target leakage or secret erasure need further evidence.
-[Proof and test commands](spec/README.md) · [Shared input proof](../../providers/formal/README.md) · [RFC 7748 test vectors](https://www.rfc-editor.org/rfc/rfc7748.html#section-5.2)
+[Proof and test commands](spec/README.md) · [Shared input proof](../../../internal/providers/formal/README.md) · [RFC 7748 test vectors](https://www.rfc-editor.org/rfc/rfc7748.html#section-5.2)
 
 One Windows x64 i7-12700K run with Node 24.12.0, OpenSSL 3.5.4 and Noble
 curves 2.4.0 measured 65.0 µs median for the ABC OpenSSL-backed

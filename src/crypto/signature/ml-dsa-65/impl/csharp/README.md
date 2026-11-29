@@ -13,10 +13,10 @@ seed and clears its temporary copy.
 
 The NuGet SDK package is `Abc.Cryptography.MlDsa65` 0.1.0.
 It depends on the locked Bouncy Castle 2.7.0 archive.
-[Provider lock and checks](../../../../providers/csharp/README.md)
+[Provider lock and checks](../../../../../internal/providers/csharp/README.md)
 
 ```sh
-python -B src/crypto/providers/csharp/check.py --profile ml-dsa-65
+python -B src/internal/providers/csharp/check.py --profile ml-dsa-65
 ```
 
 The isolated consumer checked four NIST ACVP results, including

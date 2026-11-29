@@ -1,0 +1,17 @@
+schema_version = 1
+id = "xchacha-swift"
+owned_paths = [
+  "src/internal/providers/xchacha/Package.swift",
+    "src/internal/providers/xchacha/swift",
+    "src/crypto/cipher/xchacha20/impl/swift",
+    "src/crypto/aead/xchacha20-poly1305/impl/swift",
+]
+shared_inputs = ["src/crypto/Package.swift", "tools/compatibility/portfolio/swift", "src/internal/providers/xchacha/vectors.txt"]
+dependencies = [{ module = "chacha20-swift-portable", type = "calls" }, { module = "chacha20-poly1305-swift-portable", type = "calls" }]
+
+[tasks.conformance]
+kind = "test"
+command = ["swift", "run", "--package-path", "tools/compatibility/portfolio/swift", "--scratch-path", ".abc/swift-xchacha", "--configuration", "release", "abc-xchacha-kat", "src/internal/providers/xchacha/vectors.txt"]
+tools = ["swift"]
+timeout_seconds = 360
+target = "macos-arm64"

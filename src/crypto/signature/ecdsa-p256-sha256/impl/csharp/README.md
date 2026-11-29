@@ -13,10 +13,10 @@ representatives of `s`.
 
 The NuGet SDK package is `Abc.Cryptography.EcdsaP256Sha256` 0.1.0.
 It depends on the locked Bouncy Castle 2.7.0 archive.
-[Provider lock and checks](../../../../providers/csharp/README.md)
+[Provider lock and checks](../../../../../internal/providers/csharp/README.md)
 
 ```sh
-python -B src/crypto/providers/csharp/check.py --profile ecdsa-p256-sha256
+python -B src/internal/providers/csharp/check.py --profile ecdsa-p256-sha256
 ```
 
 The isolated consumer reproduced two RFC signatures and the RFC public

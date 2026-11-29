@@ -73,7 +73,7 @@ console.log(JSON.stringify({
   platform: process.platform, arch: process.arch, units: 'microseconds per operation',
   repetitions, warmupCalls, checksum, baselineSources: treeHashes(baseline), candidateSources: treeHashes(candidate),
   byteViewSources: Object.fromEntries(['mjs', 'mts'].map((ext) => {
-    const path = `src/crypto/inputs/bytes.${ext}`;
+    const path = `src/internal/inputs/bytes.${ext}`;
     return [path, createHash('sha256').update(readFileSync(join(candidate, path))).digest('hex')];
   })),
   results,

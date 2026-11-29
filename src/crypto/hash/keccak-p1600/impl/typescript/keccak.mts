@@ -1,5 +1,5 @@
 // FIPS 202 Keccak-p[1600,24] in low/high 32-bit words, lane x + 5*y.
-import { asUint8Array, asUint32Array } from '../../../../inputs/bytes.mts';
+import { asUint8Array, asUint32Array } from '../../../../../internal/inputs/bytes.mts';
 
 export const RATE = 136;
 const ROTATION = [

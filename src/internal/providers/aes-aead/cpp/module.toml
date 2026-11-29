@@ -1,0 +1,17 @@
+schema_version = 1
+id = "aes-aead-cpp"
+owned_paths = [
+    "src/internal/providers/aes-aead/cpp",
+    "src/crypto/aead/aes128-ccm/impl/cpp",
+    "src/crypto/aead/aes192-ccm/impl/cpp",
+    "src/crypto/aead/aes256-ccm/impl/cpp",
+    "src/crypto/aead/aes192-gcm/impl/cpp",
+]
+shared_inputs = ["src/internal/providers/aes-aead/vectors.txt"]
+dependencies = [{ module = "aes-aead-c", type = "imports" }]
+
+[tasks.conformance]
+kind = "test"
+command = ["python","-B","src/internal/providers/aes-aead/c/check.py","--language","cpp","--ubsan"]
+tools = ["python","clang"]
+timeout_seconds = 360

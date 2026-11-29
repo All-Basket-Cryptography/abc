@@ -26,4 +26,4 @@ ownership, failure semantics and conformance on your target. Run
 and compare workloads using the
 [benchmark guide](../../../tools/benchmarks/README.md). Each profile links
 its verification evidence. The shared AES provider index describes the GCM
-and CCM APIs by language. [AES AEAD implementations](../providers/aes-aead/README.md)
+and CCM APIs by language. [AES AEAD implementations](../../internal/providers/aes-aead/README.md)

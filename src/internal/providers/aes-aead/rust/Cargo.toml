@@ -1,0 +1,23 @@
+[package]
+name = "abc-aes-aead"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+publish = false
+license = "Apache-2.0"
+description = "Fixed-profile AES authenticated encryption for All-Basket Cryptography"
+
+[workspace]
+members = [
+    "vectors",
+    "../../../../crypto/aead/aes192-gcm/impl/rust",
+    "../../../../crypto/aead/aes128-ccm/impl/rust",
+    "../../../../crypto/aead/aes192-ccm/impl/rust",
+    "../../../../crypto/aead/aes256-ccm/impl/rust",
+]
+
+[dependencies]
+aes = { version = "=0.9.3", default-features = false, features = ["zeroize"] }
+aes-gcm = { version = "=0.11.1", default-features = false, features = ["aes", "zeroize"] }
+subtle = { version = "=2.6.1", default-features = false }
+zeroize = { version = "=1.9.2", default-features = false, features = ["alloc"] }

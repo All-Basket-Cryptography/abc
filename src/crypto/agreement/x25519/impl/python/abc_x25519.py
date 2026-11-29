@@ -1,7 +1,7 @@
 """RFC 7748 raw X25519 using the cryptography native provider."""
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey, X25519PublicKey
 
-from src.crypto.providers.python.bytes_input import fixed
+from src.internal.inputs.bytes_input import fixed
 
 _P = (1 << 255) - 19
 _MASK = (1 << 255) - 1

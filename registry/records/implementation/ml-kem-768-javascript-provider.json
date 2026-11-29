@@ -11,13 +11,13 @@
       "path": "src/crypto/agreement/ml-kem-768/impl/javascript/README.md"
     },
     {
-      "path": "src/crypto/providers/ecmascript/package-lock.json"
+      "path": "src/internal/providers/ecmascript/package-lock.json"
     },
     {
-      "path": "src/crypto/providers/ecmascript/node-crypto.mjs"
+      "path": "src/internal/providers/ecmascript/node-crypto.mjs"
     },
     {
-      "path": "src/crypto/providers/ecmascript/noble.mjs"
+      "path": "src/internal/providers/ecmascript/noble.mjs"
     }
   ],
   "owner": {

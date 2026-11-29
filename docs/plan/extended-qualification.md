@@ -1,6 +1,6 @@
 # Extended 20-profile qualification
 
-[Roadmap](README.md) · [Native entry points](../../src/crypto/providers/extended/README.md) · [Lean specification contracts](../../src/crypto/providers/extended/rust/spec/README.md) · [Original portfolio](multi-language-qualification.md)
+[Roadmap](README.md) · [Algorithm SDKs](../../src/internal/providers/extended/README.md#profiles) · [Lean specification contracts](../../src/internal/providers/extended/rust/spec/README.md) · [Original portfolio](multi-language-qualification.md)
 
 These profiles add to the original 20. The algorithm IDs select fixed interoperable parameters and public language entry points. The rows separately identify variant IVs, digests, key widths, and compositions. Truncating SHA-256 or SHA-512 output does not compute a distinct standardized SHA-2 variant.
 
@@ -17,11 +17,11 @@ These profiles add to the original 20. The algorithm IDs select fixed interopera
 
 ## Runtime verification
 
-The shared [112 public vectors](../../src/crypto/providers/extended/vectors.txt) cover all profiles. Known answers anchor AES block encryption, AES-GCM and the SHA-2 HMAC variants. Additional cases exercise rate and compression boundaries, empty data, NUL-containing passwords, GCM AAD and tag rejection, and the last valid HKDF block. The vector generator records its public input functions and reference engines. The harnesses call the actual language APIs with the exact bytes. C++ reuses the C EVP provider. Java and Kotlin share a Bouncy Castle backend and Java runtime cryptography. JavaScript, TypeScript, Swift and C can share OpenSSL ancestry. Go, RustCrypto and Bouncy Castle have independent implementations for overlapping operations.
+The shared [112 public vectors](../../src/internal/providers/extended/vectors.txt) cover all profiles. Known answers anchor AES block encryption, AES-GCM and the SHA-2 HMAC variants. Additional cases exercise rate and compression boundaries, empty data, NUL-containing passwords, GCM AAD and tag rejection, and the last valid HKDF block. The vector generator records its public input functions and reference engines. The harnesses call the actual language APIs with the exact bytes. C++ reuses the C EVP provider. Java and Kotlin share a Bouncy Castle backend and Java runtime cryptography. JavaScript, TypeScript, Swift and C can share OpenSSL ancestry. Go, RustCrypto and Bouncy Castle have independent implementations for overlapping operations.
 
 The tested source revision is `4fc7adb339a98cc2aa98a4484139a2af763100b7`. Windows x64 completed all 112 vectors in C, C++, C#, Go, Java, JavaScript, Kotlin, Python, Rust and TypeScript. C and C++ additionally passed a Clang 21.1.8 UBSan trap build. Strict TypeScript 5.9.3 checking passed against Node 24 declarations. Swift 6.1.2 on macOS arm64 and OpenSSL 3.5.9 completed all 112 vectors. In total, 220 profile-language cells executed 1,232 vector checks. Both hosts used fixture SHA-256 `447aebf11a64fb5ecbee5bffd3edffa13ee2033e10ae5f2db08e4c95008c4a45`. [Swift job and artifact](https://github.com/All-Basket-Cryptography/abc/actions/runs/46206214130/job/141169396079)
 
-Use the prerequisites in each [language README](../../src/crypto/providers/extended/README.md). Select only installed toolchains. The runner records each command's outcome and log checksum. The original portfolio runner continues to recognize its prior evidence files.
+Use the prerequisites in each [language build guide](../../src/internal/providers/extended/README.md#providers-by-language). Select only installed toolchains. The runner records each command's outcome and log checksum. The original portfolio runner continues to recognize its prior evidence files.
 
 ```sh
 python -B -m tools.compatibility.portfolio.extended --inventory
@@ -31,7 +31,7 @@ python -B -m tools.compatibility.portfolio.extended --languages swift --output .
 
 ## Formal scope
 
-Twenty Lean 4.31.0 theorems cover byte padding, sponge domains and widths, BLAKE2s final-block retention, HMAC key normalization, KDF counter and length bounds, AES schedule indexing, and GCM counter and AAD encoding domains. The [contracts](../../src/crypto/providers/extended/rust/spec/README.md) state their premises and provide replay commands. Correspondence with provider source, complete compression/round semantics, binary side-channel behavior, and security of deployment have separate open requirements.
+Twenty Lean 4.31.0 theorems cover byte padding, sponge domains and widths, BLAKE2s final-block retention, HMAC key normalization, KDF counter and length bounds, AES schedule indexing, and GCM counter and AAD encoding domains. The [contracts](../../src/internal/providers/extended/rust/spec/README.md) state their premises and provide replay commands. Correspondence with provider source, complete compression/round semantics, binary side-channel behavior, and security of deployment have separate open requirements.
 
 The Windows replay audited all 20 transitive axiom outputs and found only the allowed Lean axioms. Four local altered-model controls failed for SHAKE domain separation, PBKDF2 indexing, the HKDF block counter, and the GCM payload bound.
 

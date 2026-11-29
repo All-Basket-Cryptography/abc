@@ -67,7 +67,7 @@ for (const [language, extension] of [['javascript', 'mjs'], ['typescript', 'mts'
   const paths = Object.entries(implementations).map(([name, path]) =>
     [name, `src/crypto/${path.replace('*', language)}.${extension}`]);
   const variants = await Promise.all(roots.map(async (root, version) => {
-    const owned = [...paths.map(([, path]) => path), `src/crypto/inputs/bytes.${extension}`];
+    const owned = [...paths.map(([, path]) => path), `src/internal/inputs/bytes.${extension}`];
     for (const path of owned) fingerprints[version][path] = digest(root, path);
     return Object.fromEntries(await Promise.all(paths.map(async ([name, path]) =>
       [name, await import(pathToFileURL(join(root, path)).href)])));

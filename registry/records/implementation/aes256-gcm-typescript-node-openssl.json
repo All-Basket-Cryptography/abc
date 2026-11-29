@@ -11,7 +11,7 @@
       "path": "src/crypto/aead/aes256-gcm/impl/typescript/README.md"
     },
     {
-      "path": "src/crypto/inputs/bytes.mts"
+      "path": "src/internal/inputs/bytes.mts"
     },
     {
       "path": "src/crypto/aead/aes256-gcm/impl/typescript/node-crypto.d.ts"

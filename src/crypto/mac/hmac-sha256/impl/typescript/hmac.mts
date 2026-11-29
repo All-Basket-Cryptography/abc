@@ -1,4 +1,4 @@
-import { asUint8Array } from '../../../../inputs/bytes.mts';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mts';
 import { MAX_MESSAGE_BYTES, Sha256, sha256 } from '../../../../hash/sha256/impl/typescript/sha256.mts';
 
 const blockBytes = 64;

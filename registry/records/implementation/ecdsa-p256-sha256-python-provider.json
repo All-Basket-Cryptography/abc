@@ -11,10 +11,10 @@
       "path": "src/crypto/signature/ecdsa-p256-sha256/impl/python/README.md"
     },
     {
-      "path": "src/crypto/providers/python/requirements-windows-x64.txt"
+      "path": "src/internal/providers/python/requirements-windows-x64.txt"
     },
     {
-      "path": "src/crypto/providers/python/bytes_input.py"
+      "path": "src/internal/inputs/bytes_input.py"
     },
     {
       "path": "src/crypto/signature/ecdsa-p256-sha256/impl/c/abc_ecdsa_p256_sha256_c.c"

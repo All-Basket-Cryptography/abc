@@ -1,4 +1,4 @@
-import { asUint8Array } from '../../../../inputs/bytes.mjs';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mjs';
 import { Aes256 } from '../../../../cipher/aes256/impl/javascript/aes256.mjs';
 
 // NIST SP 800-38D: a 96-bit nonce and detached 128-bit tag.

@@ -1,0 +1,11 @@
+schema_version = 1
+id = "aes-aead"
+owner = "integration"
+owned_paths = [
+    "src/internal/providers/aes-aead",
+    "src/crypto/aead/aes128-ccm",
+    "src/crypto/aead/aes192-ccm",
+    "src/crypto/aead/aes256-ccm",
+    "src/crypto/aead/aes192-gcm",
+]
+shared_inputs = ["src/internal/providers/python/requirements-windows-x64.txt"]

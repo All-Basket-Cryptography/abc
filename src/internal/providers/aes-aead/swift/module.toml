@@ -1,0 +1,18 @@
+schema_version = 1
+id = "aes-aead-swift"
+owned_paths = [
+  "src/internal/providers/aes-aead/Package.swift",
+    "src/internal/providers/aes-aead/swift",
+    "src/crypto/aead/aes128-ccm/impl/swift",
+    "src/crypto/aead/aes192-ccm/impl/swift",
+    "src/crypto/aead/aes256-ccm/impl/swift",
+    "src/crypto/aead/aes192-gcm/impl/swift",
+]
+shared_inputs = ["src/crypto/Package.swift", "tools/compatibility/portfolio/swift", "src/internal/providers/aes-aead/vectors.txt"]
+
+[tasks.conformance]
+kind = "test"
+command = ["swift","run","--package-path","tools/compatibility/portfolio/swift","--scratch-path",".abc/swift-aes-aead","--configuration","release","abc-aes-aead-kat","src/internal/providers/aes-aead/vectors.txt"]
+tools = ["swift"]
+timeout_seconds = 360
+target = "macos-arm64"

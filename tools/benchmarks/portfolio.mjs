@@ -3,7 +3,7 @@ import * as crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { performance } from 'node:perf_hooks';
-import { ml_kem768 } from '../../src/crypto/providers/ecmascript/noble.mjs';
+import { ml_kem768 } from '../../src/internal/providers/ecmascript/noble.mjs';
 
 const inputs = {
   message: Buffer.from(Array.from({ length: 1024 }, (_, i) => (i * 137) ^ (i >>> 5))),

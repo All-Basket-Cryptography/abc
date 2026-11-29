@@ -11,20 +11,22 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
-EXT = "src/crypto/providers/extended"
+EXT = "src/internal/providers/extended"
 FIXTURE = f"{EXT}/vectors.txt"
 LANES = {
     "c": [sys.executable, "-B", f"{EXT}/c/check.py", "--language", "c"],
     "cpp": [sys.executable, "-B", f"{EXT}/c/check.py", "--language", "cpp"],
     "csharp": [sys.executable, "-B", f"{EXT}/csharp/check.py"],
-    "go": ["go", "test", "-C", f"{EXT}/go", "-count=1", "-v", "."],
+    "go": ["go", "test", "-C", "src/crypto", "-count=1", "-v",
+           "../../tools/compatibility/portfolio/go/extended_test.go"],
     "java": [sys.executable, "-B", f"{EXT}/java/check.py", "--language", "java"],
     "javascript": ["node", f"{EXT}/check-ecmascript.mjs", "javascript", FIXTURE],
     "kotlin": [sys.executable, "-B", f"{EXT}/java/check.py", "--language", "kotlin"],
     "python": [sys.executable, "-B", f"{EXT}/python/check.py", FIXTURE],
     "rust": ["cargo", "+1.92.0", "run", "--release", "--locked", "--offline", "--manifest-path",
-             f"{EXT}/rust/Cargo.toml", "--bin", "abc-extended-kat", "--", FIXTURE],
-    "swift": ["swift", "run", "--package-path", f"{EXT}/swift", "--configuration", "release",
+             f"{EXT}/rust/Cargo.toml", "-p", "abc-extended-vectors", "--bin", "abc-extended-kat", "--", FIXTURE],
+    "swift": ["swift", "run", "--package-path", "tools/compatibility/portfolio/swift", "--scratch-path", ".abc/swift-extended",
+              "--configuration", "release",
               "abc-extended-kat", FIXTURE],
     "typescript": ["node", f"{EXT}/check-ecmascript.mjs", "typescript", FIXTURE],
 }

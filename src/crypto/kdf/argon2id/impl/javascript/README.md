@@ -6,7 +6,7 @@ The per-profile entry point is [`argon2id.mjs`](argon2id.mjs). The adapter deleg
 
 Derive a tag from password and salt bytes with explicit passes, lanes, output length and caller memory budget. Optional secret and associated data are byte strings. The budget charges the RFC-rounded matrix allocation plus output bytes and excludes provider overhead.
 
-Use the pinned [provider setup](../../../../providers/ecmascript/README.md), then run this command from the repository root.
+Use the pinned [provider setup](../../../../../internal/providers/ecmascript/README.md), then run this command from the repository root.
 
 ```sh
 node --test src/crypto/kdf/argon2id/impl/javascript/argon2id.test.mjs

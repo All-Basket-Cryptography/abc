@@ -13,10 +13,10 @@ OpenSSL 3.5 or newer libcrypto for verification.
 
 The NuGet SDK package is `Abc.Cryptography.Ed25519` 0.1.0.
 It depends on the locked Bouncy Castle 2.7.0 archive.
-[Provider lock and checks](../../../../providers/csharp/README.md)
+[Provider lock and checks](../../../../../internal/providers/csharp/README.md)
 
 ```sh
-python -B src/crypto/providers/csharp/check.py --profile ed25519
+python -B src/internal/providers/csharp/check.py --profile ed25519
 ```
 
 The isolated consumer matched 99 independent Node/OpenSSL cases,

@@ -72,7 +72,7 @@ layer. The separate key model checks the packing of canonical
 12-bit coefficients. Correspondence with provider source, polynomial
 arithmetic, KEM security and compiled leakage remain separate proof
 obligations.
-[Encapsulation-key encoding model](../../../providers/formal/MlKem768InputEncoding.lean)
+[Encapsulation-key encoding model](../../../../internal/providers/formal/MlKem768InputEncoding.lean)
 
 Lean 4.31.0 checks 16 named results. The axiom reports allow only
 `propext`, `Classical.choice` and `Quot.sound`.

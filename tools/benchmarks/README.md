@@ -74,7 +74,7 @@ alternates method order across seven samples. It reports microseconds
 per operation, the median and range, sample call counts, CPU and runtime.
 
 ```sh
-npm ci --ignore-scripts --no-audit --prefix src/crypto/providers/ecmascript
+npm ci --ignore-scripts --no-audit --prefix src/internal/providers/ecmascript
 node tools/benchmarks/portfolio.mjs
 ```
 
@@ -109,7 +109,7 @@ The result includes source fingerprints, raw timings and runtime details.
 ```sh
 git archive 50db178 src/crypto/hash/sha256 src/crypto/mac/hmac-sha256 \
   src/crypto/kdf/hkdf-sha256 src/crypto/kdf/pbkdf2-hmac-sha256 \
-  src/crypto/kdf/scrypt src/crypto/inputs > baseline.tar
+  src/crypto/kdf/scrypt src/internal/inputs > baseline.tar
 mkdir baseline
 tar -xf baseline.tar -C baseline
 node tools/benchmarks/hmac-prepared-ecmascript.mjs baseline
@@ -129,7 +129,7 @@ batch counts, nominal host details and raw timings.
 
 ```sh
 git archive 1d07956 src/crypto/cipher/chacha20 src/crypto/mac/poly1305 \
-  src/crypto/aead/chacha20-poly1305 src/crypto/inputs > baseline.tar
+  src/crypto/aead/chacha20-poly1305 src/internal/inputs > baseline.tar
 mkdir baseline
 tar -xf baseline.tar -C baseline
 node tools/benchmarks/chacha20-ecmascript.mjs baseline
@@ -149,7 +149,7 @@ samples and source fingerprints.
 ```sh
 mkdir -p .abc/poly-baseline
 git archive --output=.abc/poly-baseline.tar d1b008c src/crypto/cipher/chacha20 \
-  src/crypto/mac/poly1305 src/crypto/aead/chacha20-poly1305 src/crypto/inputs
+  src/crypto/mac/poly1305 src/crypto/aead/chacha20-poly1305 src/internal/inputs
 tar -xf .abc/poly-baseline.tar -C .abc/poly-baseline
 node tools/benchmarks/poly1305-ecmascript.mjs .abc/poly-baseline
 ```

@@ -1,6 +1,6 @@
 # HMAC-SHA3-512
 
-[Message authentication](../README.md) · [11 language implementations](../../providers/extended/README.md)
+[Message authentication](../README.md) · [11 language implementations](impl/README.md)
 
 HMAC authenticates messages using inner and outer hash invocations keyed by the normalized shared secret. With SHA3-512, the HMAC block length is 72 bytes. ABC returns the full 64-byte tag. [RFC 2104 Section 2](https://www.rfc-editor.org/rfc/rfc2104.html) · [NIST FIPS 202 Section 6.1](https://csrc.nist.gov/pubs/fips/202/final)
 
@@ -12,6 +12,6 @@ The containing protocol supplies confidentiality, framing, replay protection and
 
 ## Implementation and evidence
 
-Use the ABC profile ID `hmac-sha3-512` with the MAC operation. The language guides document each call signature, dependency, and provider. [11 language implementations](../../providers/extended/README.md)
+The [language implementations](impl/README.md) document each call signature, dependency, and provider for the MAC operation.
 
-Reproduce byte comparisons with the [shared public vectors](../../providers/extended/vectors.txt). The qualification page records runtime and benchmark evidence, the scope of Lean checks, and remaining provider-level obligations. [Qualification, Lean scope and benchmarks](../../../../docs/plan/extended-qualification.md) · [Registry entry](../../../../registry/records/construction/hmac-sha3-512.json)
+Reproduce byte comparisons with the [shared public vectors](../../../internal/providers/extended/vectors.txt). The qualification page records runtime and benchmark evidence, the scope of Lean checks, and remaining provider-level obligations. [Qualification, Lean scope and benchmarks](../../../../docs/plan/extended-qualification.md) · [Registry entry](../../../../registry/records/construction/hmac-sha3-512.json)

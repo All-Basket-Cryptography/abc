@@ -1,5 +1,5 @@
-import { asUint8Array } from '../../../../inputs/bytes.mts';
-import { ml_dsa65 } from '../../../../providers/ecmascript/noble.mts';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mts';
+import { ml_dsa65 } from '../../../../../internal/providers/ecmascript/noble.mts';
 
 export const SEED_BYTES = 32;
 export const PUBLIC_KEY_BYTES = 1952;

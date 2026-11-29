@@ -1,5 +1,5 @@
 // RFC 8439 ChaCha20. The key and nonce are read before any caller output changes.
-import { asUint8Array } from '../../../../inputs/bytes.mjs';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mjs';
 
 const MAX_COUNTER = 0xffffffff;
 const BLOCK_BYTES = 64;

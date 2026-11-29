@@ -1,6 +1,6 @@
 # AES-128-CCM
 
-[Authenticated encryption](../README.md) · [Language implementations](../../providers/aes-aead/README.md)
+[Authenticated encryption](../README.md) · [Language implementations](impl/README.md)
 
 AES-128-CCM uses AES in counter mode and a CBC-MAC over a formatted message that binds AAD and plaintext. AES also masks the authentication tag. The ABC profile uses a 16-byte key, a 12-byte nonce and a 16-byte tag. Its packet layout is ciphertext followed by the tag. [NIST SP 800-38C §§5–6 and Appendix A](https://csrc.nist.gov/pubs/sp/800/38/c/upd1/final) · [NIST FIPS 197 §5](https://csrc.nist.gov/pubs/fips/197/final)
 
@@ -12,4 +12,4 @@ The 12-byte nonce leaves three bytes for the plaintext length in CCM formatting,
 
 ## Evidence and implementation
 
-Select `aes128-ccm` in the [language entry points](../../providers/aes-aead/README.md). The [shared vectors](../../providers/aes-aead/vectors.txt) cover valid and rejected packets. The qualification report records interoperation, benchmark targets and [the scope of the Lean checks](../../providers/aes-aead/rust/spec/README.md). [Qualification and benchmarks](../../../../docs/plan/aes-aead-qualification.md) · [Registry record](../../../../registry/records/construction/aes-128-ccm.json)
+Choose a [language entry point](impl/README.md). The [shared vectors](../../../internal/providers/aes-aead/vectors.txt) cover valid and rejected packets. The qualification report records interoperation, benchmark targets and [the scope of the Lean checks](../../../internal/providers/aes-aead/rust/spec/README.md). [Qualification and benchmarks](../../../../docs/plan/aes-aead-qualification.md) · [Registry record](../../../../registry/records/construction/aes-128-ccm.json)

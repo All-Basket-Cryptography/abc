@@ -1,0 +1,29 @@
+schema_version = 1
+id = "aes-aead-rust"
+owned_paths = [
+    "src/internal/providers/aes-aead/rust",
+    "src/crypto/aead/aes192-gcm/impl/rust",
+    "src/crypto/aead/aes128-ccm/impl/rust",
+    "src/crypto/aead/aes192-ccm/impl/rust",
+    "src/crypto/aead/aes256-ccm/impl/rust",
+]
+shared_inputs = ["src/internal/providers/aes-aead/vectors.txt"]
+cargo_manifests = ["src/internal/providers/aes-aead/rust/Cargo.toml"]
+
+[tasks.conformance]
+kind = "test"
+command = ["cargo","+1.92.0","run","--release","--locked","--offline","--manifest-path","src/internal/providers/aes-aead/rust/Cargo.toml","-p","abc-aes-aead-vectors","--bin","abc-aes-aead-kat","--","src/internal/providers/aes-aead/vectors.txt"]
+tools = ["cargo","rustc","rustup"]
+timeout_seconds = 360
+
+[tasks.boundaries]
+kind = "test"
+command = ["cargo", "+1.92.0", "test", "--workspace", "--release", "--locked", "--offline", "--manifest-path", "src/internal/providers/aes-aead/rust/Cargo.toml"]
+tools = ["cargo", "rustc", "rustup"]
+timeout_seconds = 360
+
+[tasks.model]
+kind = "formal"
+command = ["python", "-B", "src/internal/providers/aes-aead/rust/spec/check.py", "--negative-controls"]
+tools = ["python", "lean"]
+timeout_seconds = 360

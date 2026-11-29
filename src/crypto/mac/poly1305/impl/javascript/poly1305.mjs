@@ -1,5 +1,5 @@
 // RFC 8439 Poly1305 with ten 13-bit limbs and fixed-schedule Number arithmetic.
-import { asUint8Array } from '../../../../inputs/bytes.mjs';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mjs';
 
 const BLOCK_BYTES = 16;
 const LIMBS = 10;

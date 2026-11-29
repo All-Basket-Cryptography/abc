@@ -1,5 +1,5 @@
 // RFC 7693 sequential, unkeyed BLAKE2b. Each word has low and high 32-bit halves.
-import { asUint8Array } from '../../../../inputs/bytes.mts';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mts';
 
 const BLOCK_BYTES = 128;
 const BYTE_LIMIT = 1n << 128n;

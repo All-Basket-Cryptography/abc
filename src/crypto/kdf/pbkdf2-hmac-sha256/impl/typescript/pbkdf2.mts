@@ -1,4 +1,4 @@
-import { asUint8Array } from '../../../../inputs/bytes.mts';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mts';
 import { MAX_INPUT_BYTES, TAG_BYTES, HmacSha256 } from '../../../../mac/hmac-sha256/impl/typescript/hmac.mts';
 
 const largestIndex = 2 ** 32 - 1;

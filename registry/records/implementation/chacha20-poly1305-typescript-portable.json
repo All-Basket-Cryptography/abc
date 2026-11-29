@@ -11,7 +11,7 @@
       "path": "src/crypto/aead/chacha20-poly1305/impl/typescript/README.md"
     },
     {
-      "path": "src/crypto/inputs/bytes.mts"
+      "path": "src/internal/inputs/bytes.mts"
     },
     {
       "path": "src/crypto/cipher/chacha20/impl/typescript/chacha20.mts"

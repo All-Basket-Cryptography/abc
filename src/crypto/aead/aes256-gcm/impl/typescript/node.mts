@@ -1,6 +1,6 @@
 /// <reference path="./node-crypto.d.ts" />
 import { createCipheriv, createDecipheriv } from 'node:crypto';
-import { asUint8Array } from '../../../../inputs/bytes.mts';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mts';
 
 const TAG_BYTES = 16;
 const MAX_PAYLOAD = (2 ** 32 - 2) * 16;

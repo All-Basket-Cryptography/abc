@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { ml_kem768 } from '../../../src/crypto/providers/ecmascript/noble.mjs';
+import { ml_kem768 } from '../../../src/internal/providers/ecmascript/noble.mjs';
 
 const variants = { javascript: 'mjs', typescript: 'mts' };
 const key = Uint8Array.from({ length: 32 }, (_, i) => i + 1);

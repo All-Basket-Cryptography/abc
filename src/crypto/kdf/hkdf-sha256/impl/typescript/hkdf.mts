@@ -1,4 +1,4 @@
-import { asUint8Array } from '../../../../inputs/bytes.mts';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mts';
 import { MAX_INPUT_BYTES, TAG_BYTES, HmacSha256, authenticate } from '../../../../mac/hmac-sha256/impl/typescript/hmac.mts';
 
 export const MAX_OUTPUT_BYTES = 255 * TAG_BYTES;

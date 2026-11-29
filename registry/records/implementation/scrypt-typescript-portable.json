@@ -11,7 +11,7 @@
       "path": "src/crypto/kdf/scrypt/impl/typescript/README.md"
     },
     {
-      "path": "src/crypto/inputs/bytes.mts"
+      "path": "src/internal/inputs/bytes.mts"
     },
     {
       "path": "src/crypto/kdf/pbkdf2-hmac-sha256/impl/typescript/pbkdf2.mts"

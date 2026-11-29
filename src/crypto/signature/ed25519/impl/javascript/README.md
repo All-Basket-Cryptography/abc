@@ -6,7 +6,7 @@ The per-profile entry point is [`ed25519.mjs`](ed25519.mjs). Node OpenSSL derive
 
 Derive, sign or verify Pure Ed25519 with a 32-byte seed, 32-byte encoded public key and 64-byte signature. Verification rejects noncanonical and small-order A/R, and out-of-range S.
 
-Use the pinned [provider setup](../../../../providers/ecmascript/README.md), then run this command from the repository root.
+Use the pinned [provider setup](../../../../../internal/providers/ecmascript/README.md), then run this command from the repository root.
 
 ```sh
 node --test src/crypto/signature/ed25519/impl/javascript/ed25519.test.mjs
