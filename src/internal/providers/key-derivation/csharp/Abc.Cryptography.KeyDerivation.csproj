@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../sponge/csharp/Abc.Cryptography.Sponge.csproj" />
+    <ProjectReference Include="../../../../crypto/hash/keccak-p1600/impl/csharp/Abc.Cryptography.KeccakP1600.csproj" />
+    <Compile Include="KeyDerivation.cs" />
+    <Compile Include="../../../../crypto/kdf/kbkdf-ctr-hmac-sha256/impl/csharp/KbkdfCtrHmacSha256.cs" />
+    <Compile Include="../../../../crypto/kdf/kbkdf-ctr-hmac-sha384/impl/csharp/KbkdfCtrHmacSha384.cs" />
+    <Compile Include="../../../../crypto/kdf/kbkdf-ctr-hmac-sha512/impl/csharp/KbkdfCtrHmacSha512.cs" />
+    <Compile Include="../../../../crypto/kdf/kbkdf-ctr-hmac-sha3-256/impl/csharp/KbkdfCtrHmacSha3_256.cs" />
+    <Compile Include="../../../../crypto/kdf/onestep-sha256/impl/csharp/OneStepSha256.cs" />
+    <Compile Include="../../../../crypto/kdf/onestep-sha384/impl/csharp/OneStepSha384.cs" />
+    <Compile Include="../../../../crypto/kdf/onestep-sha512/impl/csharp/OneStepSha512.cs" />
+    <Compile Include="../../../../crypto/kdf/onestep-sha3-256/impl/csharp/OneStepSha3_256.cs" />
+    <Compile Include="../../../../crypto/kdf/onestep-hmac-sha256/impl/csharp/OneStepHmacSha256.cs" />
+    <Compile Include="../../../../crypto/kdf/onestep-hmac-sha384/impl/csharp/OneStepHmacSha384.cs" />
+    <Compile Include="../../../../crypto/kdf/onestep-hmac-sha512/impl/csharp/OneStepHmacSha512.cs" />
+    <Compile Include="../../../../crypto/kdf/onestep-hmac-sha3-256/impl/csharp/OneStepHmacSha3_256.cs" />
+    <Compile Include="../../../../crypto/kdf/x963kdf-sha256/impl/csharp/X963KdfSha256.cs" />
+    <Compile Include="../../../../crypto/kdf/x963kdf-sha384/impl/csharp/X963KdfSha384.cs" />
+    <Compile Include="../../../../crypto/kdf/x963kdf-sha512/impl/csharp/X963KdfSha512.cs" />
+    <Compile Include="../../../../crypto/kdf/x963kdf-sha3-256/impl/csharp/X963KdfSha3_256.cs" />
+    <Compile Include="../../../../crypto/kdf/tls13-expand-label-sha256/impl/csharp/Tls13ExpandLabelSha256.cs" />
+    <Compile Include="../../../../crypto/kdf/tls13-expand-label-sha384/impl/csharp/Tls13ExpandLabelSha384.cs" />
+    <Compile Include="../../../../crypto/kdf/kbkdf-kmac128/impl/csharp/KbkdfKmac128.cs" />
+    <Compile Include="../../../../crypto/kdf/kbkdf-kmac256/impl/csharp/KbkdfKmac256.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "abc:family:x963-kdf",
+  "record_type": "family",
+  "name": "ANSI X9.63 key derivation",
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8418.html#section-2.1",
+      "locator": "Section 2.1"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "kdf-password",
+  "description": "Derives keying material by hashing a shared secret, a counter and shared information."
+}

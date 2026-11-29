@@ -51,14 +51,95 @@ let package = Package(
         .library(name: "AbcKt256", targets: ["AbcKt256"]),
         .library(name: "AbcAsconHash256", targets: ["AbcAsconHash256"]),
         .library(name: "AbcAsconXof128", targets: ["AbcAsconXof128"]),
+        .library(name: "AbcKbkdfCtrHmacSha256", targets: ["AbcKbkdfCtrHmacSha256"]),
+        .library(name: "AbcKbkdfCtrHmacSha384", targets: ["AbcKbkdfCtrHmacSha384"]),
+        .library(name: "AbcKbkdfCtrHmacSha512", targets: ["AbcKbkdfCtrHmacSha512"]),
+        .library(name: "AbcKbkdfCtrHmacSha3256", targets: ["AbcKbkdfCtrHmacSha3256"]),
+        .library(name: "AbcOneStepSha256", targets: ["AbcOneStepSha256"]),
+        .library(name: "AbcOneStepSha384", targets: ["AbcOneStepSha384"]),
+        .library(name: "AbcOneStepSha512", targets: ["AbcOneStepSha512"]),
+        .library(name: "AbcOneStepSha3256", targets: ["AbcOneStepSha3256"]),
+        .library(name: "AbcOneStepHmacSha256", targets: ["AbcOneStepHmacSha256"]),
+        .library(name: "AbcOneStepHmacSha384", targets: ["AbcOneStepHmacSha384"]),
+        .library(name: "AbcOneStepHmacSha512", targets: ["AbcOneStepHmacSha512"]),
+        .library(name: "AbcOneStepHmacSha3256", targets: ["AbcOneStepHmacSha3256"]),
+        .library(name: "AbcX963KdfSha256", targets: ["AbcX963KdfSha256"]),
+        .library(name: "AbcX963KdfSha384", targets: ["AbcX963KdfSha384"]),
+        .library(name: "AbcX963KdfSha512", targets: ["AbcX963KdfSha512"]),
+        .library(name: "AbcX963KdfSha3256", targets: ["AbcX963KdfSha3256"]),
+        .library(name: "AbcTls13ExpandLabelSha256", targets: ["AbcTls13ExpandLabelSha256"]),
+        .library(name: "AbcTls13ExpandLabelSha384", targets: ["AbcTls13ExpandLabelSha384"]),
+        .library(name: "AbcKbkdfKmac128", targets: ["AbcKbkdfKmac128"]),
+        .library(name: "AbcKbkdfKmac256", targets: ["AbcKbkdfKmac256"]),
     ],
     dependencies: [
         .package(path: "../internal/providers/extended"),
         .package(path: "../internal/providers/aes-aead"),
         .package(path: "../internal/providers/xchacha"),
         .package(path: "../internal/providers/sponge"),
+        .package(path: "../internal/providers/key-derivation"),
     ],
     targets: [
+        .target(name: "AbcKbkdfCtrHmacSha256", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/kbkdf-ctr-hmac-sha256/impl/swift"),
+        .target(name: "AbcKbkdfCtrHmacSha384", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/kbkdf-ctr-hmac-sha384/impl/swift"),
+        .target(name: "AbcKbkdfCtrHmacSha512", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/kbkdf-ctr-hmac-sha512/impl/swift"),
+        .target(name: "AbcKbkdfCtrHmacSha3256", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/kbkdf-ctr-hmac-sha3-256/impl/swift"),
+        .target(name: "AbcOneStepSha256", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/onestep-sha256/impl/swift"),
+        .target(name: "AbcOneStepSha384", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/onestep-sha384/impl/swift"),
+        .target(name: "AbcOneStepSha512", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/onestep-sha512/impl/swift"),
+        .target(name: "AbcOneStepSha3256", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/onestep-sha3-256/impl/swift"),
+        .target(name: "AbcOneStepHmacSha256", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/onestep-hmac-sha256/impl/swift"),
+        .target(name: "AbcOneStepHmacSha384", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/onestep-hmac-sha384/impl/swift"),
+        .target(name: "AbcOneStepHmacSha512", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/onestep-hmac-sha512/impl/swift"),
+        .target(name: "AbcOneStepHmacSha3256", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/onestep-hmac-sha3-256/impl/swift"),
+        .target(name: "AbcX963KdfSha256", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/x963kdf-sha256/impl/swift"),
+        .target(name: "AbcX963KdfSha384", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/x963kdf-sha384/impl/swift"),
+        .target(name: "AbcX963KdfSha512", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/x963kdf-sha512/impl/swift"),
+        .target(name: "AbcX963KdfSha3256", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/x963kdf-sha3-256/impl/swift"),
+        .target(name: "AbcTls13ExpandLabelSha256", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/tls13-expand-label-sha256/impl/swift"),
+        .target(name: "AbcTls13ExpandLabelSha384", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/tls13-expand-label-sha384/impl/swift"),
+        .target(name: "AbcKbkdfKmac128", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/kbkdf-kmac128/impl/swift"),
+        .target(name: "AbcKbkdfKmac256", dependencies: [
+            .product(name: "AbcKeyDerivation", package: "key-derivation"),
+        ], path: "kdf/kbkdf-kmac256/impl/swift"),
         .target(name: "AbcCShake128", dependencies: [
             .product(name: "AbcSponge", package: "sponge"),
         ], path: "hash/cshake128/impl/swift"),

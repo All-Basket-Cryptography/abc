@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "abc:implementation:x963kdf-sha3-256-portable",
+  "record_type": "implementation",
+  "name": "X9.63 KDF with SHA3-256 in eleven ABC implementations",
+  "sources": [
+    {
+      "path": "src/crypto/kdf/x963kdf-sha3-256/impl/c/x963kdf_sha3_256.h"
+    },
+    {
+      "path": "src/crypto/kdf/x963kdf-sha3-256/impl/cpp/x963kdf_sha3_256.hpp"
+    },
+    {
+      "path": "src/crypto/kdf/x963kdf-sha3-256/impl/csharp/X963KdfSha3_256.cs"
+    },
+    {
+      "path": "src/crypto/kdf/x963kdf-sha3-256/impl/go/x963kdfsha3256.go"
+    },
+    {
+      "path": "src/crypto/kdf/x963kdf-sha3-256/impl/java/X963KdfSha3_256.java"
+    },
+    {
+      "path": "src/crypto/kdf/x963kdf-sha3-256/impl/javascript/index.mjs"
+    },
+    {
+      "path": "src/crypto/kdf/x963kdf-sha3-256/impl/kotlin/X963KdfSha3_256.kt"
+    },
+    {
+      "path": "src/crypto/kdf/x963kdf-sha3-256/impl/python/abc_x963kdf_sha3_256.py"
+    },
+    {
+      "path": "src/crypto/kdf/x963kdf-sha3-256/impl/rust/src/lib.rs"
+    },
+    {
+      "path": "src/crypto/kdf/x963kdf-sha3-256/impl/swift/AbcX963KdfSha3256.swift"
+    },
+    {
+      "path": "src/crypto/kdf/x963kdf-sha3-256/impl/typescript/index.mts"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "subject_ref": "abc:construction:x963kdf-sha3-256",
+  "origin": "first-party",
+  "revision": "0.1.0-research",
+  "path": "src/crypto/kdf/x963kdf-sha3-256/impl",
+  "languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "features": [
+    "byte-aligned",
+    "one-shot"
+  ],
+  "external_calls": [
+    "OpenSSL EVP in C, C++, and Swift",
+    "Go standard library cryptography",
+    "RustCrypto",
+    "JVM JCA",
+    ".NET cryptography",
+    "Node.js crypto",
+    "Python hashlib and hmac"
+  ],
+  "target_refs": [],
+  "provider": "ABC transcript with language-specific hash or HMAC primitives",
+  "maintenance": {
+    "state": "unknown"
+  },
+  "license": "Apache-2.0"
+}

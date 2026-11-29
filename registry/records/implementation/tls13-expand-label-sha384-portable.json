@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "abc:implementation:tls13-expand-label-sha384-portable",
+  "record_type": "implementation",
+  "name": "TLS 1.3 HKDF-Expand-Label with SHA-384 in eleven ABC implementations",
+  "sources": [
+    {
+      "path": "src/crypto/kdf/tls13-expand-label-sha384/impl/c/tls13_expand_label_sha384.h"
+    },
+    {
+      "path": "src/crypto/kdf/tls13-expand-label-sha384/impl/cpp/tls13_expand_label_sha384.hpp"
+    },
+    {
+      "path": "src/crypto/kdf/tls13-expand-label-sha384/impl/csharp/Tls13ExpandLabelSha384.cs"
+    },
+    {
+      "path": "src/crypto/kdf/tls13-expand-label-sha384/impl/go/tls13expandlabelsha384.go"
+    },
+    {
+      "path": "src/crypto/kdf/tls13-expand-label-sha384/impl/java/Tls13ExpandLabelSha384.java"
+    },
+    {
+      "path": "src/crypto/kdf/tls13-expand-label-sha384/impl/javascript/index.mjs"
+    },
+    {
+      "path": "src/crypto/kdf/tls13-expand-label-sha384/impl/kotlin/Tls13ExpandLabelSha384.kt"
+    },
+    {
+      "path": "src/crypto/kdf/tls13-expand-label-sha384/impl/python/abc_tls13_expand_label_sha384.py"
+    },
+    {
+      "path": "src/crypto/kdf/tls13-expand-label-sha384/impl/rust/src/lib.rs"
+    },
+    {
+      "path": "src/crypto/kdf/tls13-expand-label-sha384/impl/swift/AbcTls13ExpandLabelSha384.swift"
+    },
+    {
+      "path": "src/crypto/kdf/tls13-expand-label-sha384/impl/typescript/index.mts"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "subject_ref": "abc:construction:tls13-expand-label-sha384",
+  "origin": "first-party",
+  "revision": "0.1.0-research",
+  "path": "src/crypto/kdf/tls13-expand-label-sha384/impl",
+  "languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "features": [
+    "byte-aligned",
+    "one-shot"
+  ],
+  "external_calls": [
+    "OpenSSL EVP in C, C++, and Swift",
+    "Go standard library cryptography",
+    "RustCrypto",
+    "JVM JCA",
+    ".NET cryptography",
+    "Node.js crypto",
+    "Python hashlib and hmac"
+  ],
+  "target_refs": [],
+  "provider": "ABC transcript with language-specific hash or HMAC primitives",
+  "maintenance": {
+    "state": "unknown"
+  },
+  "license": "Apache-2.0"
+}

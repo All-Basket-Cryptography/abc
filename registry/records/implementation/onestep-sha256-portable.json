@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "abc:implementation:onestep-sha256-portable",
+  "record_type": "implementation",
+  "name": "One-Step KDF with SHA-256 in eleven ABC implementations",
+  "sources": [
+    {
+      "path": "src/crypto/kdf/onestep-sha256/impl/c/onestep_sha256.h"
+    },
+    {
+      "path": "src/crypto/kdf/onestep-sha256/impl/cpp/onestep_sha256.hpp"
+    },
+    {
+      "path": "src/crypto/kdf/onestep-sha256/impl/csharp/OneStepSha256.cs"
+    },
+    {
+      "path": "src/crypto/kdf/onestep-sha256/impl/go/onestepsha256.go"
+    },
+    {
+      "path": "src/crypto/kdf/onestep-sha256/impl/java/OneStepSha256.java"
+    },
+    {
+      "path": "src/crypto/kdf/onestep-sha256/impl/javascript/index.mjs"
+    },
+    {
+      "path": "src/crypto/kdf/onestep-sha256/impl/kotlin/OneStepSha256.kt"
+    },
+    {
+      "path": "src/crypto/kdf/onestep-sha256/impl/python/abc_onestep_sha256.py"
+    },
+    {
+      "path": "src/crypto/kdf/onestep-sha256/impl/rust/src/lib.rs"
+    },
+    {
+      "path": "src/crypto/kdf/onestep-sha256/impl/swift/AbcOneStepSha256.swift"
+    },
+    {
+      "path": "src/crypto/kdf/onestep-sha256/impl/typescript/index.mts"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "subject_ref": "abc:construction:onestep-sha256",
+  "origin": "first-party",
+  "revision": "0.1.0-research",
+  "path": "src/crypto/kdf/onestep-sha256/impl",
+  "languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "features": [
+    "byte-aligned",
+    "one-shot"
+  ],
+  "external_calls": [
+    "OpenSSL EVP in C, C++, and Swift",
+    "Go standard library cryptography",
+    "RustCrypto",
+    "JVM JCA",
+    ".NET cryptography",
+    "Node.js crypto",
+    "Python hashlib and hmac"
+  ],
+  "target_refs": [],
+  "provider": "ABC transcript with language-specific hash or HMAC primitives",
+  "maintenance": {
+    "state": "unknown"
+  },
+  "license": "Apache-2.0"
+}

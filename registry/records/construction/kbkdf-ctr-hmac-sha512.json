@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "abc:construction:kbkdf-ctr-hmac-sha512",
+  "record_type": "construction",
+  "name": "Counter-mode KBKDF with HMAC-SHA-512",
+  "sources": [
+    {
+      "url": "https://doi.org/10.6028/NIST.SP.800-108r1-upd1",
+      "locator": "Section 4.1 and Input Data Encoding under Security Considerations"
+    },
+    {
+      "path": "src/crypto/kdf/kbkdf-ctr-hmac-sha512/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "kdf-password",
+  "family_ref": "abc:family:sp800-108-kbkdf",
+  "catalog_state": "indexed",
+  "lifecycle": "standardized",
+  "variant_refs": [
+    "abc:construction:kbkdf-ctr-hmac-sha256",
+    "abc:construction:kbkdf-ctr-hmac-sha384",
+    "abc:construction:kbkdf-ctr-hmac-sha3-256"
+  ],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [
+    "abc:literature:nist-acvp-kdf-vectors-v1-1-0-43"
+  ],
+  "standard_refs": [
+    "abc:standard:nist-sp-800-108r1-upd1",
+    "abc:standard:fips-180-4-2015"
+  ],
+  "finding_refs": [],
+  "use_cases": [
+    "Expand an existing secret key into separate keying material for a protocol that specifies SP 800-108 counter mode."
+  ],
+  "limitations": [
+    "The byte-aligned ABC profile requires a positive output of at most 536,870,911 bytes.",
+    "Uses a 32-bit big-endian counter placed before opaque fixed data."
+  ],
+  "assumptions": [
+    "Encode the fixed data unambiguously and bind the output length where the protocol requires it."
+  ],
+  "quantum_model": "unspecified",
+  "component_refs": [
+    "abc:construction:hmac-sha-512"
+  ]
+}

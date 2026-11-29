@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "abc:family:sp800-108-kbkdf",
+  "record_type": "family",
+  "name": "SP 800-108 key-based key derivation",
+  "sources": [
+    {
+      "url": "https://doi.org/10.6028/NIST.SP.800-108r1-upd1",
+      "locator": "Sections 4.1 and 4.4"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "kdf-password",
+  "description": "Expands existing cryptographic keys with a pseudorandom function in SP 800-108."
+}

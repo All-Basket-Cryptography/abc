@@ -8,6 +8,12 @@ A key derivation function (KDF) produces key bytes for a particular purpose. Sel
 | --- | --- | --- |
 | [HKDF-SHA-256](hkdf-sha256/README.md) | Derive separate subkeys from suitable secret key material or an authenticated key exchange. | Inexpensive expansion and context separation. Its speed makes it unsuitable for password stretching. |
 | [HKDF-SHA-384](hkdf-sha384/README.md) · [HKDF-SHA-512](hkdf-sha512/README.md) | Derive subkeys when the protocol specifies the corresponding HMAC PRF. | The hash determines extraction width and maximum expansion length. |
+| Counter HMAC KBKDF · [SHA-256](kbkdf-ctr-hmac-sha256/README.md) · [SHA-384](kbkdf-ctr-hmac-sha384/README.md) · [SHA-512](kbkdf-ctr-hmac-sha512/README.md) · [SHA3-256](kbkdf-ctr-hmac-sha3-256/README.md) | Subkeys from an established PRF key under SP 800-108. | Independent blocks. The protocol supplies the full fixed-information framing. |
+| One-Step hash · [SHA-256](onestep-sha256/README.md) · [SHA-384](onestep-sha384/README.md) · [SHA-512](onestep-sha512/README.md) · [SHA3-256](onestep-sha3-256/README.md) | Derive from a shared secret and FixedInfo under SP 800-56C. | One hash per block counter. Match the protocol's FixedInfo. |
+| One-Step HMAC · [SHA-256](onestep-hmac-sha256/README.md) · [SHA-384](onestep-hmac-sha384/README.md) · [SHA-512](onestep-hmac-sha512/README.md) · [SHA3-256](onestep-hmac-sha3-256/README.md) | Salted One-Step derivation after key establishment. | The salt serves as HMAC key; empty selects the hash-specific zero default. |
+| X9.63 KDF · [SHA-256](x963kdf-sha256/README.md) · [SHA-384](x963kdf-sha384/README.md) · [SHA-512](x963kdf-sha512/README.md) · [SHA3-256](x963kdf-sha3-256/README.md) | Protocols that explicitly name X9.63 and the chosen digest. | SharedInfo and counter placement must agree on both ends. |
+| TLS 1.3 HKDF-Expand-Label · [SHA-256](tls13-expand-label-sha256/README.md) · [SHA-384](tls13-expand-label-sha384/README.md) | TLS and related key schedules using the TLS label frame. | The frame binds the purpose and output length. Expansion chains up to 255 HMAC blocks. |
+| KMAC KBKDF · [128](kbkdf-kmac128/README.md) · [256](kbkdf-kmac256/README.md) | KMAC-based derivation with protocol label and context. | Fixed-length KMAC framing binds the requested output length. |
 | [Argon2id v1.3](argon2id/README.md) | Password verification or password-derived encryption keys when the format supports Argon2id. | Configurable memory, passes and lanes raise guessing cost and require a per-request resource budget. |
 | [scrypt](scrypt/README.md) | Password derivation and interoperability with existing scrypt records or encrypted containers. | Memory-hard ROMix requires workspace and uses data-dependent memory accesses. |
 | [PBKDF2-HMAC-SHA-256](pbkdf2-hmac-sha256/README.md) | Password-based formats that specify PBKDF2 with the SHA-256 PRF. | Widely deployed, with low memory requirements. Each iteration adds computation. |
@@ -18,6 +24,10 @@ limits and provider dependencies. For persisted password records, retain the
 algorithm identifier, version where applicable, salt and cost parameters.
 Define a stable byte encoding at the application boundary and apply resource
 limits before using stored or remote parameters.
+
+The key derivation portfolio provides language-specific consumption,
+proof and performance commands for the 20 counter, One-Step, X9.63,
+TLS and KMAC profiles. [Profile and SDK index](../../internal/providers/key-derivation/README.md) · [Qualification](../../../docs/plan/key-derivation-qualification.md)
 
 ## Verify the implementations
 

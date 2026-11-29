@@ -1,0 +1,26 @@
+schema_version = 1
+id = "key-derivation"
+owner = "integration"
+owned_paths = [
+    "src/internal/providers/key-derivation",
+    "src/crypto/kdf/kbkdf-ctr-hmac-sha256",
+    "src/crypto/kdf/kbkdf-ctr-hmac-sha384",
+    "src/crypto/kdf/kbkdf-ctr-hmac-sha512",
+    "src/crypto/kdf/kbkdf-ctr-hmac-sha3-256",
+    "src/crypto/kdf/onestep-sha256",
+    "src/crypto/kdf/onestep-sha384",
+    "src/crypto/kdf/onestep-sha512",
+    "src/crypto/kdf/onestep-sha3-256",
+    "src/crypto/kdf/onestep-hmac-sha256",
+    "src/crypto/kdf/onestep-hmac-sha384",
+    "src/crypto/kdf/onestep-hmac-sha512",
+    "src/crypto/kdf/onestep-hmac-sha3-256",
+    "src/crypto/kdf/x963kdf-sha256",
+    "src/crypto/kdf/x963kdf-sha384",
+    "src/crypto/kdf/x963kdf-sha512",
+    "src/crypto/kdf/x963kdf-sha3-256",
+    "src/crypto/kdf/tls13-expand-label-sha256",
+    "src/crypto/kdf/tls13-expand-label-sha384",
+    "src/crypto/kdf/kbkdf-kmac128",
+    "src/crypto/kdf/kbkdf-kmac256",
+]

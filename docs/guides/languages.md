@@ -3,10 +3,10 @@
 [Guides](README.md) · [Algorithm families](../../src/crypto/README.md) · [Languages for documentation](../i18n/README.md)
 
 Each algorithm's implementation index links to the SDK for your language.
-The sponge portfolio includes source and consumption paths for all 11
-languages. The sections below link to provider setup and implementations of
+The sponge and key derivation portfolios include source and consumption paths
+for all 11 languages. The sections below link to provider setup and implementations of
 the original profiles and the Keccak permutation.
-[Sponge profiles](../../src/internal/providers/sponge/README.md#profiles) · [Extended profiles](../../src/internal/providers/extended/README.md#profiles) · [Additional AES AEAD](../../src/internal/providers/aes-aead/README.md#profiles) · [XChaCha](../../src/internal/providers/xchacha/README.md#profiles) · [Qualification](../plan/README.md) · [Packaged SDKs](#packaged-research-sdks)
+[Sponge profiles](../../src/internal/providers/sponge/README.md#profiles) · [Key derivation profiles](../../src/internal/providers/key-derivation/README.md#profiles) · [Extended profiles](../../src/internal/providers/extended/README.md#profiles) · [Additional AES AEAD](../../src/internal/providers/aes-aead/README.md#profiles) · [XChaCha](../../src/internal/providers/xchacha/README.md#profiles) · [Qualification](../plan/README.md) · [Packaged SDKs](#packaged-research-sdks)
 
 [C](#c) · [C++ (cpp)](#c-cpp) · [C# (csharp)](#c-csharp) · [Go](#go) · [Java](#java) · [JavaScript](#javascript) · [Kotlin](#kotlin) · [Python](#python) · [Rust](#rust) · [Swift](#swift) · [TypeScript](#typescript)
 

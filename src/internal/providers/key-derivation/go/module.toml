@@ -1,0 +1,33 @@
+schema_version = 1
+id = "key-derivation-go"
+owned_paths = [
+    "src/internal/providers/key-derivation/go",
+    "src/crypto/kdf/kbkdf-ctr-hmac-sha256/impl/go",
+    "src/crypto/kdf/kbkdf-ctr-hmac-sha384/impl/go",
+    "src/crypto/kdf/kbkdf-ctr-hmac-sha512/impl/go",
+    "src/crypto/kdf/kbkdf-ctr-hmac-sha3-256/impl/go",
+    "src/crypto/kdf/onestep-sha256/impl/go",
+    "src/crypto/kdf/onestep-sha384/impl/go",
+    "src/crypto/kdf/onestep-sha512/impl/go",
+    "src/crypto/kdf/onestep-sha3-256/impl/go",
+    "src/crypto/kdf/onestep-hmac-sha256/impl/go",
+    "src/crypto/kdf/onestep-hmac-sha384/impl/go",
+    "src/crypto/kdf/onestep-hmac-sha512/impl/go",
+    "src/crypto/kdf/onestep-hmac-sha3-256/impl/go",
+    "src/crypto/kdf/x963kdf-sha256/impl/go",
+    "src/crypto/kdf/x963kdf-sha384/impl/go",
+    "src/crypto/kdf/x963kdf-sha512/impl/go",
+    "src/crypto/kdf/x963kdf-sha3-256/impl/go",
+    "src/crypto/kdf/tls13-expand-label-sha256/impl/go",
+    "src/crypto/kdf/tls13-expand-label-sha384/impl/go",
+    "src/crypto/kdf/kbkdf-kmac128/impl/go",
+    "src/crypto/kdf/kbkdf-kmac256/impl/go",
+]
+shared_inputs = ["src/internal/providers/key-derivation/vectors.txt","src/crypto/go.mod","tools/compatibility/portfolio/go/key_derivation_test.go"]
+dependencies = [{ module = "sponge-go", type = "calls" }]
+
+[tasks.conformance]
+kind = "test"
+command = ["go","test","-C","src/crypto","-count=1","-v","../../tools/compatibility/portfolio/go/key_derivation_test.go"]
+tools = ["go"]
+timeout_seconds = 360
