@@ -1,0 +1,40 @@
+schema_version = 1
+id = "interop-kotlin"
+owner = "kotlin"
+owned_paths = [
+    "src/internal/providers/interop/kotlin",
+    "src/crypto/hash/sha1/impl/kotlin",
+    "src/crypto/hash/sm3/impl/kotlin",
+    "src/crypto/hash/ripemd160/impl/kotlin",
+    "src/crypto/hash/keccak-256/impl/kotlin",
+    "src/crypto/mac/hmac-sha1/impl/kotlin",
+    "src/crypto/mac/hmac-sm3/impl/kotlin",
+    "src/crypto/mac/hmac-ripemd160/impl/kotlin",
+    "src/crypto/mac/hmac-sha224/impl/kotlin",
+    "src/crypto/mac/hmac-sha512-224/impl/kotlin",
+    "src/crypto/mac/hmac-sha512-256/impl/kotlin",
+    "src/crypto/mac/hmac-sha3-224/impl/kotlin",
+    "src/crypto/mac/hmac-sha3-384/impl/kotlin",
+    "src/crypto/otp/hotp-sha1/impl/kotlin",
+    "src/crypto/otp/totp-sha1/impl/kotlin",
+    "src/crypto/otp/totp-sha256/impl/kotlin",
+    "src/crypto/otp/totp-sha512/impl/kotlin",
+    "src/crypto/kdf/pbkdf2-hmac-sha1/impl/kotlin",
+    "src/crypto/kdf/hkdf-sha3-256/impl/kotlin",
+    "src/crypto/kdf/hkdf-sha3-512/impl/kotlin",
+    "src/crypto/kdf/hkdf-sm3/impl/kotlin",
+]
+shared_inputs = [
+    "src/internal/providers/interop/vectors.txt",
+    "src/internal/providers/interop/java/check.py",
+    "src/internal/providers/interop/java/tests/Matrix.java",
+    "src/internal/providers/profile_sources.py",
+]
+dependencies = [{ module = "interop-java", type = "calls" }]
+
+[tasks.conformance]
+kind = "test"
+command = ["python", "-B", "src/internal/providers/interop/java/check.py", "--language", "kotlin"]
+tools = ["python", "java", "javac", "jar"]
+timeout_seconds = 240
+target = "kotlin-jvm-jdk17"

@@ -1,0 +1,33 @@
+schema_version = 1
+id = "interop-javascript"
+owned_paths = [
+    "src/internal/providers/interop/javascript",
+    "src/crypto/hash/sha1/impl/javascript",
+    "src/crypto/hash/sm3/impl/javascript",
+    "src/crypto/hash/ripemd160/impl/javascript",
+    "src/crypto/hash/keccak-256/impl/javascript",
+    "src/crypto/mac/hmac-sha1/impl/javascript",
+    "src/crypto/mac/hmac-sm3/impl/javascript",
+    "src/crypto/mac/hmac-ripemd160/impl/javascript",
+    "src/crypto/mac/hmac-sha224/impl/javascript",
+    "src/crypto/mac/hmac-sha512-224/impl/javascript",
+    "src/crypto/mac/hmac-sha512-256/impl/javascript",
+    "src/crypto/mac/hmac-sha3-224/impl/javascript",
+    "src/crypto/mac/hmac-sha3-384/impl/javascript",
+    "src/crypto/otp/hotp-sha1/impl/javascript",
+    "src/crypto/otp/totp-sha1/impl/javascript",
+    "src/crypto/otp/totp-sha256/impl/javascript",
+    "src/crypto/otp/totp-sha512/impl/javascript",
+    "src/crypto/kdf/pbkdf2-hmac-sha1/impl/javascript",
+    "src/crypto/kdf/hkdf-sha3-256/impl/javascript",
+    "src/crypto/kdf/hkdf-sha3-512/impl/javascript",
+    "src/crypto/kdf/hkdf-sm3/impl/javascript",
+]
+shared_inputs = ["src/internal/providers/interop/vectors.txt"]
+dependencies = [{ module = "keccak-p1600-javascript", type = "calls" }]
+
+[tasks.conformance]
+kind = "test"
+command = ["node", "src/internal/providers/interop/javascript/check.mjs", "src/internal/providers/interop/vectors.txt"]
+tools = ["node"]
+timeout_seconds = 120

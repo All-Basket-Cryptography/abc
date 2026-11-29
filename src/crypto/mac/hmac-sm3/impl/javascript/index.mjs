@@ -1,0 +1,7 @@
+import { run } from '../../../../../internal/providers/interop/javascript/interop.mjs';
+
+const empty = new Uint8Array();
+
+export function authenticate(key, input) {
+  return run(6, key, input, empty, 0n, 0);
+}

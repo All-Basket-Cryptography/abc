@@ -10,6 +10,8 @@ uses a password KDF. [NIST hash functions](https://csrc.nist.gov/projects/hash-f
 
 | Algorithm | Selection and API shape |
 | --- | --- |
+| [SHA-1](sha1/README.md) · [RIPEMD-160](ripemd160/README.md) | Legacy 20-byte digests for interoperability with existing formats. Select a modern digest for collision-sensitive designs. |
+| [SM3](sm3/README.md) · [Keccak-256](keccak-256/README.md) | 32-byte digests with distinct transcripts. Keccak-256 uses the legacy domain byte required by Ethereum formats. |
 | [SHA-224](sha224/README.md) · [SHA-256](sha256/README.md) · [SHA-384](sha384/README.md) · [SHA-512](sha512/README.md) | FIPS SHA-2 digests of 28, 32, 48 and 64 bytes respectively. See each profile for one-shot and streaming coverage. |
 | [SHA-512/224](sha512-224/README.md) · [SHA-512/256](sha512-256/README.md) | FIPS SHA-512/t with a variant-specific initial state and a 28- or 32-byte result. |
 | [SHA3-224](sha3-224/README.md) · [SHA3-256](sha3-256/README.md) · [SHA3-384](sha3-384/README.md) · [SHA3-512](sha3-512/README.md) | FIPS SHA-3 fixed-output sponge functions with 28-, 32-, 48- and 64-byte results. |
