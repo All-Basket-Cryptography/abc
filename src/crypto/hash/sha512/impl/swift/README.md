@@ -9,7 +9,7 @@ of a stream can be updated independently. The byte count uses two
 [FIPS 180-4 §§4–6](https://csrc.nist.gov/pubs/fips/180-4/upd1/final)
 
 ```sh
-swift test --package-path src/crypto/hash/sha512/impl/swift/AbcSha512Swift --configuration release -Xswiftc -warnings-as-errors
+swift test --package-path src/crypto/hash/sha512/impl/swift/AbcSha512Swift --configuration release
 ```
 
 The suite uses CryptoKit as an independent oracle and includes known

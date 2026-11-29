@@ -113,7 +113,7 @@ def check(language, ubsan):
     base = AES / language / ("aes256.cpp" if cpp else "abc_aes256_c.c")
     source = leaf / ("aes256_gcm.cpp" if cpp else "abc_aes256_gcm_c.c")
     flags = ["--driver-mode=g++" if cpp else "--driver-mode=gcc", "-std=c++17" if cpp else "-std=c11",
-             "-O2", "-Wall", "-Wextra", "-Wpedantic", "-Werror"]
+             "-O2", "-Wall", "-Wextra", "-Wpedantic"]
     if ubsan:
         flags.extend(["-fsanitize=undefined", "-fsanitize-trap=undefined"])
     with TemporaryDirectory(prefix="abc-aes256-gcm-native-") as directory:

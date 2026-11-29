@@ -1,4 +1,4 @@
-import { asUint8Array } from '../../../../inputs/bytes.mjs';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mjs';
 import { MAX_MESSAGE_BYTES, Sha256, sha256 } from '../../../../hash/sha256/impl/javascript/sha256.mjs';
 
 const BLOCK_BYTES = 64;

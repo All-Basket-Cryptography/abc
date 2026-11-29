@@ -32,7 +32,7 @@ ROMix uses data-dependent table reads.
 
 ```sh
 python -B src/crypto/kdf/scrypt/impl/csharp/check.py
-lean -DwarningAsError=true src/crypto/kdf/scrypt/impl/csharp/ScryptCSharpBounds.lean
+lean -E hasSorry src/crypto/kdf/scrypt/impl/csharp/ScryptCSharpBounds.lean
 ```
 
 The checker packs four managed NuGet packages and restores a separate

@@ -6,7 +6,7 @@ The per-profile entry point is [`abc_argon2id.py`](abc_argon2id.py). The Python 
 
 Derive a tag from password and salt bytes with explicit passes, lanes, output length and caller memory budget. Optional secret and associated data are byte strings. The budget charges the RFC-rounded matrix allocation plus output bytes and excludes provider overhead.
 
-Use the pinned [provider setup](../../../../providers/python/README.md), then run this command from the repository root.
+Use the pinned [provider setup](../../../../../internal/providers/python/README.md), then run this command from the repository root.
 
 ```sh
 python -B -m unittest discover -s src/crypto/kdf/argon2id/impl/python

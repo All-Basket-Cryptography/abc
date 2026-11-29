@@ -49,7 +49,7 @@ The [current task status](tasks.json) is overlaid on the archived [40-task backl
 
 ## Remaining acceptance
 
-- M0 has a passing pinned Rust-to-Lean bounded probe. M1 candidate fixtures and the same-revision planner, worker and receipt rehearsal passed on GitHub. The hosted required gate awaits an independently reviewed Git baseline. [CI baseline procedure](../architecture/ci.md#first-baseline)
+- M0 has a passing Rust-to-Lean bounded probe. M1 now uses the hosted library tests for pull requests. The original planner rehearsal is recorded in the [PR #1 qualification](pr-1-qualification.md). [Current CI](../architecture/ci.md#pull-request-checks)
 - M2 has checked Rust SHA-256, HMAC-SHA-256, HKDF-SHA-256 and SHA3-256 implementation refinements and browser WASM coverage. Independent review remains open. [Formal evidence](formal-and-fuzz.md) · [Portfolio proof scopes](../plan/portfolio-verification.md)
 - M3 through M5 have local research packages, a Rust/npm research replay path, and initial governance and upstream tooling. Production approval, broader platform evidence, previous-version compatibility, and backlog expansion remain open. The [acceptance review](acceptance.md) records each check.
 

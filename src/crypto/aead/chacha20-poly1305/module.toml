@@ -19,6 +19,6 @@ timeout_seconds = 120
 
 [tasks.aead-composition-proof]
 kind = "formal"
-command = ["lean", "-DwarningAsError=true", "src/crypto/aead/chacha20-poly1305/spec/ChaCha20Poly1305Rfc.lean"]
+command = ["lean", "-E", "hasSorry", "src/crypto/aead/chacha20-poly1305/spec/ChaCha20Poly1305Rfc.lean"]
 tools = ["lean"]
 timeout_seconds = 120

@@ -14,11 +14,12 @@
 
 ## Find the API or evidence
 
-Start with the algorithm page for its parameters, uses, and references. Follow
-`spec/` for specifications and proofs, `impl/` for implementation guides, or
-`sdk/` for release and consumption instructions where packages exist. Profiles
-that share a provider use a common implementation index, linked from each
-algorithm page. [Input contracts](inputs/README.md) · [Provider setup and profile indexes](providers/README.md)
+Start with the algorithm page for its parameters, uses, and literature. Follow
+`impl/` to the language entry points and their build and test guides. Where
+available, `spec/` contains specifications and proofs and `sdk/` contains package
+release and consumption instructions. Some entry points delegate cryptographic
+operations to a shared core or a platform provider.
+[Shared implementation details](../internal/README.md)
 
 The qualification reports record the vectors, formal claims and measurements
 for the source revisions and providers they cover. Use the integration guide
@@ -27,9 +28,9 @@ to select a profile or the reproducibility guide to rerun its evidence.
 
 ## Qualification reports
 
-| Set | Report and implementation index |
+| Set | Qualification report |
 | --- | --- |
 | Original profiles | [Language and standards matrix](../../docs/plan/multi-language-qualification.md) |
-| Extended profiles | [Qualification](../../docs/plan/extended-qualification.md) · [Language APIs](providers/extended/README.md) |
-| Additional AES authenticated encryption | [Qualification](../../docs/plan/aes-aead-qualification.md) · [Language APIs](providers/aes-aead/README.md) |
-| XChaCha profiles | [Qualification](../../docs/plan/xchacha-qualification.md) · [Language APIs](providers/xchacha/README.md) |
+| Extended profiles | [Qualification](../../docs/plan/extended-qualification.md) |
+| Additional AES authenticated encryption | [Qualification](../../docs/plan/aes-aead-qualification.md) |
+| XChaCha profiles | [Qualification](../../docs/plan/xchacha-qualification.md) |

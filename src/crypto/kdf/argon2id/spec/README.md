@@ -59,7 +59,7 @@ column. The model states the capacity and input conditions used by the Rust
 code and proves the bounds over natural numbers.
 
 ```sh
-lean -DwarningAsError=true src/crypto/kdf/argon2id/spec/Argon2idBounds.lean
+lean -E hasSorry src/crypto/kdf/argon2id/spec/Argon2idBounds.lean
 ```
 
 Rust extraction and source-to-model refinement remain open, along with

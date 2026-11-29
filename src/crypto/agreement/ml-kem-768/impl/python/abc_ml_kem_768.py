@@ -1,7 +1,7 @@
 """FIPS 203 ML-KEM-768 using 64-byte seed private keys and native OpenSSL."""
 from cryptography.hazmat.primitives.asymmetric.mlkem import MLKEM768PrivateKey, MLKEM768PublicKey
 
-from src.crypto.providers.python.bytes_input import fixed
+from src.internal.inputs.bytes_input import fixed
 
 SEED_BYTES = 64
 PUBLIC_KEY_BYTES = 1184

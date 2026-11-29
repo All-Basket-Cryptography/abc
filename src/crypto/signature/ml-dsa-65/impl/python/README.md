@@ -6,7 +6,7 @@ The per-profile entry point is [`abc_ml_dsa_65.py`](abc_ml_dsa_65.py). The Pytho
 
 Use a 32-byte seed, a 1952-byte verification key and a 3309-byte signature. The raw context is optional and admits up to 255 bytes. Signing uses the deterministic FIPS 204 mode.
 
-Use the pinned [provider setup](../../../../providers/python/README.md), then run this command from the repository root.
+Use the pinned [provider setup](../../../../../internal/providers/python/README.md), then run this command from the repository root.
 
 ```sh
 python -B -m unittest discover -s src/crypto/signature/ml-dsa-65/impl/python

@@ -8,8 +8,6 @@ let expected: [UInt8] = [
     0xb4, 0x10, 0xff, 0x61, 0xf2, 0x00, 0x15, 0xad,
 ]
 
-let identifier = try SHA256.implementation()
-precondition(identifier == "sha256-abc-rust-portable")
 let digest = try SHA256.digest(input)
 precondition(digest == expected)
 

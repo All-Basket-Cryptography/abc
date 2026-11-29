@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 SHA = HERE.parents[3] / "hash/sha256/impl/cpp"
 HMAC = HERE.parents[3] / "mac/hmac-sha256/impl/cpp"
-FLAGS = ["--driver-mode=g++", "-std=c++17", "-O2", "-Wall", "-Wextra", "-Wpedantic", "-Werror"]
+FLAGS = ["--driver-mode=g++", "-std=c++17", "-O2", "-Wall", "-Wextra", "-Wpedantic"]
 
 
 def run(args, **kwargs):

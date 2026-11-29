@@ -36,7 +36,7 @@ for (const [language, extension] of [['javascript', 'mjs'], ['typescript', 'mts'
   const entry = `src/crypto/kdf/scrypt/impl/${language}/scrypt.${extension}`;
   const paths = [entry, `src/crypto/kdf/pbkdf2-hmac-sha256/impl/${language}/pbkdf2.${extension}`,
     `src/crypto/mac/hmac-sha256/impl/${language}/hmac.${extension}`,
-    `src/crypto/hash/sha256/impl/${language}/sha256.${extension}`, `src/crypto/inputs/bytes.${extension}`];
+    `src/crypto/hash/sha256/impl/${language}/sha256.${extension}`, `src/internal/inputs/bytes.${extension}`];
   for (const [index, root] of roots.entries()) {
     for (const path of paths) sources[index][path] = digest(resolve(root, path));
   }

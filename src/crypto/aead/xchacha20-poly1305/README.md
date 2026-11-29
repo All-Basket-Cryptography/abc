@@ -1,6 +1,6 @@
 # XChaCha20-Poly1305
 
-[Authenticated encryption](../README.md) · [Language implementations](../../providers/xchacha/README.md)
+[Authenticated encryption](../README.md) · [Language implementations](impl/README.md)
 
 XChaCha20-Poly1305 derives a subkey with HChaCha20 using a 32-byte key and the first 16 bytes of a 24-byte nonce. It uses the subkey and `00000000 || nonce[16:24]` with the ChaCha20-Poly1305 construction in RFC 8439. ChaCha20 block 0 supplies the Poly1305 one-time key and payload encryption starts at block 1. The authenticator binds the exact associated data (AAD) and ciphertext. AAD remains visible. [XChaCha Internet-Draft §2](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha-03#section-2) · [RFC 8439 §2.6](https://www.rfc-editor.org/rfc/rfc8439.html#section-2.6) · [RFC 8439 §2.8](https://www.rfc-editor.org/rfc/rfc8439.html#section-2.8)
 
@@ -19,4 +19,4 @@ Nonce storage, protocol identification, framing, replay protection, and key rota
 
 ## Evidence and literature
 
-Scott Arciszewski’s archived and expired IRTF Internet-Draft defines the extended-nonce construction and publishes a known answer in Appendix A.3.1. ABC replays 88 AEAD cases, including that known answer, empty plaintext, truncated packets, and changes to the tag, AAD, nonce and ciphertext. The qualification report records implementation lineage in 11 languages and the scope of the Lean construction model. [XChaCha Internet-Draft](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha-03) · [Shared fixture](../../providers/xchacha/vectors.txt) · [Qualification report](../../../../docs/plan/xchacha-qualification.md) · [Registry record](../../../../registry/records/construction/xchacha20-poly1305.json)
+Scott Arciszewski’s archived and expired IRTF Internet-Draft defines the extended-nonce construction and publishes a known answer in Appendix A.3.1. ABC replays 88 AEAD cases, including that known answer, empty plaintext, truncated packets, and changes to the tag, AAD, nonce and ciphertext. The qualification report records implementation lineage in 11 languages and the scope of the Lean construction model. [XChaCha Internet-Draft](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha-03) · [Shared fixture](../../../internal/providers/xchacha/vectors.txt) · [Qualification report](../../../../docs/plan/xchacha-qualification.md) · [Registry record](../../../../registry/records/construction/xchacha20-poly1305.json)

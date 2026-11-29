@@ -14,6 +14,6 @@ timeout_seconds = 240
 
 [tasks.workspace-model]
 kind = "formal"
-command = ["lean", "-DwarningAsError=true", "src/crypto/kdf/scrypt/impl/csharp/ScryptCSharpBounds.lean"]
+command = ["lean", "-E", "hasSorry", "src/crypto/kdf/scrypt/impl/csharp/ScryptCSharpBounds.lean"]
 tools = ["lean"]
 timeout_seconds = 60

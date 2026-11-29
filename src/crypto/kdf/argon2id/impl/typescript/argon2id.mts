@@ -1,5 +1,5 @@
-import { asUint8Array } from '../../../../inputs/bytes.mts';
-import { nativeArgon2id } from '../../../../providers/ecmascript/node-crypto.mjs';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mts';
+import { nativeArgon2id } from '../../../../../internal/providers/ecmascript/node-crypto.mjs';
 
 export interface Argon2idOptions {
   memoryKiB: number;

@@ -191,12 +191,12 @@ def main():
         source = str(HERE / "abc_sha512_c.c")
         sanitizers = ["-fsanitize=undefined", "-fno-sanitize-recover=undefined"] if args.ubsan else []
         if sys.platform == "win32":
-            flags = ["--driver-mode=cl", "/std:c17", "/MD", "/O2", "/W4", "/WX", "/LD",
+            flags = ["--driver-mode=cl", "/std:c17", "/MD", "/O2", "/W4", "/LD",
                      "/DABC_SHA512_C_SHARED", "/DABC_SHA512_C_BUILD"]
             flags.extend("/clang:" + flag for flag in sanitizers)
             build = ["clang", *flags, source, "/Fo:" + str(library.with_suffix(".obj")), "/Fe:" + str(library)]
         else:
-            flags = ["-std=c11", "-O2", "-Wall", "-Wextra", "-Wpedantic", "-Werror",
+            flags = ["-std=c11", "-O2", "-Wall", "-Wextra", "-Wpedantic",
                      "-fvisibility=hidden", "-fPIC", *sanitizers]
             link = "-dynamiclib" if sys.platform == "darwin" else "-shared"
             build = ["clang", *flags, link, source, "-o", str(library)]

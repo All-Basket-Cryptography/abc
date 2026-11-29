@@ -12,7 +12,7 @@ Use Xcode 16.4 with Apple Swift 6.1.2 on macOS 15.
 ```sh
 DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer swift test \
   --package-path src/crypto/kdf/hkdf-sha256/impl/swift/AbcHkdfSha256Swift \
-  --scratch-path .abc/swift-hkdf-tests --configuration release -Xswiftc -warnings-as-errors
+  --scratch-path .abc/swift-hkdf-tests --configuration release
 ```
 
 The test target checks RFC vectors, empty output, rejection and comparisons

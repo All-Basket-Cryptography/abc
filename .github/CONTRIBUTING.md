@@ -14,11 +14,11 @@ Contributions can improve an implementation, formal model, independent reference
 
 ## Check your changes
 
-Run the registry validator and preview the work selected by the planner from the repository root. On Windows, load the [ABC environment](../tools/build/README.md#windows-local-storage) first.
+Run the tests for the affected implementation from the repository root. On Windows, load the [ABC environment](../tools/build/README.md#windows-local-storage) first. Use the [CI guide](../docs/architecture/ci.md) to find other language and proof checks.
 
 ```sh
-python -m tools.abc_cli registry validate --strict
-python -m tools.abc_cli plan --head WORKTREE --output .abc/contribution-plan.json
+cargo +1.92.0 test --locked --manifest-path tools/build/rust/Cargo.toml --workspace
+python -B -m unittest discover -s src/crypto/hash/sha256/impl/python -p test_sha256.py
 ```
 
 First-party contributions use [Apache-2.0](../LICENSE). Submit material you have authority to contribute. Retain applicable third-party notices and provide provenance for externally sourced content.

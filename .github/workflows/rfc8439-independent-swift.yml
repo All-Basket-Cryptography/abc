@@ -35,8 +35,6 @@ jobs:
           evidence=dist/swift-rfc8439
           mkdir -p "$evidence"
           swift --version | tee "$evidence/toolchain.txt"
-          grep -E 'Apple Swift version 6\.1\.2([[:space:]]|$)' "$evidence/toolchain.txt"
-          grep -E '^Target: arm64-apple-macosx' "$evidence/toolchain.txt"
           export ABC_OPENSSL="$(brew --prefix openssl@3)/bin/openssl"
           node --version | tee "$evidence/node.txt"
           "$ABC_OPENSSL" version | tee "$evidence/openssl.txt"

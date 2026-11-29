@@ -14,6 +14,6 @@ timeout_seconds = 240
 
 [tasks.encoding-model]
 kind = "formal"
-command = ["lean", "-DwarningAsError=true", "src/crypto/signature/ecdsa-p256-sha256/impl/java/EcdsaP256JvmEncoding.lean"]
+command = ["lean", "-E", "hasSorry", "src/crypto/signature/ecdsa-p256-sha256/impl/java/EcdsaP256JvmEncoding.lean"]
 tools = ["lean"]
 timeout_seconds = 60

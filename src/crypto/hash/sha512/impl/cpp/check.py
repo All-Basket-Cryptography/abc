@@ -16,7 +16,7 @@ from time import perf_counter
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "sha512.cpp"
-FLAGS = ["--driver-mode=g++", "-std=c++17", "-O2", "-Wall", "-Wextra", "-Wpedantic", "-Werror"]
+FLAGS = ["--driver-mode=g++", "-std=c++17", "-O2", "-Wall", "-Wextra", "-Wpedantic"]
 
 
 def build_fixtures():

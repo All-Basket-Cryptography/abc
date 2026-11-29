@@ -2,13 +2,13 @@
 
 [Guides](README.md) · [Algorithm families](../../src/crypto/README.md) · [Languages for documentation](../i18n/README.md)
 
-Choose one of the 11 programming languages to find API, build, and test instructions. Each language section links the original 20 profiles, the auxiliary Keccak permutation, and the three additional groups for that language. The qualification reports distinguish portable cores, runtime providers, and bindings and identify the proof and test scope for each. [Qualification index](../plan/README.md) · [Packaged SDKs](#packaged-research-sdks)
+Each algorithm's implementation index links to the SDK for your language. Start with the [extended profiles](../../src/internal/providers/extended/README.md#profiles), the [additional AES AEAD profiles](../../src/internal/providers/aes-aead/README.md#profiles), or the [XChaCha profiles](../../src/internal/providers/xchacha/README.md#profiles). The language sections below link to provider setup and to individual implementations of the original 20 profiles and the Keccak permutation. [Qualification index](../plan/README.md) · [Packaged SDKs](#packaged-research-sdks)
 
 [C](#c) · [C++ (cpp)](#c-cpp) · [C# (csharp)](#c-csharp) · [Go](#go) · [Java](#java) · [JavaScript](#javascript) · [Kotlin](#kotlin) · [Python](#python) · [Rust](#rust) · [Swift](#swift) · [TypeScript](#typescript)
 
 ## C
 
-Browse [extended profiles](../../src/crypto/providers/extended/c/README.md) · [AES AEAD](../../src/crypto/providers/aes-aead/c/README.md) · [XChaCha](../../src/crypto/providers/xchacha/c/README.md)
+Build and test [extended profiles](../../src/internal/providers/extended/c/README.md) · [AES AEAD](../../src/internal/providers/aes-aead/c/README.md) · [XChaCha](../../src/internal/providers/xchacha/c/README.md)
 
 Use the documented C compiler and ABI. Provider-backed variants may need headers and a native library.
 
@@ -22,7 +22,7 @@ Use the documented C compiler and ABI. Provider-backed variants may need headers
 
 ## C++ (cpp)
 
-Browse [extended profiles](../../src/crypto/providers/extended/cpp/README.md) · [AES AEAD](../../src/crypto/providers/aes-aead/cpp/README.md) · [XChaCha](../../src/crypto/providers/xchacha/cpp/README.md)
+Build and test [extended profiles](../../src/internal/providers/extended/cpp/README.md) · [AES AEAD](../../src/internal/providers/aes-aead/cpp/README.md) · [XChaCha](../../src/internal/providers/xchacha/cpp/README.md)
 
 Use the leaf's C++ standard and linker. Some leaves use separately pinned native providers.
 
@@ -36,7 +36,7 @@ Use the leaf's C++ standard and linker. Some leaves use separately pinned native
 
 ## C# (csharp)
 
-Browse [extended profiles](../../src/crypto/providers/extended/csharp/README.md) · [AES AEAD](../../src/crypto/providers/aes-aead/csharp/README.md) · [XChaCha](../../src/crypto/providers/xchacha/csharp/README.md)
+Build and test [extended profiles](../../src/internal/providers/extended/csharp/README.md) · [AES AEAD](../../src/internal/providers/aes-aead/csharp/README.md) · [XChaCha](../../src/internal/providers/xchacha/csharp/README.md)
 
 Use the pinned .NET SDK and provider packages where specified. Check the supported target and runtime.
 
@@ -50,9 +50,13 @@ Use the pinned .NET SDK and provider packages where specified. Check the support
 
 ## Go
 
-Browse [extended profiles](../../src/crypto/providers/extended/go/README.md) · [AES AEAD](../../src/crypto/providers/aes-aead/go/README.md) · [XChaCha](../../src/crypto/providers/xchacha/go/README.md)
+Build and test [extended profiles](../../src/internal/providers/extended/go/README.md) · [AES AEAD](../../src/internal/providers/aes-aead/go/README.md) · [XChaCha](../../src/internal/providers/xchacha/go/README.md)
 
 Use the Go version and module workflow recorded by the leaf. A provider may require an isolated module or cache.
+
+To import the 26 algorithm packages from an existing Go module outside the
+checkout, run `go work init . /path/to/abc/src/crypto` from your module
+directory, then use the import path shown in the algorithm's Go guide.
 
 - Authenticated encryption — [AES-256-GCM](../../src/crypto/aead/aes256-gcm/impl/go/README.md), [ChaCha20-Poly1305](../../src/crypto/aead/chacha20-poly1305/impl/go/README.md)
 - Key agreement — [ML-KEM-768](../../src/crypto/agreement/ml-kem-768/impl/go/README.md), [X25519](../../src/crypto/agreement/x25519/impl/go/README.md)
@@ -64,7 +68,7 @@ Use the Go version and module workflow recorded by the leaf. A provider may requ
 
 ## Java
 
-Browse [extended profiles](../../src/crypto/providers/extended/java/README.md) · [AES AEAD](../../src/crypto/providers/aes-aead/java/README.md) · [XChaCha](../../src/crypto/providers/xchacha/java/README.md)
+Build and test [extended profiles](../../src/internal/providers/extended/java/README.md) · [AES AEAD](../../src/internal/providers/aes-aead/java/README.md) · [XChaCha](../../src/internal/providers/xchacha/java/README.md)
 
 Use the JDK and build command named by the leaf. Different JVM providers can have different platform requirements.
 
@@ -78,7 +82,7 @@ Use the JDK and build command named by the leaf. Different JVM providers can hav
 
 ## JavaScript
 
-Browse [extended profiles](../../src/crypto/providers/extended/javascript/README.md) · [AES AEAD](../../src/crypto/providers/aes-aead/javascript/README.md) · [XChaCha](../../src/crypto/providers/xchacha/javascript/README.md)
+Build and test [extended profiles](../../src/internal/providers/extended/javascript/README.md) · [AES AEAD](../../src/internal/providers/aes-aead/javascript/README.md) · [XChaCha](../../src/internal/providers/xchacha/javascript/README.md)
 
 Use the documented Node version for conformance. Browser-capable portable paths and Node-native paths have separate support.
 
@@ -92,7 +96,7 @@ Use the documented Node version for conformance. Browser-capable portable paths 
 
 ## Kotlin
 
-Browse [extended profiles](../../src/crypto/providers/extended/kotlin/README.md) · [AES AEAD](../../src/crypto/providers/aes-aead/kotlin/README.md) · [XChaCha](../../src/crypto/providers/xchacha/kotlin/README.md)
+Build and test [extended profiles](../../src/internal/providers/extended/kotlin/README.md) · [AES AEAD](../../src/internal/providers/aes-aead/kotlin/README.md) · [XChaCha](../../src/internal/providers/xchacha/kotlin/README.md)
 
 Use the Kotlin compiler, JDK and provider versions recorded by the leaf. Android package support has separate evidence.
 
@@ -106,7 +110,7 @@ Use the Kotlin compiler, JDK and provider versions recorded by the leaf. Android
 
 ## Python
 
-Browse [extended profiles](../../src/crypto/providers/extended/python/README.md) · [AES AEAD](../../src/crypto/providers/aes-aead/python/README.md) · [XChaCha](../../src/crypto/providers/xchacha/python/README.md)
+Build and test [extended profiles](../../src/internal/providers/extended/python/README.md) · [AES AEAD](../../src/internal/providers/aes-aead/python/README.md) · [XChaCha](../../src/internal/providers/xchacha/python/README.md)
 
 Use the interpreter and locked providers named by the leaf. Language source and the PyO3 package are different integration routes.
 
@@ -120,7 +124,7 @@ Use the interpreter and locked providers named by the leaf. Language source and 
 
 ## Rust
 
-Browse [extended profiles](../../src/crypto/providers/extended/rust/README.md) · [AES AEAD](../../src/crypto/providers/aes-aead/rust/README.md) · [XChaCha](../../src/crypto/providers/xchacha/rust/README.md)
+Build and test [extended profiles](../../src/internal/providers/extended/rust/README.md) · [AES AEAD](../../src/internal/providers/aes-aead/rust/README.md) · [XChaCha](../../src/internal/providers/xchacha/rust/README.md)
 
 Start with Rust 1.92.0 and the shared workspace where applicable. Standalone provider and formal extraction toolchains have their own pins.
 
@@ -134,7 +138,7 @@ Start with Rust 1.92.0 and the shared workspace where applicable. Standalone pro
 
 ## Swift
 
-Browse [extended profiles](../../src/crypto/providers/extended/swift/README.md) · [AES AEAD](../../src/crypto/providers/aes-aead/swift/README.md) · [XChaCha](../../src/crypto/providers/xchacha/swift/README.md)
+Build and test [extended profiles](../../src/internal/providers/extended/swift/README.md) · [AES AEAD](../../src/internal/providers/aes-aead/swift/README.md) · [XChaCha](../../src/internal/providers/xchacha/swift/README.md)
 
 Use the Swift and native-provider versions recorded by the leaf. Hosted portfolio evidence uses macOS arm64.
 
@@ -148,7 +152,7 @@ Use the Swift and native-provider versions recorded by the leaf. Hosted portfoli
 
 ## TypeScript
 
-Browse [extended profiles](../../src/crypto/providers/extended/typescript/README.md) · [AES AEAD](../../src/crypto/providers/aes-aead/typescript/README.md) · [XChaCha](../../src/crypto/providers/xchacha/typescript/README.md)
+Build and test [extended profiles](../../src/internal/providers/extended/typescript/README.md) · [AES AEAD](../../src/internal/providers/aes-aead/typescript/README.md) · [XChaCha](../../src/internal/providers/xchacha/typescript/README.md)
 
 Use the TypeScript compiler and Node runtime named by the leaf. Check whether the supported entry targets a browser or Node.
 

@@ -11,7 +11,7 @@
       "path": "src/crypto/mac/poly1305/impl/typescript/README.md"
     },
     {
-      "path": "src/crypto/inputs/bytes.mts"
+      "path": "src/internal/inputs/bytes.mts"
     }
   ],
   "owner": {

@@ -1,0 +1,32 @@
+schema_version = 1
+id = "extended-typescript"
+owned_paths = [
+    "src/internal/providers/extended/typescript",
+    "src/crypto/hash/sha224/impl/typescript",
+    "src/crypto/hash/sha384/impl/typescript",
+    "src/crypto/hash/sha512-224/impl/typescript",
+    "src/crypto/hash/sha512-256/impl/typescript",
+    "src/crypto/hash/sha3-224/impl/typescript",
+    "src/crypto/hash/sha3-384/impl/typescript",
+    "src/crypto/hash/sha3-512/impl/typescript",
+    "src/crypto/hash/shake128/impl/typescript",
+    "src/crypto/hash/blake2s/impl/typescript",
+    "src/crypto/mac/hmac-sha384/impl/typescript",
+    "src/crypto/mac/hmac-sha512/impl/typescript",
+    "src/crypto/mac/hmac-sha3-256/impl/typescript",
+    "src/crypto/mac/hmac-sha3-512/impl/typescript",
+    "src/crypto/kdf/hkdf-sha384/impl/typescript",
+    "src/crypto/kdf/hkdf-sha512/impl/typescript",
+    "src/crypto/kdf/pbkdf2-hmac-sha384/impl/typescript",
+    "src/crypto/kdf/pbkdf2-hmac-sha512/impl/typescript",
+    "src/crypto/cipher/aes128/impl/typescript",
+    "src/crypto/cipher/aes192/impl/typescript",
+    "src/crypto/aead/aes128-gcm/impl/typescript",
+]
+shared_inputs = ["src/internal/providers/extended/vectors.txt","src/internal/providers/extended/check-ecmascript.mjs","src/internal/inputs/bytes.mts"]
+
+[tasks.conformance]
+kind = "test"
+command = ["node","src/internal/providers/extended/check-ecmascript.mjs","typescript","src/internal/providers/extended/vectors.txt"]
+tools = ["node"]
+timeout_seconds = 120

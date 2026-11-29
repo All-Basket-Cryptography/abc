@@ -1,0 +1,32 @@
+schema_version = 1
+id = "extended-c"
+owned_paths = [
+    "src/internal/providers/extended/c",
+    "src/crypto/hash/sha224/impl/c",
+    "src/crypto/hash/sha384/impl/c",
+    "src/crypto/hash/sha512-224/impl/c",
+    "src/crypto/hash/sha512-256/impl/c",
+    "src/crypto/hash/sha3-224/impl/c",
+    "src/crypto/hash/sha3-384/impl/c",
+    "src/crypto/hash/sha3-512/impl/c",
+    "src/crypto/hash/shake128/impl/c",
+    "src/crypto/hash/blake2s/impl/c",
+    "src/crypto/mac/hmac-sha384/impl/c",
+    "src/crypto/mac/hmac-sha512/impl/c",
+    "src/crypto/mac/hmac-sha3-256/impl/c",
+    "src/crypto/mac/hmac-sha3-512/impl/c",
+    "src/crypto/kdf/hkdf-sha384/impl/c",
+    "src/crypto/kdf/hkdf-sha512/impl/c",
+    "src/crypto/kdf/pbkdf2-hmac-sha384/impl/c",
+    "src/crypto/kdf/pbkdf2-hmac-sha512/impl/c",
+    "src/crypto/cipher/aes128/impl/c",
+    "src/crypto/cipher/aes192/impl/c",
+    "src/crypto/aead/aes128-gcm/impl/c",
+]
+shared_inputs = ["src/internal/providers/extended/vectors.txt","src/crypto/kdf/argon2id/impl/c/openssl_support.py"]
+
+[tasks.conformance]
+kind = "test"
+command = ["python","-B","src/internal/providers/extended/c/check.py","--language","c"]
+tools = ["python","clang"]
+timeout_seconds = 240

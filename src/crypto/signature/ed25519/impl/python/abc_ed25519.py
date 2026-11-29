@@ -2,7 +2,7 @@
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
-from src.crypto.providers.python.bytes_input import fixed, snapshot, view
+from src.internal.inputs.bytes_input import fixed, snapshot, view
 
 _P = (1 << 255) - 19
 _ORDER = (1 << 252) + 27742317777372353535851937790883648493

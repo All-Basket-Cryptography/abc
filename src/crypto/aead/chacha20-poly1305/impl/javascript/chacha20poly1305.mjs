@@ -1,5 +1,5 @@
 import { applyKeystream, block } from '../../../../cipher/chacha20/impl/javascript/chacha20.mjs';
-import { asUint8Array } from '../../../../inputs/bytes.mjs';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mjs';
 import { Poly1305 } from '../../../../mac/poly1305/impl/javascript/poly1305.mjs';
 
 const MAX_PAYLOAD = 0xffffffff * 64;

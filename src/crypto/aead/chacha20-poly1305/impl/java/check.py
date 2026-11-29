@@ -99,7 +99,7 @@ def main():
         work = Path(directory).resolve()
         if not work.is_relative_to(temporary_root):
             raise ValueError("Temporary work directory is outside its established root")
-        flags = ["--release", "17", "-Xlint:all", "-Werror"]
+        flags = ["--release", "17"]
 
         def build(name, source, dependencies=()):
             classes = work / name

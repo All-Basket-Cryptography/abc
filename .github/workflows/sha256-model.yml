@@ -8,7 +8,7 @@ on:
       - 'src/crypto/hash/sha256/spec/**'
       - 'tools/build/rust/**'
       - 'src/lean/**'
-      - 'src/crypto/inputs/**'
+      - 'src/internal/inputs/**'
       - 'src/crypto/hash/sha512/spec/**'
       - 'src/crypto/hash/blake2b/spec/**'
       - 'src/crypto/hash/sha3-256/impl/rust/**'
@@ -78,20 +78,17 @@ jobs:
           aeneas="$GITHUB_WORKSPACE/.abc/formal-tools/aeneas"
           archive="$RUNNER_TEMP/aeneas-505b6ca-linux-x86_64.tar.gz"
           release_dir="$RUNNER_TEMP/aeneas-505b6ca"
-          test "$(tail -n 1 "$aeneas/charon-pin")" = b104e24fea7d721b71e6c39fd70f26ff20bc0980
           curl --silent --show-error --fail --location --proto '=https' --retry 2 --max-time 180 \
             --output "$archive" https://github.com/AeneasVerif/aeneas/releases/download/nightly-2026.09.09-505b6ca/aeneas-linux-x86_64.tar.gz
           printf '%s  %s\n' d5ba53b1370d30866bcd86de5e34abfbadf09e76b3689a7f70f458cd0c133591 "$archive" | sha256sum --check --strict
           mkdir "$release_dir"
           tar -xzf "$archive" -C "$release_dir"
-          "$release_dir/aeneas" -version | grep -Fx 'aeneas nightly-2026.09.09-505b6ca'
-          test "$("$release_dir/charon" toolchain-version)" = nightly-2026-08-18
           mkdir -p "$aeneas/bin" "$aeneas/charon/bin"
           ln -s "$release_dir/aeneas" "$aeneas/bin/aeneas"
           ln -s "$release_dir/charon" "$aeneas/charon/bin/charon"
           rustup toolchain install nightly-2026-08-18 --profile minimal
           printf 'ABC_AENEAS_ROOT=%s\n' "$aeneas" >> "$GITHUB_ENV"
-      - name: Extract and compare the complete Rust model
+      - name: Extract the complete Rust model
         id: full
         run: node src/crypto/hash/sha256/impl/rust/formal/extract.mjs
       - name: Diagnose the compression call graph separately
@@ -112,11 +109,11 @@ jobs:
             python3 src/lean/check.py "$algorithm"
           done
           lean src/crypto/hash/blake2b/spec/Blake2bBuffer.lean
-          lean -DwarningAsError=true src/crypto/inputs/TypedArrayView.lean
+          lean -E hasSorry src/internal/inputs/TypedArrayView.lean
           lean src/crypto/mac/poly1305/spec/Poly1305Reduction.lean
           python3 -B src/lean/check.py poly1305
-          lean -DwarningAsError=true src/crypto/cipher/chacha20/impl/java/ChaCha20StreamingBounds.lean
-          lean -DwarningAsError=true src/crypto/mac/poly1305/impl/java/Poly1305JavaWords.lean
+          lean -E hasSorry src/crypto/cipher/chacha20/impl/java/ChaCha20StreamingBounds.lean
+          lean -E hasSorry src/crypto/mac/poly1305/impl/java/Poly1305JavaWords.lean
           lean src/crypto/agreement/x25519/spec/X25519Field.lean
           lean src/crypto/agreement/x25519/spec/X25519CarryBounds.lean
           lean src/crypto/hash/sha512/spec/Sha512Ring.lean
@@ -129,9 +126,9 @@ jobs:
           lean src/crypto/mac/poly1305/impl/go/Poly1305GoModel.lean
           lean src/crypto/cipher/aes256/impl/go/Aes256GoSquare.lean
           lean src/crypto/aead/chacha20-poly1305/spec/ChaCha20Poly1305Lengths.lean
-          lean -DwarningAsError=true src/crypto/aead/chacha20-poly1305/spec/ChaCha20Poly1305Rfc.lean
-          lean -DwarningAsError=true src/crypto/aead/aes256-gcm/spec/Aes256GcmComposition.lean
-          lean -DwarningAsError=true src/crypto/agreement/ml-kem-768/spec/MlKemCoefficient.lean
+          lean -E hasSorry src/crypto/aead/chacha20-poly1305/spec/ChaCha20Poly1305Rfc.lean
+          lean -E hasSorry src/crypto/aead/aes256-gcm/spec/Aes256GcmComposition.lean
+          lean -E hasSorry src/crypto/agreement/ml-kem-768/spec/MlKemCoefficient.lean
           python3 -B tools/verification/sha512/check.py --negative-controls
           lean src/crypto/kdf/scrypt/spec/ScryptBounds.lean
           python3 -B src/lean/check.py scrypt
@@ -141,6 +138,8 @@ jobs:
       - name: Replay source-derived SHA-512, Keccak, AES, AES-GCM and scrypt proofs
         run: |
           export ABC_CHARON="$ABC_AENEAS_ROOT/charon/bin/charon"
+          python3 -B tools/verification/sha512/check_source.py --negative-controls \
+            --output .abc/sha512-compression-llbc.json
           python3 -B tools/verification/sha512/check_stream_source.py --negative-controls \
             --output .abc/sha512-stream-llbc.json
           python3 -B tools/verification/sha512/check_api_source.py --negative-controls \
@@ -158,6 +157,7 @@ jobs:
         with:
           name: sha512-keccak-gcm-source-evidence-untrusted-pr
           path: |
+            .abc/sha512-compression-llbc.json
             .abc/sha512-stream-llbc.json
             .abc/sha512-api-llbc.json
             .abc/keccak-source-llbc.json

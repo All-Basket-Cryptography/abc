@@ -6,7 +6,7 @@ The per-profile entry point is [`x25519.mts`](x25519.mts). The adapter delegates
 
 Derive a public key or shared secret from 32-byte inputs. The peer coordinate is masked and reduced modulo 2²⁵⁵−19. Low-order input yields a failed exchange. Bind the key exchange to the calling protocol.
 
-Use the pinned [provider setup](../../../../providers/ecmascript/README.md), then run this command from the repository root.
+Use the pinned [provider setup](../../../../../internal/providers/ecmascript/README.md), then run this command from the repository root.
 
 ```sh
 node --test src/crypto/agreement/x25519/impl/typescript/x25519.test.mts

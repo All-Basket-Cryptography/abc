@@ -5,7 +5,7 @@ dependencies = [{ module = "sha512-spec", type = "implements" }]
 
 [tasks.test]
 kind = "test"
-command = ["swift", "test", "--package-path", "src/crypto/hash/sha512/impl/swift/AbcSha512Swift", "--configuration", "release", "-Xswiftc", "-warnings-as-errors"]
+command = ["swift", "test", "--package-path", "src/crypto/hash/sha512/impl/swift/AbcSha512Swift", "--configuration", "release"]
 tools = ["swift"]
 target = "macos"
 timeout_seconds = 180

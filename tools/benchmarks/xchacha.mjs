@@ -6,11 +6,11 @@ import os from 'node:os';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
 
-import * as javascript from '../../src/crypto/providers/xchacha/javascript/core.mjs';
-import * as typescript from '../../src/crypto/providers/xchacha/typescript/core.mts';
+import * as javascript from '../../src/internal/providers/xchacha/javascript/core.mjs';
+import * as typescript from '../../src/internal/providers/xchacha/typescript/core.mts';
 
 const root = new URL('../../', import.meta.url);
-const source = 'src/crypto/providers/xchacha';
+const source = 'src/internal/providers/xchacha';
 const path = (relative) => fileURLToPath(new URL(relative, root));
 const fixture = `${source}/vectors.txt`;
 const checker = `${source}/check-ecmascript.mjs`;
@@ -64,7 +64,7 @@ for (const size of [64, 1024, 65536, 1048576]) {
 }
 
 const tracked = [fixture, checker, `${source}/javascript/core.mjs`, `${source}/typescript/core.mts`,
-  'src/crypto/inputs/bytes.mjs', 'src/crypto/inputs/bytes.mts', 'tools/benchmarks/xchacha.mjs'];
+  'src/internal/inputs/bytes.mjs', 'src/internal/inputs/bytes.mts', 'tools/benchmarks/xchacha.mjs'];
 const sourceDigests = Object.fromEntries(tracked.map((name) => [name,
   createHash('sha256').update(readFileSync(path(name))).digest('hex')]));
 console.log(JSON.stringify({

@@ -1,0 +1,14 @@
+schema_version = 1
+id = "xchacha-typescript"
+owned_paths = [
+    "src/internal/providers/xchacha/typescript",
+    "src/crypto/cipher/xchacha20/impl/typescript",
+    "src/crypto/aead/xchacha20-poly1305/impl/typescript",
+]
+shared_inputs = ["src/internal/providers/xchacha/vectors.txt","src/internal/providers/xchacha/check-ecmascript.mjs","src/internal/inputs/bytes.mts"]
+
+[tasks.conformance]
+kind = "test"
+command = ["node","src/internal/providers/xchacha/check-ecmascript.mjs","typescript","src/internal/providers/xchacha/vectors.txt"]
+tools = ["node"]
+timeout_seconds = 360

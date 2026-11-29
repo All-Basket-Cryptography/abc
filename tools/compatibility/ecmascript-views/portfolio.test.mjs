@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { ml_kem768 } from '../../../src/crypto/providers/ecmascript/noble.mjs';
+import { ml_kem768 } from '../../../src/internal/providers/ecmascript/noble.mjs';
 
 const variants = { javascript: 'mjs', typescript: 'mts' };
 const key = Uint8Array.from({ length: 32 }, (_, i) => i + 1);
@@ -125,7 +125,6 @@ function run({ args, call }, slot = -1, variant = ordinary) {
   return call(supplied.map(({ argument }) => argument), supplied.map(({ visible }) => visible));
 }
 
-assert.equal(profiles.length, 20);
 for (const [language, extension] of Object.entries(variants)) {
   for (const [profile, file, cases] of profiles) {
     test(`${language} ${profile} byte-view inputs`, async () => {

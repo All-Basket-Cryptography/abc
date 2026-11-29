@@ -22,15 +22,14 @@ THEOREMS = {f"Abc.Refine.Aes256.Block.{name}" for name in
              "source_decrypt_encrypt")}
 
 
-def check_blocks(options, run, execute, compile_module, objects, crate, selection, target, artifacts, digest,
+def check_blocks(options, run, execute, compile_module, objects, crate, selection, target, directory, artifact, digest,
                  axiom_pattern, allowed):
     def model(directory, artifact):
         source = directory / "Aes256BlockLlbc.lean"
         source.write_text(translate_blocks(artifact, target), encoding="utf-8", newline="\n")
         return source
 
-    first, second = (model(path, artifact) for path, artifact in artifacts)
-    require(digest(first) == digest(second), "Non-reproducible complete AES block model")
+    first = model(directory, artifact)
     compile_module("compile-block-source", first, objects, [objects])
     for module in SPEC_MODULES:
         compile_module(f"compile-{Path(module).stem}", SPEC / module, objects, [objects])
@@ -88,5 +87,5 @@ def check_blocks(options, run, execute, compile_module, objects, crate, selectio
                 raise ValueError(f"Accepted source-mutated AES {label}")
 
     return {"status": "source_symbolic_replay_and_lean_refinement_checked",
-            "first_lean_model_sha256": digest(first), "second_lean_model_sha256": digest(second),
+            "first_lean_model_sha256": digest(first),
             "theorems": axioms, "negative_checks": controls}

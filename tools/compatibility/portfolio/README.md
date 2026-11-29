@@ -13,7 +13,7 @@ Select the portfolio that contains the profiles you want to verify. Each guide l
 
 ## Original portfolio
 
-The original inventory covers 20 profiles across 11 languages. The runner uses the module graph to find the declared non-Rust test commands and runs the Rust crates in release mode. It records source and build digests per profile and language before and after each check, each command's exit status, and the SHA-256 of its log. Missing executables, timeouts, and changed inputs fail the affected check.
+The original inventory covers 20 profiles across 11 languages. The runner uses the module graph to find the declared non-Rust test commands and runs the Rust crates in release mode. Test commands determine pass or fail through their exit status. Missing executables and timeouts fail the affected check. Source and log digests are recorded for optional evidence review.
 
 Run the module from the repository root with Python 3.11 or later. Select
 lanes whose native compilers and locked providers are available on the
@@ -30,7 +30,7 @@ python -B -m tools.compatibility.portfolio.replay --verify .abc/portfolio-local
 python -B -m tools.compatibility.portfolio.replay --languages swift --output .abc/portfolio-swift
 ```
 
-Keep the `result.json` and command logs together. Verification checks the
+Keep the `result.json` and command logs together. The optional `--verify` mode checks the
 complete inventory for each reported language, matches the declared
 commands and source/build digests, and rejects missing or changed logs.
 The receipt describes advisory execution and carries no authenticated
@@ -60,7 +60,7 @@ cache. Use `--archive` for a local copy and `--cmake`, `--ninja` or
 `--upstream` to check the two original NIST ML-KEM projections together
 with the repository fixtures. The build and test commands run offline.
 
-The result directory keeps separate leaf reports and an aggregate receipt
+The native checks determine the replay result. The output directory keeps separate leaf reports and an aggregate receipt
 with their digests. The receipt records the AWS-LC source archive and
 compiled library hashes, OpenSSL CLI and library fingerprints, the test
 binary digests, and the worktree files used. `--verify` checks the current

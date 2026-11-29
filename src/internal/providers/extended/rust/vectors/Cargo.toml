@@ -1,0 +1,34 @@
+[package]
+name = "abc-extended-vectors"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+publish = false
+license = "Apache-2.0"
+description = "Known-answer runner for ABC extended profile crates"
+
+[[bin]]
+name = "abc-extended-kat"
+path = "src/main.rs"
+
+[dependencies]
+sha224 = { package = "abc-sha224", path = "../../../../../crypto/hash/sha224/impl/rust" }
+sha384 = { package = "abc-sha384", path = "../../../../../crypto/hash/sha384/impl/rust" }
+sha512_224 = { package = "abc-sha512-224", path = "../../../../../crypto/hash/sha512-224/impl/rust" }
+sha512_256 = { package = "abc-sha512-256", path = "../../../../../crypto/hash/sha512-256/impl/rust" }
+sha3_224 = { package = "abc-sha3-224", path = "../../../../../crypto/hash/sha3-224/impl/rust" }
+sha3_384 = { package = "abc-sha3-384", path = "../../../../../crypto/hash/sha3-384/impl/rust" }
+sha3_512 = { package = "abc-sha3-512", path = "../../../../../crypto/hash/sha3-512/impl/rust" }
+shake128 = { package = "abc-shake128", path = "../../../../../crypto/hash/shake128/impl/rust" }
+blake2s = { package = "abc-blake2s", path = "../../../../../crypto/hash/blake2s/impl/rust" }
+hmac_sha384 = { package = "abc-hmac-sha384", path = "../../../../../crypto/mac/hmac-sha384/impl/rust" }
+hmac_sha512 = { package = "abc-hmac-sha512", path = "../../../../../crypto/mac/hmac-sha512/impl/rust" }
+hmac_sha3_256 = { package = "abc-hmac-sha3-256", path = "../../../../../crypto/mac/hmac-sha3-256/impl/rust" }
+hmac_sha3_512 = { package = "abc-hmac-sha3-512", path = "../../../../../crypto/mac/hmac-sha3-512/impl/rust" }
+hkdf_sha384 = { package = "abc-hkdf-sha384", path = "../../../../../crypto/kdf/hkdf-sha384/impl/rust" }
+hkdf_sha512 = { package = "abc-hkdf-sha512", path = "../../../../../crypto/kdf/hkdf-sha512/impl/rust" }
+pbkdf2_hmac_sha384 = { package = "abc-pbkdf2-hmac-sha384", path = "../../../../../crypto/kdf/pbkdf2-hmac-sha384/impl/rust" }
+pbkdf2_hmac_sha512 = { package = "abc-pbkdf2-hmac-sha512", path = "../../../../../crypto/kdf/pbkdf2-hmac-sha512/impl/rust" }
+aes128 = { package = "abc-aes128", path = "../../../../../crypto/cipher/aes128/impl/rust" }
+aes192 = { package = "abc-aes192", path = "../../../../../crypto/cipher/aes192/impl/rust" }
+aes128_gcm = { package = "abc-aes128-gcm", path = "../../../../../crypto/aead/aes128-gcm/impl/rust" }

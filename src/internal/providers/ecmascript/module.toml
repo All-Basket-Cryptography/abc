@@ -1,0 +1,3 @@
+schema_version = 1
+id = "crypto-providers-ecmascript"
+owned_paths = ["src/internal/providers/ecmascript"]

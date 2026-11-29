@@ -3,6 +3,8 @@ id = "ed25519-python-provider"
 owned_paths = ["src/crypto/signature/ed25519/impl/python"]
 dependencies = [{ module = "crypto-providers-python", type = "imports" }]
 
+shared_inputs = ["src/internal/inputs/bytes_input.py"]
+
 [tasks.test]
 kind = "test"
 command = ["python", "-B", "-m", "unittest", "discover", "-s", "src/crypto/signature/ed25519/impl/python"]

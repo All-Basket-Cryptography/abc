@@ -9,9 +9,8 @@ on the zero block, the two padded updates on the same GHASH state, the
 length inputs, the tag-mask counter and the final tag computation. It
 also checks the full and partial block paths in
 `hash_padded`. The locked Cargo workspace uses no default features.
-The runner performs two extractions and requires identical generated Lean
-modules. It records the source inputs and both raw LLBC digests separately.
-Local compiler paths can differ in the raw files.
+The runner compiles the generated Lean model and records the source inputs
+and raw LLBC digest.
 [Rust source](../../../src/crypto/aead/aes256-gcm/impl/rust/src/lib.rs)
 · [Toolchain pins](../probe/toolchain-candidate.json)
 
@@ -110,7 +109,7 @@ python -B tools/verification/aes256-gcm/check.py --check-mutant
 cargo +1.92.0 test --release --locked --offline --manifest-path tools/build/rust/Cargo.toml -p abc-aes256-gcm
 ```
 
-The runner writes the two extracted models, an axiom audit and
+The runner writes the extracted models, an axiom audit and
 `result.json` under `.abc/aes256-gcm-extraction/`. With `--check-mutant`,
 it changes the reduction literal in one LLBC copy and requires Lean to
 reject the round equality. A second mutation reverses the length word's

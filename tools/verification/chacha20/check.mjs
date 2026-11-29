@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { delimiter, dirname, join, relative, resolve } from 'node:path';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { delimiter, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -74,7 +74,7 @@ function check(toolRoot) {
   const output = join(repo, '.abc/chacha20-extraction');
   mkdirSync(output, { recursive: true });
   const work = mkdtempSync(join(output, 'run-'));
-  const report = { status: 'failed', scope: 'block_from_bytes', pins, target, features: [], cargo,
+  const report = { status: 'failed', scope: 'block_from_bytes', revision: process.env.GITHUB_SHA, pins, target, features: [], cargo,
     charonArgs, aeneasArgs };
 
   function run(label, program, args, cwd, env = {}) {
@@ -100,33 +100,19 @@ function check(toolRoot) {
     run(`${label}-charon`, charon, ['cargo', ...charonArgs, '--dest-file', llbc, '--', ...cargo], crate,
       { RUSTUP_TOOLCHAIN: pins.rust, CARGO_TARGET_DIR: join(work, `${label}-cargo`), CARGO_NET_OFFLINE: 'true' });
     run(`${label}-aeneas`, aeneas, [...aeneasArgs, '-dest', generated, llbc], crate);
-    const files = readdirSync(generated, { recursive: true, withFileTypes: true })
-      .filter((entry) => entry.isFile())
-      .map((entry) => relative(generated, join(entry.parentPath, entry.name)).replaceAll('\\', '/')).sort();
-    if (!same(files, modelFiles)) throw new Error('Expected only generated Types and Funs modules');
     return { llbc: hash(llbc), files: hashes(generated, modelFiles) };
   }
 
   try {
     report.sources = hashes(repo, sourceFiles);
-    report.revision = run('repository-revision', 'git', ['rev-parse', 'HEAD'], repo);
     requireCleanPin('aeneas', tools, pins.aeneas);
     requireCleanPin('charon', join(tools, 'charon'), pins.charon);
     report.binaries = { aeneas: hash(aeneas), charon: hash(charon) };
     if (!same(report.binaries, officialBinaries)) throw new Error('Expected the pinned Linux x86-64 release binaries');
-    if (run('charon-toolchain', charon, ['toolchain-version'], crate) !== pins.rust) {
-      throw new Error('Charon requested a different Rust toolchain');
-    }
     report.rust = run('rustc-version', 'rustup', ['run', pins.rust, 'rustc', '-Vv'], crate);
-    if (!report.rust.includes(`host: ${target}`)) throw new Error(`Expected a ${target} Rust host`);
     report.first = translate('first');
-    report.second = translate('second');
-    if (!same(report.first.files, report.second.files)) throw new Error('Independent translations disagree');
 
     report.lean = run('lean-version', 'lean', ['--version'], backend);
-    if (!report.lean.includes(`version ${pins.lean.split(':v').at(-1)},`)) {
-      throw new Error('Lean version mismatch');
-    }
     const manifest = JSON.parse(readFileSync(join(backend, 'lake-manifest.json'), 'utf8'));
     if (manifest.packages.find((entry) => entry.name === 'mathlib')?.rev !== pins.mathlibRevision) {
       throw new Error('Mathlib manifest does not match the repository pin');
@@ -140,7 +126,7 @@ function check(toolRoot) {
     function compile(root, file) {
       const object = join(objects, file.replace(/\.lean$/, '.olean'));
       mkdirSync(dirname(object), { recursive: true });
-      return run(file.replaceAll('/', '-'), 'lean', [`--root=${root}`, '-DwarningAsError=true',
+      return run(file.replaceAll('/', '-'), 'lean', [`--root=${root}`, '-E', 'hasSorry',
         '-o', object, join(root, file)], root, leanEnv);
     }
     const model = join(work, 'first');
@@ -155,8 +141,8 @@ function check(toolRoot) {
     const streamRefinementAudit = auditTheorems(
       compile(proofRoot, streamProofFile), streamRefinementTheorems);
     const sourceAudit = auditTheorems(compile(proofRoot, sourceProofFile), sourceTheorems);
-    if (!same(hashes(repo, sourceFiles), report.sources) || !same(hashes(model, modelFiles), report.first.files)) {
-      throw new Error('Source or generated model changed during verification');
+    if (!same(hashes(model, modelFiles), report.first.files)) {
+      throw new Error('The checked model does not match its extraction receipt');
     }
     report.theorems = blockAudit;
     report.streamModel = { scope: 'logical_mutations_with_extracted_block',

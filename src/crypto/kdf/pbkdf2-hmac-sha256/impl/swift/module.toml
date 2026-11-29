@@ -8,7 +8,7 @@ dependencies = [
 
 [tasks.macos-tests]
 kind = "test"
-command = ["swift", "test", "--package-path", "src/crypto/kdf/pbkdf2-hmac-sha256/impl/swift/AbcPbkdf2Sha256Swift", "--scratch-path", ".abc/swift-pbkdf2-tests", "--configuration", "release", "-Xswiftc", "-warnings-as-errors"]
+command = ["swift", "test", "--package-path", "src/crypto/kdf/pbkdf2-hmac-sha256/impl/swift/AbcPbkdf2Sha256Swift", "--scratch-path", ".abc/swift-pbkdf2-tests", "--configuration", "release"]
 tools = ["swift"]
 target = "macos-swift6.1.2"
 timeout_seconds = 240

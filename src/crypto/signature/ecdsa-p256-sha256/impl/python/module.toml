@@ -5,7 +5,7 @@ dependencies = [
   { module = "crypto-providers-python", type = "imports" },
   { module = "ecdsa-p256-sha256-c-openssl", type = "imports" },
 ]
-shared_inputs = ["src/crypto/signature/ecdsa-p256-sha256/impl/c/check.py", "src/crypto/kdf/argon2id/impl/c/openssl_support.py"]
+shared_inputs = ["src/internal/inputs/bytes_input.py", "src/crypto/signature/ecdsa-p256-sha256/impl/c/check.py", "src/crypto/kdf/argon2id/impl/c/openssl_support.py"]
 
 [tasks.test]
 kind = "test"

@@ -1,0 +1,22 @@
+schema_version = 1
+id = "aes-aead-go"
+owned_paths = [
+    "src/internal/providers/aes-aead/go",
+    "src/crypto/aead/aes192-gcm/impl/go",
+    "src/crypto/aead/aes128-ccm/impl/go",
+    "src/crypto/aead/aes192-ccm/impl/go",
+    "src/crypto/aead/aes256-ccm/impl/go",
+]
+shared_inputs = ["src/internal/providers/aes-aead/vectors.txt", "src/crypto/go.mod", "tools/compatibility/portfolio/go/aes_aead_test.go"]
+
+[tasks.conformance]
+kind = "test"
+command = ["go","test","-C","src/crypto","-count=1","-v","../../tools/compatibility/portfolio/go/aes_aead_test.go"]
+tools = ["go"]
+timeout_seconds = 360
+
+[tasks.boundaries]
+kind = "test"
+command = ["go","test","-C","src/internal/providers/aes-aead/go","-count=1","-v","."]
+tools = ["go"]
+timeout_seconds = 360

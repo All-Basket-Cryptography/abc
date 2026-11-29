@@ -11,7 +11,7 @@
       "path": "src/crypto/cipher/chacha20/impl/javascript/README.md"
     },
     {
-      "path": "src/crypto/inputs/bytes.mjs"
+      "path": "src/internal/inputs/bytes.mjs"
     }
   ],
   "owner": {

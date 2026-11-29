@@ -1,6 +1,6 @@
 # AES-192-GCM
 
-[Authenticated encryption](../README.md) · [Language implementations](../../providers/aes-aead/README.md)
+[Authenticated encryption](../README.md) · [Language implementations](impl/README.md)
 
 AES-192-GCM encrypts payload bytes using AES in counter mode. GHASH binds associated data (AAD) and ciphertext before AES masks the authenticator. The ABC profile uses a 24-byte key, a 12-byte nonce and a 16-byte tag. Its packet layout is ciphertext followed by the tag. [NIST SP 800-38D §§5–8](https://csrc.nist.gov/pubs/sp/800/38/d/final) · [NIST FIPS 197 §5](https://csrc.nist.gov/pubs/fips/197/final)
 
@@ -12,4 +12,4 @@ ABC’s one-shot payload bound is 2,147,483,631 bytes (`2^31 - 1 - 16`) and its 
 
 ## Evidence and implementation
 
-Select `aes192-gcm` in the [language entry points](../../providers/aes-aead/README.md). The [shared vectors](../../providers/aes-aead/vectors.txt) cover valid and rejected packets. The qualification report records interoperation, benchmark targets and [the scope of the Lean checks](../../providers/aes-aead/rust/spec/README.md). [Qualification and benchmarks](../../../../docs/plan/aes-aead-qualification.md) · [Registry record](../../../../registry/records/construction/aes-192-gcm.json)
+Choose a [language entry point](impl/README.md). The [shared vectors](../../../internal/providers/aes-aead/vectors.txt) cover valid and rejected packets. The qualification report records interoperation, benchmark targets and [the scope of the Lean checks](../../../internal/providers/aes-aead/rust/spec/README.md). [Qualification and benchmarks](../../../../docs/plan/aes-aead-qualification.md) · [Registry record](../../../../registry/records/construction/aes-192-gcm.json)

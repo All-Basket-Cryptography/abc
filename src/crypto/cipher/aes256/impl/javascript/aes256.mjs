@@ -1,4 +1,4 @@
-import { asUint8Array } from '../../../../inputs/bytes.mjs';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mjs';
 
 // Table-free AES-256 for one-block encrypt/decrypt (FIPS 197).
 const KEY_BYTES = 32;

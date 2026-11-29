@@ -11,13 +11,13 @@
       "path": "src/crypto/agreement/x25519/impl/typescript/README.md"
     },
     {
-      "path": "src/crypto/providers/ecmascript/package-lock.json"
+      "path": "src/internal/providers/ecmascript/package-lock.json"
     },
     {
-      "path": "src/crypto/providers/ecmascript/node-crypto.mjs"
+      "path": "src/internal/providers/ecmascript/node-crypto.mjs"
     },
     {
-      "path": "src/crypto/providers/ecmascript/noble.mts"
+      "path": "src/internal/providers/ecmascript/noble.mts"
     }
   ],
   "owner": {

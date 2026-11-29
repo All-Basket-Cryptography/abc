@@ -17,7 +17,7 @@ python -B -m tools.verification.chacha20-poly1305.check --check-mutants
 cargo +1.92.0 test --release --locked --offline --manifest-path tools/build/rust/Cargo.toml -p abc-chacha20-poly1305
 ```
 
-The runner compares two independently extracted Lean models and audits the
+The runner checks the extracted Lean model and audits the
 proof's theorem axioms. Requested controls extract four real changes from
 scratch Rust crates. Lean rejects a changed payload bound. Symbolic replay
 rejects a changed transcript length field, replacement of the OR accumulator

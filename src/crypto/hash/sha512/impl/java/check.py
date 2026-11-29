@@ -33,7 +33,7 @@ def check(jdk, output):
         raise ValueError(f"The qualification run requires JDK 17, found {compiler}")
     output.mkdir(parents=True, exist_ok=True)
     artifact = output / "abc-sha512-pure-java.jar"
-    flags = ["--release", "17", "-encoding", "UTF-8", "-Xlint:all", "-Werror"]
+    flags = ["--release", "17", "-encoding", "UTF-8"]
     with TemporaryDirectory(prefix="abc-sha512-java-classes-") as temporary:
         build = Path(temporary)
         classes, tests = build / "classes", build / "tests"

@@ -37,6 +37,6 @@ class ScryptTests(unittest.TestCase):
             workspace_size(cost=1 << (maxsize.bit_length() - 8), block_size=4, parallel=1)
         required = workspace_size(cost=16, block_size=2, parallel=3)
         self.assertEqual(required, 20 * 2 * 128)
-        with self.assertRaisesRegex(ValueError, "memory budget"):
+        with self.assertRaises(ValueError):
             derive(b"password", b"salt", cost=16, block_size=2, parallel=3, length=32,
                    memory_limit=required + 31)

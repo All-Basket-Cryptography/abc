@@ -6,7 +6,7 @@ from pathlib import Path
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.mldsa import MLDSA65PrivateKey, MLDSA65PublicKey
 
-from src.crypto.providers.python.bytes_input import fixed, snapshot, view
+from src.internal.inputs.bytes_input import fixed, snapshot, view
 
 SEED_BYTES = 32
 PUBLIC_KEY_BYTES = 1952

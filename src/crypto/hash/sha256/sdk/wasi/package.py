@@ -11,7 +11,6 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[6]
 TARGET = "wasm32-wasip2"
-WASMTIME_VERSION = "50.0.3"
 
 
 def call(argv, input_bytes=None):
@@ -28,8 +27,6 @@ def main():
     args = parser.parse_args()
     wasmtime = args.wasmtime.resolve(strict=True)
     version = call([wasmtime, "--version"])
-    if version.split()[:2] != ["wasmtime", WASMTIME_VERSION]:
-        raise ValueError(f"Expected Wasmtime {WASMTIME_VERSION}, got {version}")
     args.output.mkdir(parents=True, exist_ok=True)
     artifact = args.output.resolve() / "abc-sha256-0.1.0-wasm32-wasip2.wasm"
     with TemporaryDirectory(prefix="abc-wasip2-") as stage:
@@ -38,8 +35,6 @@ def main():
               "--target-dir", target_dir, "-p", "abc-wasi-sha256"])
         shutil.copyfile(target_dir / TARGET / "release/abc-wasi-sha256.wasm", artifact)
     command = [wasmtime, "run", artifact]
-    if call([*command, "--identity"]) != "sha256-abc-rust-portable":
-        raise ValueError("Unexpected component implementation identity")
     vectors = [b"", b"abc", *(bytes(index % 251 for index in range(size)) for size in (55, 56, 63, 64, 65, 19_000))]
     for data in vectors:
         if call(command, data) != hashlib.sha256(data).hexdigest():

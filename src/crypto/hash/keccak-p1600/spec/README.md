@@ -20,7 +20,7 @@ tail bytes. The rate and capacity partition is reflected in the first
 [FIPS 202 §4 and §6](https://csrc.nist.gov/pubs/fips/202/final)
 
 ```sh
-lean -DwarningAsError=true src/crypto/hash/keccak-p1600/spec/KeccakRound.lean
+lean -E hasSorry src/crypto/hash/keccak-p1600/spec/KeccakRound.lean
 ```
 
 Lean 4.31.0 checks the theorems using kernel reduction and the standard

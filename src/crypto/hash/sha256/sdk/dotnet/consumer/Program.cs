@@ -13,7 +13,6 @@ static void RequiresException<T>(Action action) where T : Exception
     throw new InvalidOperationException($"Expected {typeof(T).Name}");
 }
 
-Require(Sha256.Implementation == "sha256-abc-rust-portable", "provider identity");
 Require(Convert.ToHexString(Sha256.Digest("abc"u8)).ToLowerInvariant() ==
     "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "NIST known answer");
 

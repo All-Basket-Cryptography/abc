@@ -32,7 +32,7 @@ From the repository root on a host with the pinned Lean toolchain, build the sha
 python src/lean/check.py sha256
 ```
 
-On Linux x86-64, point `ABC_AENEAS_ROOT` at the pinned Aeneas checkout with the verified Aeneas binary in `bin/` and the pinned Charon checkout and binary in `charon/` and `charon/bin/`. With the pinned Rust and Lean toolchains available, regenerate the model twice and then use the emitted result path to check it.
+On Linux x86-64, point `ABC_AENEAS_ROOT` at the pinned Aeneas checkout with the verified Aeneas binary in `bin/` and the pinned Charon checkout and binary in `charon/` and `charon/bin/`. With the pinned Rust and Lean toolchains available, regenerate the model and use the emitted result path to check it.
 
 ```sh
 node src/crypto/hash/sha256/impl/rust/formal/extract.mjs

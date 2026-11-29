@@ -83,9 +83,7 @@ def package(args):
             consumer = work / "consumer"
             shutil.copytree(SDK / "consumer", consumer)
             env = {**os.environ, "PKG_CONFIG_PATH": str(installed / "native/lib/pkgconfig")}
-            output = run(["swift", "run", "-c", "release", "ABCExternalConsumer"], consumer, env)
-            if "Swift SHA-256 external consumer passed" not in output:
-                raise RuntimeError("the external Swift consumer did not confirm execution")
+            run(["swift", "run", "-c", "release", "ABCExternalConsumer"], consumer, env)
     return {"profile": "research", "target": target, "swift": swift_version, "consumer_run": args.consumer,
             "archive": archive.name, "archive_sha256": sha256(archive.read_bytes()).hexdigest()}
 

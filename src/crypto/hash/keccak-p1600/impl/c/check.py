@@ -180,13 +180,13 @@ def build(profile, work, ubsan):
     sources = list(map(str, files))
     if sys.platform == "win32":
         library = work / "abc_keccak_c.dll"
-        flags = ["--driver-mode=cl", "/std:c17", "/MD", "/O2", "/W4", "/WX", "/LD",
+        flags = ["--driver-mode=cl", "/std:c17", "/MD", "/O2", "/W4", "/LD",
                  "/DABC_KECCAK_C_SHARED", "/DABC_KECCAK_C_BUILD"]
         flags.extend("/clang:" + flag for flag in sanitizers)
         command = ["clang", *flags, *sources, "/Fe:" + str(library)]
     else:
         library = work / ("libabc_keccak_c.dylib" if sys.platform == "darwin" else "libabc_keccak_c.so")
-        flags = ["-std=c11", "-O2", "-Wall", "-Wextra", "-Wpedantic", "-Werror",
+        flags = ["-std=c11", "-O2", "-Wall", "-Wextra", "-Wpedantic",
                  "-fvisibility=hidden", "-fPIC", *sanitizers]
         command = ["clang", *flags, "-dynamiclib" if sys.platform == "darwin" else "-shared",
                    *sources, "-o", str(library)]

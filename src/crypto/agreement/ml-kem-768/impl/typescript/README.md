@@ -6,7 +6,7 @@ The per-profile entry point is [`ml_kem_768.mts`](ml_kem_768.mts). The adapter c
 
 Use a 64-byte d∥z seed, a 1184-byte encapsulation key and a 1088-byte ciphertext. Encapsulation uses fresh provider randomness. A correctly sized altered ciphertext produces a 32-byte implicit-rejection secret.
 
-Use the pinned [provider setup](../../../../providers/ecmascript/README.md), then run this command from the repository root.
+Use the pinned [provider setup](../../../../../internal/providers/ecmascript/README.md), then run this command from the repository root.
 
 ```sh
 node --test src/crypto/agreement/ml-kem-768/impl/typescript/ml_kem_768.test.mts

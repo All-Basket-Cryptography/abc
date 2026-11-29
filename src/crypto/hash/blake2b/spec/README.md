@@ -7,7 +7,7 @@
 Use the pinned Lean 4.31.0 from the repository root.
 
 ```sh
-lean -DwarningAsError=true src/crypto/hash/blake2b/spec/Blake2bBuffer.lean
+lean -E hasSorry src/crypto/hash/blake2b/spec/Blake2bBuffer.lean
 ```
 
 The BLAKE2b [differential checker](../verify.py) compares streaming and one-shot implementations with an independent oracle. Full source refinement of the parameter block, counter, compression and output remains open. [Portfolio verification](../../../../../docs/plan/portfolio-verification.md)

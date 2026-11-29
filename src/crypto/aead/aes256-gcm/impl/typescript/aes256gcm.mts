@@ -1,4 +1,4 @@
-import { asUint8Array } from '../../../../inputs/bytes.mts';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mts';
 import { Aes256 } from '../../../../cipher/aes256/impl/typescript/aes256.mts';
 
 // NIST SP 800-38D: a 96-bit nonce and detached 128-bit tag.

@@ -12,7 +12,7 @@ Run from the repository root with Clang, Python with its OpenSSL-backed `_hashli
 python -B src/crypto/hash/sha256/impl/c/check.py --output .abc/sha256-c-native
 ```
 
-The checker verifies the vendored source digests, compiles the C library, and exercises it in an external process. Run with `--cc` to select a compatible compiler. Add `--archive` with the pinned CPython tarball to compare every vendored CPython file byte-for-byte. Add `--hacl-source` with the pinned HACL* SHA-2 C file to reproduce the CPython translation unit from the documented transformations. [Source and checksum manifest](upstream/source.json)
+The checker compiles the C library and exercises its digest and streaming APIs against known answers and an independent provider. Run with `--cc` to select a compatible compiler. For provenance review, `--archive` compares the vendored CPython files against the pinned tarball, and `--hacl-source` reproduces the CPython translation unit from the pinned HACL* C file. [Source and checksum manifest](upstream/source.json)
 
 The one-shot path uses the upstream direct routine for inputs through `UINT32_MAX` bytes. Larger valid inputs use the streaming routine with 32-bit chunks. The adapter preflights the total byte length before sending any chunk to HACL*. A zero-length update accepts a NULL input. Each other accepted input must have readable storage for its entire length. Caller-provided outputs need 32 writable bytes. One-shot input may overlap output. An update or digest requires a live owned context and external synchronization for concurrent use of that context.
 

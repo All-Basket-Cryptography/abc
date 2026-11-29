@@ -79,7 +79,7 @@ def main(leaf, profile, package, class_name, verify):
         provider = provider_archive(work, options.bcprov)
         dependencies = [provider]
         sdk = work / f"abc-{profile}-{options.language}.jar"
-        flags = ["--release", "17", "-Xlint:all", "-Werror"]
+        flags = ["--release", "17"]
         test = leaf / "tests/Checks.java"
         target_test = test
         kotlin = None
@@ -103,7 +103,7 @@ def main(leaf, profile, package, class_name, verify):
             if not re.search(r"\bkotlinc-jvm 2\.1\.21\b", kotlin):
                 raise ValueError(f"Expected Kotlin 2.1.21, got {kotlin}")
             source = leaf.parent / "kotlin/src" / f"{class_name}.kt"
-            run([*compiler, "-Xjdk-release=17", "-Werror", "-no-stdlib", "-no-reflect",
+            run([*compiler, "-Xjdk-release=17", "-no-stdlib", "-no-reflect",
                  "-classpath", classpath(dependencies), "-d", str(sdk), str(source)])
             target_test = work / "Checks.java"
             code = test.read_text(encoding="utf-8")

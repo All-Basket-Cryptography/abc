@@ -1,6 +1,6 @@
 # XChaCha qualification
 
-[Qualification index](README.md) · [Language APIs](../../src/crypto/providers/xchacha/README.md)
+[Qualification index](README.md) · [XChaCha20 SDKs](../../src/crypto/cipher/xchacha20/impl/README.md) · [XChaCha20-Poly1305 SDKs](../../src/crypto/aead/xchacha20-poly1305/impl/README.md)
 
 | Profile | Key and nonce | Algorithm behavior |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ The extended nonce makes random nonce generation practical when each key has man
 
 ## Runtime replay
 
-The shared [fixture](../../src/crypto/providers/xchacha/vectors.txt) has 30 XChaCha20 and 88 XChaCha20-Poly1305 cases. It uses the draft's published keystream and combined AEAD packet as known answers. Deterministic supplemental cases cover empty input, 16-byte and 64-byte boundaries, the last available counter blocks, truncated tags, and changes to AAD, ciphertext, tag, or either part of the nonce. The generator checks the separately published HChaCha20 subkey. [Draft §2.2.1 and Appendix A.3](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha-03#section-2.2.1)
+The shared [fixture](../../src/internal/providers/xchacha/vectors.txt) has 30 XChaCha20 and 88 XChaCha20-Poly1305 cases. It uses the draft's published keystream and combined AEAD packet as known answers. Deterministic supplemental cases cover empty input, 16-byte and 64-byte boundaries, the last available counter blocks, truncated tags, and changes to AAD, ciphertext, tag, or either part of the nonce. The generator checks the separately published HChaCha20 subkey. [Draft §2.2.1 and Appendix A.3](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha-03#section-2.2.1)
 
 Candidate `71a3af2` passed all 118 vectors in C, C++, C#, Go, Java, JavaScript, Kotlin, Python, Rust, and TypeScript on Windows x64, and Swift on macOS arm64. The two replay environments used fixture SHA-256 `46576ab36d045b693cb8ae67fe3cd47499ec0b2ed6dd4321c1226332e08003be`. [Swift GitHub Actions job](https://github.com/All-Basket-Cryptography/abc/actions/runs/46248011374/job/141299487929)
 
@@ -21,16 +21,16 @@ On Windows, load the [ABC environment](../../tools/build/README.md#windows-local
 
 ```powershell
 . ./tools/build/abc-env.ps1
-python -B src/crypto/providers/xchacha/make_vectors.py
+python -B src/internal/providers/xchacha/make_vectors.py
 python -B -m tools.compatibility.portfolio.xchacha --inventory
 python -B -m tools.compatibility.portfolio.xchacha --output (Join-Path $env:ABC_ARTIFACT_DIR 'xchacha-replay')
 ```
 
-Go, Rust and Swift compose the repository's portable inner algorithms. C and C++ share OpenSSL EVP. Python and the Node.js entry points also use OpenSSL, through their own runtime wrappers. Java, Kotlin and C# exercise pinned Bouncy Castle APIs for AEAD. This lineage matters when judging which results give independent corroboration. [Per-language source and API details](../../src/crypto/providers/xchacha/README.md)
+Go, Rust and Swift compose the repository's portable inner algorithms. C and C++ share OpenSSL EVP. Python and the Node.js entry points also use OpenSSL, through their own runtime wrappers. Java, Kotlin and C# exercise pinned Bouncy Castle APIs for AEAD. This lineage matters when judging which results give independent corroboration. [Provider build guides](../../src/internal/providers/xchacha/README.md#providers-by-language)
 
 ## Formal verification
 
-The Lean construction model reuses the RFC 8439 reference models and covers the HChaCha20 state and published subkey, derived nonce, counter admission, raw XOR round trip, combined-packet AEAD round trip, and authentication-gated open. Lean 4.31.0 checked 21 theorems and rejected three altered models. The axiom audit is runnable from the Rust leaf. Source-to-model refinement for the runtime implementations, provider and compiler leakage, and the computational security reduction remain separate obligations. [Lean model and scope](../../src/crypto/providers/xchacha/rust/spec/README.md)
+The Lean construction model reuses the RFC 8439 reference models and covers the HChaCha20 state and published subkey, derived nonce, counter admission, raw XOR round trip, combined-packet AEAD round trip, and authentication-gated open. Lean 4.31.0 checked 21 theorems and rejected three altered models. The axiom audit is runnable from the Rust leaf. Source-to-model refinement for the runtime implementations, provider and compiler leakage, and the computational security reduction remain separate obligations. [Lean model and scope](../../src/internal/providers/xchacha/rust/spec/README.md)
 
 ## Benchmarks
 

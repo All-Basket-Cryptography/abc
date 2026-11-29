@@ -11,7 +11,7 @@
       "path": "src/crypto/kdf/scrypt/impl/javascript/README.md"
     },
     {
-      "path": "src/crypto/inputs/bytes.mjs"
+      "path": "src/internal/inputs/bytes.mjs"
     },
     {
       "path": "src/crypto/kdf/pbkdf2-hmac-sha256/impl/javascript/pbkdf2.mjs"

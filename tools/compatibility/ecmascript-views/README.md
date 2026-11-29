@@ -15,7 +15,7 @@ ML-KEM ciphertext fixture. The production API retains randomized
 encapsulation.
 
 ```sh
-npm ci --ignore-scripts --no-audit --prefix src/crypto/providers/ecmascript
+npm ci --ignore-scripts --no-audit --prefix src/internal/providers/ecmascript
 node --test tools/compatibility/ecmascript-views/portfolio.test.mjs
 ```
 

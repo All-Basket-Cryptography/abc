@@ -6,11 +6,11 @@ import { performance } from 'node:perf_hooks';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-import * as javascript from '../../src/crypto/providers/aes-aead/javascript/core.mjs';
-import * as typescript from '../../src/crypto/providers/aes-aead/typescript/core.mts';
+import * as javascript from '../../src/internal/providers/aes-aead/javascript/core.mjs';
+import * as typescript from '../../src/internal/providers/aes-aead/typescript/core.mts';
 
 const root = new URL('../../', import.meta.url);
-const source = new URL('src/crypto/providers/aes-aead/', root);
+const source = new URL('src/internal/providers/aes-aead/', root);
 const fixture = fileURLToPath(new URL('vectors.txt', source));
 const checker = fileURLToPath(new URL('check-ecmascript.mjs', source));
 
@@ -69,11 +69,11 @@ for (const [profile, width] of Object.entries(profiles)) {
 }
 
 const inputs = [
-  'src/crypto/providers/aes-aead/vectors.txt',
-  'src/crypto/providers/aes-aead/check-ecmascript.mjs',
-  'src/crypto/providers/aes-aead/javascript/core.mjs',
-  'src/crypto/providers/aes-aead/typescript/core.mts',
-  'src/crypto/inputs/bytes.mjs', 'src/crypto/inputs/bytes.mts', 'tools/benchmarks/aes-aead.mjs',
+  'src/internal/providers/aes-aead/vectors.txt',
+  'src/internal/providers/aes-aead/check-ecmascript.mjs',
+  'src/internal/providers/aes-aead/javascript/core.mjs',
+  'src/internal/providers/aes-aead/typescript/core.mts',
+  'src/internal/inputs/bytes.mjs', 'src/internal/inputs/bytes.mts', 'tools/benchmarks/aes-aead.mjs',
 ];
 console.log(JSON.stringify({
   host: { platform: process.platform, arch: process.arch, cpu: os.cpus()[0].model,

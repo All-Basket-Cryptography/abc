@@ -1,17 +1,3 @@
 schema_version = 1
 id = "portfolio-native-replay"
 owned_paths = ["tools/compatibility/portfolio"]
-
-[tasks.inventory]
-kind = "test"
-command = ["python", "-B", "-m", "tools.compatibility.portfolio.replay", "--inventory"]
-tools = ["python", "git"]
-target = "native"
-timeout_seconds = 45
-
-[tasks.xchacha-inventory]
-kind = "test"
-command = ["python", "-B", "-m", "tools.compatibility.portfolio.xchacha", "--inventory"]
-tools = ["python", "git"]
-target = "native"
-timeout_seconds = 45

@@ -1,0 +1,16 @@
+schema_version = 1
+id = "aes-aead-typescript"
+owned_paths = [
+    "src/internal/providers/aes-aead/typescript",
+    "src/crypto/aead/aes128-ccm/impl/typescript",
+    "src/crypto/aead/aes192-ccm/impl/typescript",
+    "src/crypto/aead/aes256-ccm/impl/typescript",
+    "src/crypto/aead/aes192-gcm/impl/typescript",
+]
+shared_inputs = ["src/internal/providers/aes-aead/vectors.txt","src/internal/providers/aes-aead/check-ecmascript.mjs","src/internal/inputs/bytes.mts"]
+
+[tasks.conformance]
+kind = "test"
+command = ["node","src/internal/providers/aes-aead/check-ecmascript.mjs","typescript","src/internal/providers/aes-aead/vectors.txt"]
+tools = ["node"]
+timeout_seconds = 360

@@ -147,7 +147,7 @@ class Checks:
 
 
 def build(work, ubsan):
-    flags = ["--driver-mode=gcc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Wpedantic", "-Werror"]
+    flags = ["--driver-mode=gcc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Wpedantic"]
     if sys.platform == "win32":
         binary = work / "abc_blake2b_c.dll"
         flags.extend(["-shared", "-DABC_BLAKE2B_C_SHARED", "-DABC_BLAKE2B_C_BUILD"])

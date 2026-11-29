@@ -1,7 +1,7 @@
 """RFC 9106 Argon2id with the native cryptography OpenSSL provider."""
 from cryptography.hazmat.primitives.kdf.argon2 import Argon2id
 
-from src.crypto.providers.python.bytes_input import view
+from src.internal.inputs.bytes_input import view
 
 _UINT32 = (1 << 32) - 1
 

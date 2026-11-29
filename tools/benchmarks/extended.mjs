@@ -4,10 +4,10 @@ import * as crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { cpus, release } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import * as javascript from '../../src/crypto/providers/extended/javascript/core.mjs';
-import * as typescript from '../../src/crypto/providers/extended/typescript/core.mts';
+import * as javascript from '../../src/internal/providers/extended/javascript/core.mjs';
+import * as typescript from '../../src/internal/providers/extended/typescript/core.mts';
 
-const extended = new URL('../../src/crypto/providers/extended/', import.meta.url);
+const extended = new URL('../../src/internal/providers/extended/', import.meta.url);
 const vectors = new URL('vectors.txt', extended);
 const checker = fileURLToPath(new URL('check-ecmascript.mjs', extended));
 const checks = Object.fromEntries(['javascript', 'typescript'].map(language => [

@@ -13,10 +13,10 @@ secret. The adapter clears its temporary seed copy.
 
 The NuGet SDK package is `Abc.Cryptography.MlKem768` 0.1.0.
 It depends on the locked Bouncy Castle 2.7.0 archive.
-[Provider lock and checks](../../../../providers/csharp/README.md)
+[Provider lock and checks](../../../../../internal/providers/csharp/README.md)
 
 ```sh
-python -B src/crypto/providers/csharp/check.py --profile ml-kem-768
+python -B src/internal/providers/csharp/check.py --profile ml-kem-768
 ```
 
 The isolated consumer covered two NIST public-key derivations and the

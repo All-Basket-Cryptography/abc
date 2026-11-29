@@ -6,7 +6,7 @@ The per-profile entry point is [`abc_ml_kem_768.py`](abc_ml_kem_768.py). The Pyt
 
 Use a 64-byte d∥z seed, a 1184-byte encapsulation key and a 1088-byte ciphertext. Encapsulation uses fresh provider randomness. A correctly sized altered ciphertext produces a 32-byte implicit-rejection secret.
 
-Use the pinned [provider setup](../../../../providers/python/README.md), then run this command from the repository root.
+Use the pinned [provider setup](../../../../../internal/providers/python/README.md), then run this command from the repository root.
 
 ```sh
 python -B -m unittest discover -s src/crypto/agreement/ml-kem-768/impl/python

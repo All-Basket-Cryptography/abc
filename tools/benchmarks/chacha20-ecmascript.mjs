@@ -12,7 +12,7 @@ const languages = [['javascript', 'mjs'], ['typescript', 'mts']];
 const streamPath = 'src/crypto/cipher/chacha20/impl';
 const aeadPath = 'src/crypto/aead/chacha20-poly1305/impl';
 const macPath = 'src/crypto/mac/poly1305/impl';
-const inputsPath = 'src/crypto/inputs';
+const inputsPath = 'src/internal/inputs';
 const fixtures = [[67, 1024], [1024, 768], [16387, 64]];
 const samples = 11;
 const key = Uint8Array.from({ length: 32 }, (_, i) => (19 + 7 * i) & 255);

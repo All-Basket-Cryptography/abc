@@ -1,5 +1,5 @@
-import { asUint8Array } from '../../../../inputs/bytes.mjs';
-import { nativeArgon2id } from '../../../../providers/ecmascript/node-crypto.mjs';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mjs';
+import { nativeArgon2id } from '../../../../../internal/providers/ecmascript/node-crypto.mjs';
 
 const UINT32 = 0xffffffff;
 const EMPTY = new Uint8Array(0);

@@ -91,7 +91,7 @@ def main():
     with TemporaryDirectory(prefix="abc-chacha-quarter-") as directory:
         path = Path(directory) / "NativeChaChaQuarter.lean"
         path.write_text(proof, encoding="utf-8", newline="\n")
-        subprocess.run([arguments.lean, "-DwarningAsError=true", str(path)], check=True, timeout=60)
+        subprocess.run([arguments.lean, "-E", "hasSorry", str(path)], check=True, timeout=60)
     print(json.dumps({
         "status": "passed", "language": arguments.language,
         "source_sha256": hashlib.sha256(source).hexdigest(),

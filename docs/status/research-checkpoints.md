@@ -6,8 +6,8 @@ a timeout. Use task dependencies for the complete prerequisite closure.
 Choose a planner target for a focused run.
 
 ```sh
-python -m tools.verification.abc_research propose --directory .abc/research/registry \
-  --target repository-assurance:registry --max-attempts 2 --budget-seconds 240
+python -m tools.verification.abc_research propose --directory .abc/research/sha256 \
+  --target sha256:rust-tests --max-attempts 2 --budget-seconds 240
 ```
 
 The proposal contains the plan digest, selected tasks, task input
@@ -24,9 +24,9 @@ Use a trusted checkout and restrict access to the receipt key and checkpoint
 storage. The local task runner runs trusted code under the caller's account.
 
 ```sh
-ssh-keygen -Y sign -f /secure/reviewer-key -n abc-local-research .abc/research/registry/proposal.json
-python -m tools.verification.abc_research resume --directory .abc/research/registry \
-  --signature .abc/research/registry/proposal.json.sig \
+ssh-keygen -Y sign -f /secure/reviewer-key -n abc-local-research .abc/research/sha256/proposal.json
+python -m tools.verification.abc_research resume --directory .abc/research/sha256 \
+  --signature .abc/research/sha256/proposal.json.sig \
   --allowed-signers /secure/allowed_signers --reviewer reviewer \
   --receipt-key /secure/local-receipt-key
 ```

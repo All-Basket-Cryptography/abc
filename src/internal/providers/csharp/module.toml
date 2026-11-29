@@ -1,0 +1,3 @@
+schema_version = 1
+id = "csharp-bouncycastle-provider"
+owned_paths = ["src/internal/providers/csharp"]

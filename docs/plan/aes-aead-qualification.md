@@ -1,6 +1,6 @@
 # AES-CCM and AES-192-GCM qualification
 
-[Roadmap](README.md) · [AEAD family](../../src/crypto/aead/README.md) · [11 language entries](../../src/crypto/providers/aes-aead/README.md) · [Lean model](../../src/crypto/providers/aes-aead/rust/spec/README.md)
+[Roadmap](README.md) · [AEAD family](../../src/crypto/aead/README.md) · [Algorithm SDKs](../../src/internal/providers/aes-aead/README.md#profiles) · [Lean model](../../src/internal/providers/aes-aead/rust/spec/README.md)
 
 These four profiles fix a 12-byte nonce, a 16-byte tag, and a packet equal to
 ciphertext followed by the tag. The three CCM profiles accept AES keys of 16,
@@ -16,12 +16,12 @@ with provider lineage identified in the language guides.
 
 ## Runtime replay
 
-The [shared fixture](../../src/crypto/providers/aes-aead/vectors.txt)
+The [shared fixture](../../src/internal/providers/aes-aead/vectors.txt)
 contains 104 operations. It checks two empty-message cases, positive
 opening, block boundaries, and negative tag, AAD, and nonce cases.
 The AES-192-GCM empty known answer is also recorded in
 [BoringSSL's NIST vector transcription](https://boringssl.googlesource.com/boringssl/%2B/e8c862cf1421/crypto/cipher/test/aes_192_gcm_tests.txt).
-The [CCM generator](../../src/crypto/providers/aes-aead/make_vectors.py)
+The [CCM generator](../../src/internal/providers/aes-aead/make_vectors.py)
 checks independent CBC-MAC and counter formatting over an AES block
 provider against Python's AESCCM result. Frozen Go controls cover the
 AAD encoding boundary at 0xfeff and 0xff00, the maximum payload, and
@@ -43,7 +43,7 @@ before running, so the logs and artifacts stay on the project drive.
 
 ```powershell
 . .\tools\build\abc-env.ps1
-python -B src/crypto/providers/aes-aead/make_vectors.py --verify
+python -B src/internal/providers/aes-aead/make_vectors.py --verify
 python -B -m tools.compatibility.portfolio.aes_aead --inventory
 python -B -m tools.compatibility.portfolio.aes_aead --output (Join-Path $env:ABC_ARTIFACT_DIR 'aes-aead-replay')
 ```
@@ -62,13 +62,13 @@ local fixture. This adds 60 rows to the regular corpus.
 ```powershell
 $archive = Join-Path $env:ABC_ARTIFACT_DIR 'ccmtestvectors.zip'
 $cavp = Join-Path $env:ABC_ARTIFACT_DIR 'aes-ccm-vnt.txt'
-python -B src/crypto/providers/aes-aead/cavp.py $archive --output $cavp
-python -B src/crypto/providers/aes-aead/c/check.py --language c --ubsan --fixture $cavp
+python -B src/internal/providers/aes-aead/cavp.py $archive --output $cavp
+python -B src/internal/providers/aes-aead/c/check.py --language c --ubsan --fixture $cavp
 ```
 
 ## Formal scope
 
-The [Lean model](../../src/crypto/providers/aes-aead/rust/spec/README.md)
+The [Lean model](../../src/internal/providers/aes-aead/rust/spec/README.md)
 describes the CCM packet operations and exact obligations for their
 parameters, counters, AAD lengths, authentication outcome, and GCM
 profile bounds. Read the model hypotheses and audited theorem list

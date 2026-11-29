@@ -4,7 +4,7 @@
 
 The verifier selects the public `crate::apply_keystream` entry point and its
 reachable functions from `abc-chacha20` on the locked Cargo workspace with
-default features disabled. Charon and Aeneas translate the functions twice.
+default features disabled. Charon and Aeneas translate the functions to Lean.
 Lean checks the unmodified generated model against independent bitvector
 specifications of the RFC 8439 block and stream and audits the theorems'
 axioms. [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439.html#section-2.1)
@@ -21,7 +21,7 @@ node tools/verification/chacha20/check.mjs
 
 The report under `.abc/chacha20-extraction/` records the Rust subject,
 proof files, tool versions, binary digests, extracted file digests and
-axiom audit. The generated Lean files must match between the two runs.
+axiom audit.
 The `theorems` field retains the byte block audit. The `streamModel`
 field audits the stream specification and its block-provider composition.
 The `sourceStream` field audits eight exact source theorems.

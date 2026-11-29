@@ -1,4 +1,4 @@
-import { asUint8Array } from '../../../../inputs/bytes.mjs';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mjs';
 
 // Byte-oriented FIPS 180-4 SHA-256 with a circular message schedule.
 const BLOCK_SIZE = 64;

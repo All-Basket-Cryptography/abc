@@ -94,7 +94,7 @@ def main():
         work = Path(directory).resolve()
         if not work.is_relative_to(temporary_root):
             raise ValueError("Temporary work directory is outside its established root")
-        javac_flags = ["--release", "17", "-Xlint:all", "-Werror"]
+        javac_flags = ["--release", "17"]
         dependencies = []
         target_test = TEST
         kotlin = None
@@ -123,7 +123,7 @@ def main():
 
             def build(name, source, imports):
                 output = work / f"{name}.jar"
-                run([*compiler, "-Xjdk-release=17", "-Werror", "-no-stdlib", "-no-reflect",
+                run([*compiler, "-Xjdk-release=17", "-no-stdlib", "-no-reflect",
                      "-classpath", classpath(imports), "-d", str(output), str(source)])
                 return output
 

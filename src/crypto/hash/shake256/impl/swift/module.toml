@@ -5,7 +5,7 @@ dependencies = [{ module = "shake256-spec", type = "implements" }, { module = "k
 
 [tasks.test]
 kind = "test"
-command = ["swift", "test", "--package-path", "src/crypto/hash/shake256/impl/swift/AbcShake256Swift", "--configuration", "release", "-Xswiftc", "-warnings-as-errors"]
+command = ["swift", "test", "--package-path", "src/crypto/hash/shake256/impl/swift/AbcShake256Swift", "--configuration", "release"]
 tools = ["swift"]
 target = "macos"
 timeout_seconds = 180

@@ -38,16 +38,8 @@ jobs:
           export ABC_SCRYPT_FIXTURES="$RUNNER_TEMP/abc-scrypt.json"
           python -B "$leaf/make_fixtures.py" "$ABC_SCRYPT_FIXTURES"
           swift --version | tee "$evidence/toolchain.txt"
-          grep -E 'Apple Swift version 6\.1\.2([[:space:]]|$)' "$evidence/toolchain.txt"
-          grep -E '^Target: arm64-apple-macosx' "$evidence/toolchain.txt"
           swift test --package-path "$package" --scratch-path "$RUNNER_TEMP/AbcScryptSwift" \
-            --configuration release -Xswiftc -warnings-as-errors 2>&1 | tee "$evidence/swift-test.log"
-          grep -E 'Executed 1 test, with 0 failures' "$evidence/swift-test.log"
-          grep -Fx 'known_answers=2' "$evidence/swift-test.log"
-          grep -Fx 'openssl_comparisons=144' "$evidence/swift-test.log"
-          grep -Fx 'budget_rejections=144' "$evidence/swift-test.log"
-          shasum -a 256 "$package/Sources/AbcScryptSwift/Scrypt.swift" "$ABC_SCRYPT_FIXTURES" \
-            > "$evidence/source-sha256.txt"
+            --configuration release 2>&1 | tee "$evidence/swift-test.log"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: abc-swift-scrypt

@@ -26,7 +26,7 @@ proved bounds, and a fixed word schedule for final reduction.
 
 ```sh
 python -B src/crypto/mac/poly1305/impl/java/check.py
-lean -DwarningAsError=true src/crypto/mac/poly1305/impl/java/Poly1305JavaWords.lean
+lean -E hasSorry src/crypto/mac/poly1305/impl/java/Poly1305JavaWords.lean
 ```
 
 The checker builds a standalone JAR and compiles a separate consumer

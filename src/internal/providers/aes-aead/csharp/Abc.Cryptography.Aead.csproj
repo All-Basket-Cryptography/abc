@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tests/**/*.cs" />
+    <Compile Include="../../../../crypto/aead/aes128-ccm/impl/csharp/Aes128Ccm.cs" />
+    <Compile Include="../../../../crypto/aead/aes192-ccm/impl/csharp/Aes192Ccm.cs" />
+    <Compile Include="../../../../crypto/aead/aes256-ccm/impl/csharp/Aes256Ccm.cs" />
+    <Compile Include="../../../../crypto/aead/aes192-gcm/impl/csharp/Aes192Gcm.cs" />
+    <PackageReference Include="BouncyCastle.Cryptography" Version="[2.7.0]" />
+  </ItemGroup>
+</Project>

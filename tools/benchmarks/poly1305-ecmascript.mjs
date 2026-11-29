@@ -62,7 +62,7 @@ for (const [language, extension] of [['javascript', 'mjs'], ['typescript', 'mts'
   const aead = `src/crypto/aead/chacha20-poly1305/impl/${language}/chacha20poly1305.${extension}`;
   for (const [index, root] of roots.entries()) {
     for (const path of [mac, aead, `src/crypto/cipher/chacha20/impl/${language}/chacha20.${extension}`,
-      `src/crypto/inputs/bytes.${extension}`]) sources[index][path] = digest(resolve(root, path));
+      `src/internal/inputs/bytes.${extension}`]) sources[index][path] = digest(resolve(root, path));
   }
   for (const [profile, path] of [['poly1305', mac], ['chacha20-poly1305', aead]]) {
     const modules = await Promise.all(roots.map(root => import(pathToFileURL(resolve(root, path)).href)));

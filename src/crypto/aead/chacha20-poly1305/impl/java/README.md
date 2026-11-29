@@ -30,7 +30,7 @@ a lower limit.
 
 ```sh
 python -B src/crypto/aead/chacha20-poly1305/impl/java/check.py
-lean -DwarningAsError=true src/crypto/aead/chacha20-poly1305/impl/java/ChaCha20Poly1305JavaBounds.lean
+lean -E hasSorry src/crypto/aead/chacha20-poly1305/impl/java/ChaCha20Poly1305JavaBounds.lean
 ```
 
 The checker builds three separate SDK JARs and compiles a consumer

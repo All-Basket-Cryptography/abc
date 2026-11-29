@@ -4,7 +4,6 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <PackageId>Abc.Cryptography.Research</PackageId>
     <Version>0.1.0</Version>
     <Authors>All-Basket Cryptography</Authors>

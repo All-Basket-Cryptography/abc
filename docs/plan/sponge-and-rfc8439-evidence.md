@@ -45,7 +45,7 @@ The ECMAScript AEAD reads the same fixed-length byte view for authentication
 and decryption. Native typed-array accessors establish the backing store and
 byte range. The tests cover custom array accessors, nonzero offsets and rejection
 of shared, detached and out-of-bounds views.
-[Input regression tests](../../src/crypto/inputs/bytes.test.mjs)
+[Input regression tests](../../src/internal/inputs/bytes.test.mjs)
 
 ## Performance evidence
 

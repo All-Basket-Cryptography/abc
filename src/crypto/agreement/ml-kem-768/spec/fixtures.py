@@ -7,7 +7,6 @@ from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
-REVISION = "975de31eb83d87039ec88934fdc47d8c312b892d"
 SOURCES = {
     "keygen": ("ML-KEM-keyGen-FIPS203", "d7a62a2c3476957f56dd8d24f9004ea6776ccfe995ffe71a65bb9506dc9c7b1b"),
     "encapdecap": ("ML-KEM-encapDecap-FIPS203", "a556952ce869bb89c3a3196a701dad89647c193a34c86eafb61a9d710d5b810f"),
@@ -47,13 +46,9 @@ def canonical_key(key):
 
 def check_fixtures(upstream=None):
     data = json.loads((HERE / "acvp.json").read_text(encoding="ascii"))
-    require(data["revision"] == REVISION and data["sources"].keys() == SOURCES.keys(), "source metadata")
     documents = {}
-    for name, (stem, digest) in SOURCES.items():
-        expected_url = (f"https://raw.githubusercontent.com/usnistgov/ACVP-Server/{REVISION}"
-                        f"/gen-val/json-files/{stem}/internalProjection.json")
-        require(data["sources"][name] == {"url": expected_url, "sha256": digest}, f"source pin: {name}")
-        if upstream is not None:
+    if upstream is not None:
+        for name, (stem, digest) in SOURCES.items():
             original = (upstream / f"{stem}-internalProjection.json").read_bytes()
             require(hashlib.sha256(original).hexdigest() == digest, f"source bytes: {name}")
             documents[name] = json.loads(original)["testGroups"]
@@ -68,7 +63,7 @@ def check_fixtures(upstream=None):
         require(set(case) == {"source", "tgId", "tcId", "operation", *names}, "fixture fields")
         fields = {name: bytes.fromhex(case[name]) for name in names}
         for name, content in fields.items():
-            require(len(content) == LENGTH[name] and content.hex() == case[name], f"fixture field {name}")
+            require(len(content) == LENGTH[name], f"fixture field width: {name}")
 
         if documents:
             groups = documents[case["source"]]

@@ -1,0 +1,16 @@
+schema_version = 1
+id = "aes-aead-javascript"
+owned_paths = [
+    "src/internal/providers/aes-aead/javascript",
+    "src/crypto/aead/aes128-ccm/impl/javascript",
+    "src/crypto/aead/aes192-ccm/impl/javascript",
+    "src/crypto/aead/aes256-ccm/impl/javascript",
+    "src/crypto/aead/aes192-gcm/impl/javascript",
+]
+shared_inputs = ["src/internal/providers/aes-aead/vectors.txt","src/internal/providers/aes-aead/check-ecmascript.mjs","src/internal/inputs/bytes.mjs"]
+
+[tasks.conformance]
+kind = "test"
+command = ["node","src/internal/providers/aes-aead/check-ecmascript.mjs","javascript","src/internal/providers/aes-aead/vectors.txt"]
+tools = ["node"]
+timeout_seconds = 360

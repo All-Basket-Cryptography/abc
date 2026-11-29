@@ -1,0 +1,45 @@
+schema_version = 1
+id = "extended-rust"
+owned_paths = [
+    "src/internal/providers/extended/rust",
+    "src/crypto/hash/sha224/impl/rust",
+    "src/crypto/hash/sha384/impl/rust",
+    "src/crypto/hash/sha512-224/impl/rust",
+    "src/crypto/hash/sha512-256/impl/rust",
+    "src/crypto/hash/sha3-224/impl/rust",
+    "src/crypto/hash/sha3-384/impl/rust",
+    "src/crypto/hash/sha3-512/impl/rust",
+    "src/crypto/hash/shake128/impl/rust",
+    "src/crypto/hash/blake2s/impl/rust",
+    "src/crypto/mac/hmac-sha384/impl/rust",
+    "src/crypto/mac/hmac-sha512/impl/rust",
+    "src/crypto/mac/hmac-sha3-256/impl/rust",
+    "src/crypto/mac/hmac-sha3-512/impl/rust",
+    "src/crypto/kdf/hkdf-sha384/impl/rust",
+    "src/crypto/kdf/hkdf-sha512/impl/rust",
+    "src/crypto/kdf/pbkdf2-hmac-sha384/impl/rust",
+    "src/crypto/kdf/pbkdf2-hmac-sha512/impl/rust",
+    "src/crypto/cipher/aes128/impl/rust",
+    "src/crypto/cipher/aes192/impl/rust",
+    "src/crypto/aead/aes128-gcm/impl/rust",
+]
+shared_inputs = ["src/internal/providers/extended/vectors.txt"]
+cargo_manifests = ["src/internal/providers/extended/rust/Cargo.toml"]
+
+[tasks.conformance]
+kind = "test"
+command = ["cargo","+1.92.0","run","--release","--locked","--offline","--manifest-path","src/internal/providers/extended/rust/Cargo.toml","-p","abc-extended-vectors","--bin","abc-extended-kat","--","src/internal/providers/extended/vectors.txt"]
+tools = ["cargo","rustc","rustup"]
+timeout_seconds = 360
+
+[tasks.boundaries]
+kind = "test"
+command = ["cargo", "+1.92.0", "test", "--workspace", "--release", "--locked", "--offline", "--manifest-path", "src/internal/providers/extended/rust/Cargo.toml"]
+tools = ["cargo", "rustc", "rustup"]
+timeout_seconds = 360
+
+[tasks.contracts]
+kind = "formal"
+command = ["lean", "-E", "hasSorry", "src/internal/providers/extended/rust/spec/Contracts.lean"]
+tools = ["lean"]
+timeout_seconds = 120

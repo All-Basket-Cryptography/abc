@@ -1,0 +1,16 @@
+schema_version = 1
+id = "aes-aead-java"
+owned_paths = [
+  "src/internal/providers/aes-aead/java",
+  "src/crypto/aead/aes128-ccm/impl/java",
+  "src/crypto/aead/aes192-ccm/impl/java",
+  "src/crypto/aead/aes256-ccm/impl/java",
+  "src/crypto/aead/aes192-gcm/impl/java",
+]
+shared_inputs = ["src/internal/providers/aes-aead/vectors.txt","src/crypto/kdf/argon2id/impl/java/bc_provider.py","src/crypto/kdf/argon2id/impl/java/bcprov.toml","src/internal/providers/profile_sources.py"]
+
+[tasks.conformance]
+kind = "test"
+command = ["python","-B","src/internal/providers/aes-aead/java/check.py","--language","java"]
+tools = ["python","java","javac"]
+timeout_seconds = 360

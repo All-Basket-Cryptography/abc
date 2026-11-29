@@ -75,8 +75,8 @@ Run the models with Lean 4.31.0. The 20 composition results report only
 the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
-lean -DwarningAsError=true src/crypto/aead/aes256-gcm/spec/Aes256GcmBounds.lean
-lean -DwarningAsError=true src/crypto/aead/aes256-gcm/spec/Aes256GcmComposition.lean
+lean -E hasSorry src/crypto/aead/aes256-gcm/spec/Aes256GcmBounds.lean
+lean -E hasSorry src/crypto/aead/aes256-gcm/spec/Aes256GcmComposition.lean
 ```
 
 ## Design literature

@@ -23,8 +23,8 @@ python src/crypto/hash/sha256/sdk/android/emulator_test.py
 ```
 
 The consumer project links the exact AAR from its `libs` directory. The runtime
-check creates its own Android API 36 virtual device and ADB server. It checks
-the `abc` vector, split updates, provider identity, close, and reset.
+check creates its own Android API 36 virtual device and ADB server. Its
+instrumentation verifies the `abc` vector, split updates, close, and reset.
 Physical device runs and platform assurance are tracked separately.
 [Android AAR format](https://developer.android.com/studio/projects/android-library)
 [NDK toolchain targets](https://developer.android.com/ndk/guides/other_build_systems)

@@ -1,4 +1,4 @@
-import { asUint8Array } from '../../../../inputs/bytes.mjs';
+import { asUint8Array } from '../../../../../internal/inputs/bytes.mjs';
 import { derive as pbkdf2, MAX_OUTPUT_BYTES } from '../../../pbkdf2-hmac-sha256/impl/javascript/pbkdf2.mjs';
 
 // RFC 7914 with same-language PBKDF2-HMAC-SHA-256 and a reusable ROMix table.

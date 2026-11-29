@@ -1,0 +1,34 @@
+schema_version = 1
+id = "extended-swift"
+owned_paths = [
+  "src/internal/providers/extended/Package.swift",
+    "src/internal/providers/extended/swift",
+    "src/crypto/hash/sha224/impl/swift",
+    "src/crypto/hash/sha384/impl/swift",
+    "src/crypto/hash/sha512-224/impl/swift",
+    "src/crypto/hash/sha512-256/impl/swift",
+    "src/crypto/hash/sha3-224/impl/swift",
+    "src/crypto/hash/sha3-384/impl/swift",
+    "src/crypto/hash/sha3-512/impl/swift",
+    "src/crypto/hash/shake128/impl/swift",
+    "src/crypto/hash/blake2s/impl/swift",
+    "src/crypto/mac/hmac-sha384/impl/swift",
+    "src/crypto/mac/hmac-sha512/impl/swift",
+    "src/crypto/mac/hmac-sha3-256/impl/swift",
+    "src/crypto/mac/hmac-sha3-512/impl/swift",
+    "src/crypto/kdf/hkdf-sha384/impl/swift",
+    "src/crypto/kdf/hkdf-sha512/impl/swift",
+    "src/crypto/kdf/pbkdf2-hmac-sha384/impl/swift",
+    "src/crypto/kdf/pbkdf2-hmac-sha512/impl/swift",
+    "src/crypto/cipher/aes128/impl/swift",
+    "src/crypto/cipher/aes192/impl/swift",
+    "src/crypto/aead/aes128-gcm/impl/swift",
+]
+shared_inputs = ["src/crypto/Package.swift", "tools/compatibility/portfolio/swift", "src/internal/providers/extended/vectors.txt"]
+
+[tasks.conformance]
+kind = "test"
+command = ["swift","run","--package-path","tools/compatibility/portfolio/swift","--scratch-path",".abc/swift-extended","--configuration","release","abc-extended-kat","src/internal/providers/extended/vectors.txt"]
+tools = ["swift","pkg-config"]
+timeout_seconds = 360
+target = "macos-arm64"

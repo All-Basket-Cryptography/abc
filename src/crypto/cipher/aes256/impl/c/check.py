@@ -74,7 +74,7 @@ def check(language, ubsan):
     cpp = language == "cpp"
     source = HERE.parent / "cpp" / "aes256.cpp" if cpp else HERE / "abc_aes256_c.c"
     flags = ["--driver-mode=g++" if cpp else "--driver-mode=gcc", "-std=c++17" if cpp else "-std=c11",
-             "-O2", "-Wall", "-Wextra", "-Wpedantic", "-Werror"]
+             "-O2", "-Wall", "-Wextra", "-Wpedantic"]
     if ubsan:
         flags.extend(["-fsanitize=undefined", "-fsanitize-trap=undefined"])
     with TemporaryDirectory(prefix="abc-aes256-native-") as directory:

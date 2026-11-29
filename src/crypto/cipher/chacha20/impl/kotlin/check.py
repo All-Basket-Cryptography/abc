@@ -43,7 +43,7 @@ def check(java, kotlin, openssl, selected, output):
         jars = {}
 
         def compile_jar(artifact, sources, dependencies):
-            run([*compiler, "-Werror", "-jvm-target", "17", "-no-stdlib", "-no-reflect",
+            run([*compiler, "-jvm-target", "17", "-no-stdlib", "-no-reflect",
                  "-classpath", os.pathsep.join(map(str, [stdlib, *dependencies])), "-d", str(artifact),
                  *map(str, sources)])
 

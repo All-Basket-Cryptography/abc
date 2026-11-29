@@ -58,7 +58,7 @@ jobs:
           tar --zstd -xf "$lean_archive" -C "$RUNNER_TEMP"
           printf '%s\n' "$RUNNER_TEMP/lean-4.31.0-linux/bin" >> "$GITHUB_PATH"
           printf 'ABC_AENEAS_ROOT=%s\n' "$aeneas" >> "$GITHUB_ENV"
-      - name: Repeat extraction and compare generated models
+      - name: Extract the Rust model
         run: node tools/verification/poly1305/check.mjs
       - name: Replay the source proof and audit its axioms
         shell: bash
@@ -87,7 +87,6 @@ jobs:
             .abc/poly1305-extraction/run-*/*.log
             .abc/poly1305-extraction/run-*/*.llbc
             .abc/poly1305-extraction/run-*/first/**/*.lean
-            .abc/poly1305-extraction/run-*/second/**/*.lean
             .abc/poly1305-replay/run-*/result.json
             .abc/poly1305-replay/run-*/*.log
           if-no-files-found: warn
