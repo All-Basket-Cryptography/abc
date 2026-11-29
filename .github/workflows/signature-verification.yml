@@ -5,7 +5,6 @@ on:
     paths:
       - '.github/workflows/signature-verification.yml'
       - 'src/internal/providers/signature-verification/**'
-      - 'src/internal/providers/interop/spec/check.py'
       - 'src/internal/providers/csharp/global.json'
       - 'src/internal/providers/profile_sources.py'
       - 'src/crypto/signature/**'
@@ -27,7 +26,6 @@ on:
     paths:
       - '.github/workflows/signature-verification.yml'
       - 'src/internal/providers/signature-verification/**'
-      - 'src/internal/providers/interop/spec/check.py'
       - 'src/internal/providers/csharp/global.json'
       - 'src/internal/providers/profile_sources.py'
       - 'src/crypto/signature/**'
