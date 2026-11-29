@@ -10,6 +10,8 @@ exit status, and the SHA-256 of its log. A missing executable, timed-out
 command or changed input leaves the result unsuccessful.
 [Scope, standards and profile list](../../../docs/plan/multi-language-qualification.md)
 
+For the second set of 20 profiles, use the [extended runner and qualification](../../../docs/plan/extended-qualification.md). The original runner retains its receipt format.
+
 Run the module from the repository root with Python 3.11 or later. Select
 lanes whose native compilers and locked providers are available on the
 host. Each leaf's README documents its tool version, platform and

@@ -48,6 +48,8 @@ OpenSSL 3.5.4, the 4,096-byte medians were as follows.
 | SHAKE256 | 152.824 µs | 152.724 µs | 6.946 µs |
 ## Profile portfolio benchmark
 
+The [extended benchmark](extended.mjs) separately checks and times 23 public workloads for the second set of 20 profiles. Run `node tools/benchmarks/extended.mjs` from the repository root. [Workloads, baseline, and saved results](../../docs/plan/extended-qualification.md#benchmarks)
+
 The Node 24.12.0 benchmark runs one public workload for each of the 20
 SDK profiles. It calls the JavaScript and TypeScript APIs and uses the
 corresponding direct Node OpenSSL operation when the runtime exposes it.
