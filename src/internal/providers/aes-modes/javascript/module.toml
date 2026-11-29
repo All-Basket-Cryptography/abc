@@ -1,0 +1,33 @@
+schema_version = 1
+id = "aes-modes-javascript"
+owned_paths = [
+    "src/internal/providers/aes-modes/javascript",
+    "src/crypto/cipher/aes128-cbc/impl/javascript",
+    "src/crypto/cipher/aes192-cbc/impl/javascript",
+    "src/crypto/cipher/aes256-cbc/impl/javascript",
+    "src/crypto/cipher/aes128-ctr/impl/javascript",
+    "src/crypto/cipher/aes192-ctr/impl/javascript",
+    "src/crypto/cipher/aes256-ctr/impl/javascript",
+    "src/crypto/mac/aes128-cmac/impl/javascript",
+    "src/crypto/mac/aes192-cmac/impl/javascript",
+    "src/crypto/mac/aes256-cmac/impl/javascript",
+    "src/crypto/aead/aes128-siv/impl/javascript",
+    "src/crypto/aead/aes192-siv/impl/javascript",
+    "src/crypto/aead/aes256-siv/impl/javascript",
+    "src/crypto/cipher/aes128-kw/impl/javascript",
+    "src/crypto/cipher/aes192-kw/impl/javascript",
+    "src/crypto/cipher/aes256-kw/impl/javascript",
+    "src/crypto/cipher/aes128-kwp/impl/javascript",
+    "src/crypto/cipher/aes192-kwp/impl/javascript",
+    "src/crypto/cipher/aes256-kwp/impl/javascript",
+    "src/crypto/cipher/aes128-xts/impl/javascript",
+    "src/crypto/cipher/aes256-xts/impl/javascript",
+]
+shared_inputs = ["src/internal/providers/aes-modes/vectors.txt"]
+dependencies = [{ module = "crypto-byte-views-ecmascript", type = "calls" }]
+
+[tasks.conformance]
+kind = "test"
+command = ["node", "src/internal/providers/aes-modes/javascript/check.mjs", "src/internal/providers/aes-modes/vectors.txt"]
+tools = ["node"]
+timeout_seconds = 120

@@ -1,0 +1,37 @@
+[package]
+name = "abc-aes-modes"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
+
+[workspace]
+members = [
+    "vectors",
+    "../../../../crypto/cipher/aes128-cbc/impl/rust",
+    "../../../../crypto/cipher/aes192-cbc/impl/rust",
+    "../../../../crypto/cipher/aes256-cbc/impl/rust",
+    "../../../../crypto/cipher/aes128-ctr/impl/rust",
+    "../../../../crypto/cipher/aes192-ctr/impl/rust",
+    "../../../../crypto/cipher/aes256-ctr/impl/rust",
+    "../../../../crypto/mac/aes128-cmac/impl/rust",
+    "../../../../crypto/mac/aes192-cmac/impl/rust",
+    "../../../../crypto/mac/aes256-cmac/impl/rust",
+    "../../../../crypto/aead/aes128-siv/impl/rust",
+    "../../../../crypto/aead/aes192-siv/impl/rust",
+    "../../../../crypto/aead/aes256-siv/impl/rust",
+    "../../../../crypto/cipher/aes128-kw/impl/rust",
+    "../../../../crypto/cipher/aes192-kw/impl/rust",
+    "../../../../crypto/cipher/aes256-kw/impl/rust",
+    "../../../../crypto/cipher/aes128-kwp/impl/rust",
+    "../../../../crypto/cipher/aes192-kwp/impl/rust",
+    "../../../../crypto/cipher/aes256-kwp/impl/rust",
+    "../../../../crypto/cipher/aes128-xts/impl/rust",
+    "../../../../crypto/cipher/aes256-xts/impl/rust",
+]
+
+[dependencies]
+aes = { version = "=0.9.3", default-features = false, features = ["zeroize"] }
+subtle = { version = "=2.6.1", default-features = false }
+zeroize = { version = "=1.9.2", default-features = false, features = ["alloc"] }

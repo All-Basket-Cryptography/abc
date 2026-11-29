@@ -16,6 +16,7 @@ confidentiality require protocol support. [RFC 2104](https://www.rfc-editor.org/
 | [KMAC128](kmac128/README.md) · [KMAC256](kmac256/README.md) | cSHAKE-based keyed MAC with an encoded tag length and optional protocol customization. |
 | [KMACXOF128](kmacxof128/README.md) · [KMACXOF256](kmacxof256/README.md) | Keyed extendable output for protocols that explicitly specify a KMACXOF PRF or tag. |
 | [Poly1305](poly1305/README.md) | Fresh, unpredictable 32-byte key per message and 16-byte tag. ChaCha20-Poly1305 derives the key from a unique nonce. |
+| AES-CMAC · [128](aes128-cmac/README.md) · [192](aes192-cmac/README.md) · [256](aes256-cmac/README.md) | AES-based authentication with a full 16-byte tag. Use the AES key width and exact bytes specified by the protocol. |
 
 Each algorithm page links 11 language implementations and identifies the
 tested provider paths and proof claims. Use [AEAD](../aead/README.md) when the

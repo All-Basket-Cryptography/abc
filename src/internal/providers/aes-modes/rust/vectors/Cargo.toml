@@ -1,0 +1,30 @@
+[package]
+name = "abc-aes-modes-vectors"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+abc-aes-modes = { path = ".." }
+abc-aes128-cbc = { path = "../../../../../crypto/cipher/aes128-cbc/impl/rust" }
+abc-aes192-cbc = { path = "../../../../../crypto/cipher/aes192-cbc/impl/rust" }
+abc-aes256-cbc = { path = "../../../../../crypto/cipher/aes256-cbc/impl/rust" }
+abc-aes128-ctr = { path = "../../../../../crypto/cipher/aes128-ctr/impl/rust" }
+abc-aes192-ctr = { path = "../../../../../crypto/cipher/aes192-ctr/impl/rust" }
+abc-aes256-ctr = { path = "../../../../../crypto/cipher/aes256-ctr/impl/rust" }
+abc-aes128-cmac = { path = "../../../../../crypto/mac/aes128-cmac/impl/rust" }
+abc-aes192-cmac = { path = "../../../../../crypto/mac/aes192-cmac/impl/rust" }
+abc-aes256-cmac = { path = "../../../../../crypto/mac/aes256-cmac/impl/rust" }
+abc-aes128-siv = { path = "../../../../../crypto/aead/aes128-siv/impl/rust" }
+abc-aes192-siv = { path = "../../../../../crypto/aead/aes192-siv/impl/rust" }
+abc-aes256-siv = { path = "../../../../../crypto/aead/aes256-siv/impl/rust" }
+abc-aes128-kw = { path = "../../../../../crypto/cipher/aes128-kw/impl/rust" }
+abc-aes192-kw = { path = "../../../../../crypto/cipher/aes192-kw/impl/rust" }
+abc-aes256-kw = { path = "../../../../../crypto/cipher/aes256-kw/impl/rust" }
+abc-aes128-kwp = { path = "../../../../../crypto/cipher/aes128-kwp/impl/rust" }
+abc-aes192-kwp = { path = "../../../../../crypto/cipher/aes192-kwp/impl/rust" }
+abc-aes256-kwp = { path = "../../../../../crypto/cipher/aes256-kwp/impl/rust" }
+abc-aes128-xts = { path = "../../../../../crypto/cipher/aes128-xts/impl/rust" }
+abc-aes256-xts = { path = "../../../../../crypto/cipher/aes256-xts/impl/rust" }

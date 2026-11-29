@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="AesModesProvider.cs" />
+    <Compile Include="../../../../crypto/cipher/aes128-cbc/impl/csharp/Aes128Cbc.cs" />
+    <Compile Include="../../../../crypto/cipher/aes192-cbc/impl/csharp/Aes192Cbc.cs" />
+    <Compile Include="../../../../crypto/cipher/aes256-cbc/impl/csharp/Aes256Cbc.cs" />
+    <Compile Include="../../../../crypto/cipher/aes128-ctr/impl/csharp/Aes128Ctr.cs" />
+    <Compile Include="../../../../crypto/cipher/aes192-ctr/impl/csharp/Aes192Ctr.cs" />
+    <Compile Include="../../../../crypto/cipher/aes256-ctr/impl/csharp/Aes256Ctr.cs" />
+    <Compile Include="../../../../crypto/mac/aes128-cmac/impl/csharp/Aes128Cmac.cs" />
+    <Compile Include="../../../../crypto/mac/aes192-cmac/impl/csharp/Aes192Cmac.cs" />
+    <Compile Include="../../../../crypto/mac/aes256-cmac/impl/csharp/Aes256Cmac.cs" />
+    <Compile Include="../../../../crypto/aead/aes128-siv/impl/csharp/Aes128Siv.cs" />
+    <Compile Include="../../../../crypto/aead/aes192-siv/impl/csharp/Aes192Siv.cs" />
+    <Compile Include="../../../../crypto/aead/aes256-siv/impl/csharp/Aes256Siv.cs" />
+    <Compile Include="../../../../crypto/cipher/aes128-kw/impl/csharp/Aes128Kw.cs" />
+    <Compile Include="../../../../crypto/cipher/aes192-kw/impl/csharp/Aes192Kw.cs" />
+    <Compile Include="../../../../crypto/cipher/aes256-kw/impl/csharp/Aes256Kw.cs" />
+    <Compile Include="../../../../crypto/cipher/aes128-kwp/impl/csharp/Aes128Kwp.cs" />
+    <Compile Include="../../../../crypto/cipher/aes192-kwp/impl/csharp/Aes192Kwp.cs" />
+    <Compile Include="../../../../crypto/cipher/aes256-kwp/impl/csharp/Aes256Kwp.cs" />
+    <Compile Include="../../../../crypto/cipher/aes128-xts/impl/csharp/Aes128Xts.cs" />
+    <Compile Include="../../../../crypto/cipher/aes256-xts/impl/csharp/Aes256Xts.cs" />
+  </ItemGroup>
+</Project>

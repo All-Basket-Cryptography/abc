@@ -1,0 +1,26 @@
+schema_version = 1
+id = "aes-modes"
+owner = "integration"
+owned_paths = [
+    "src/internal/providers/aes-modes",
+    "src/crypto/cipher/aes128-cbc",
+    "src/crypto/cipher/aes192-cbc",
+    "src/crypto/cipher/aes256-cbc",
+    "src/crypto/cipher/aes128-ctr",
+    "src/crypto/cipher/aes192-ctr",
+    "src/crypto/cipher/aes256-ctr",
+    "src/crypto/mac/aes128-cmac",
+    "src/crypto/mac/aes192-cmac",
+    "src/crypto/mac/aes256-cmac",
+    "src/crypto/aead/aes128-siv",
+    "src/crypto/aead/aes192-siv",
+    "src/crypto/aead/aes256-siv",
+    "src/crypto/cipher/aes128-kw",
+    "src/crypto/cipher/aes192-kw",
+    "src/crypto/cipher/aes256-kw",
+    "src/crypto/cipher/aes128-kwp",
+    "src/crypto/cipher/aes192-kwp",
+    "src/crypto/cipher/aes256-kwp",
+    "src/crypto/cipher/aes128-xts",
+    "src/crypto/cipher/aes256-xts",
+]

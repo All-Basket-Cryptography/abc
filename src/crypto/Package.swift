@@ -5,6 +5,26 @@ let package = Package(
     name: "AbcCrypto",
     platforms: [.macOS(.v13)],
     products: [
+        .library(name: "AbcAes128Cbc", targets: ["AbcAes128Cbc"]),
+        .library(name: "AbcAes192Cbc", targets: ["AbcAes192Cbc"]),
+        .library(name: "AbcAes256Cbc", targets: ["AbcAes256Cbc"]),
+        .library(name: "AbcAes128Ctr", targets: ["AbcAes128Ctr"]),
+        .library(name: "AbcAes192Ctr", targets: ["AbcAes192Ctr"]),
+        .library(name: "AbcAes256Ctr", targets: ["AbcAes256Ctr"]),
+        .library(name: "AbcAes128Cmac", targets: ["AbcAes128Cmac"]),
+        .library(name: "AbcAes192Cmac", targets: ["AbcAes192Cmac"]),
+        .library(name: "AbcAes256Cmac", targets: ["AbcAes256Cmac"]),
+        .library(name: "AbcAes128Siv", targets: ["AbcAes128Siv"]),
+        .library(name: "AbcAes192Siv", targets: ["AbcAes192Siv"]),
+        .library(name: "AbcAes256Siv", targets: ["AbcAes256Siv"]),
+        .library(name: "AbcAes128Kw", targets: ["AbcAes128Kw"]),
+        .library(name: "AbcAes192Kw", targets: ["AbcAes192Kw"]),
+        .library(name: "AbcAes256Kw", targets: ["AbcAes256Kw"]),
+        .library(name: "AbcAes128Kwp", targets: ["AbcAes128Kwp"]),
+        .library(name: "AbcAes192Kwp", targets: ["AbcAes192Kwp"]),
+        .library(name: "AbcAes256Kwp", targets: ["AbcAes256Kwp"]),
+        .library(name: "AbcAes128Xts", targets: ["AbcAes128Xts"]),
+        .library(name: "AbcAes256Xts", targets: ["AbcAes256Xts"]),
         .library(name: "AbcSha224", targets: ["AbcSha224"]),
         .library(name: "AbcSha384", targets: ["AbcSha384"]),
         .library(name: "AbcSha512224", targets: ["AbcSha512224"]),
@@ -73,6 +93,7 @@ let package = Package(
         .library(name: "AbcKbkdfKmac256", targets: ["AbcKbkdfKmac256"]),
     ],
     dependencies: [
+        .package(path: "../internal/providers/aes-modes"),
         .package(path: "../internal/providers/extended"),
         .package(path: "../internal/providers/aes-aead"),
         .package(path: "../internal/providers/xchacha"),
@@ -80,6 +101,66 @@ let package = Package(
         .package(path: "../internal/providers/key-derivation"),
     ],
     targets: [
+        .target(name: "AbcAes128Cbc", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "cipher/aes128-cbc/impl/swift"),
+        .target(name: "AbcAes192Cbc", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "cipher/aes192-cbc/impl/swift"),
+        .target(name: "AbcAes256Cbc", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "cipher/aes256-cbc/impl/swift"),
+        .target(name: "AbcAes128Ctr", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "cipher/aes128-ctr/impl/swift"),
+        .target(name: "AbcAes192Ctr", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "cipher/aes192-ctr/impl/swift"),
+        .target(name: "AbcAes256Ctr", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "cipher/aes256-ctr/impl/swift"),
+        .target(name: "AbcAes128Cmac", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "mac/aes128-cmac/impl/swift"),
+        .target(name: "AbcAes192Cmac", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "mac/aes192-cmac/impl/swift"),
+        .target(name: "AbcAes256Cmac", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "mac/aes256-cmac/impl/swift"),
+        .target(name: "AbcAes128Siv", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "aead/aes128-siv/impl/swift"),
+        .target(name: "AbcAes192Siv", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "aead/aes192-siv/impl/swift"),
+        .target(name: "AbcAes256Siv", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "aead/aes256-siv/impl/swift"),
+        .target(name: "AbcAes128Kw", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "cipher/aes128-kw/impl/swift"),
+        .target(name: "AbcAes192Kw", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "cipher/aes192-kw/impl/swift"),
+        .target(name: "AbcAes256Kw", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "cipher/aes256-kw/impl/swift"),
+        .target(name: "AbcAes128Kwp", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "cipher/aes128-kwp/impl/swift"),
+        .target(name: "AbcAes192Kwp", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "cipher/aes192-kwp/impl/swift"),
+        .target(name: "AbcAes256Kwp", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "cipher/aes256-kwp/impl/swift"),
+        .target(name: "AbcAes128Xts", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "cipher/aes128-xts/impl/swift"),
+        .target(name: "AbcAes256Xts", dependencies: [
+            .product(name: "AbcAesModes", package: "aes-modes"),
+        ], path: "cipher/aes256-xts/impl/swift"),
         .target(name: "AbcKbkdfCtrHmacSha256", dependencies: [
             .product(name: "AbcKeyDerivation", package: "key-derivation"),
         ], path: "kdf/kbkdf-ctr-hmac-sha256/impl/swift"),

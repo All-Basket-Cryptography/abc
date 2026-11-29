@@ -1,0 +1,32 @@
+schema_version = 1
+id = "aes-modes-python"
+owned_paths = [
+    "src/internal/providers/aes-modes/python",
+    "src/crypto/cipher/aes128-cbc/impl/python",
+    "src/crypto/cipher/aes192-cbc/impl/python",
+    "src/crypto/cipher/aes256-cbc/impl/python",
+    "src/crypto/cipher/aes128-ctr/impl/python",
+    "src/crypto/cipher/aes192-ctr/impl/python",
+    "src/crypto/cipher/aes256-ctr/impl/python",
+    "src/crypto/mac/aes128-cmac/impl/python",
+    "src/crypto/mac/aes192-cmac/impl/python",
+    "src/crypto/mac/aes256-cmac/impl/python",
+    "src/crypto/aead/aes128-siv/impl/python",
+    "src/crypto/aead/aes192-siv/impl/python",
+    "src/crypto/aead/aes256-siv/impl/python",
+    "src/crypto/cipher/aes128-kw/impl/python",
+    "src/crypto/cipher/aes192-kw/impl/python",
+    "src/crypto/cipher/aes256-kw/impl/python",
+    "src/crypto/cipher/aes128-kwp/impl/python",
+    "src/crypto/cipher/aes192-kwp/impl/python",
+    "src/crypto/cipher/aes256-kwp/impl/python",
+    "src/crypto/cipher/aes128-xts/impl/python",
+    "src/crypto/cipher/aes256-xts/impl/python",
+]
+shared_inputs = ["src/internal/providers/aes-modes/vectors.txt", "src/internal/providers/python/requirements-windows-x64.txt"]
+
+[tasks.conformance]
+kind = "test"
+command = ["python","-B", "src/internal/providers/aes-modes/python/check.py", "src/internal/providers/aes-modes/vectors.txt"]
+tools = ["python"]
+timeout_seconds = 120

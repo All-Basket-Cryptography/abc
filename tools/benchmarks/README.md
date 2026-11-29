@@ -1,5 +1,11 @@
 # Benchmarks
 
+For the 20 AES mode profiles, run
+`python -B -m tools.compatibility.portfolio.aes_modes --output .abc/aes-modes-benchmarks --bench`.
+The runner records conformance first, then measures seal or authenticate at
+16, 256 and 4,096 bytes. Select an installed language subset with
+`--languages`. [Methodology and parameters](../../docs/plan/aes-modes-qualification.md#benchmarks)
+
 [Tools](../README.md) · [Build setup](../build/README.md) · [Research reproducibility](../../docs/guides/reproducibility.md)
 
 Use these runners to measure the latency and throughput of an exact source revision, provider, and workload. The individual sections list the prerequisites, commands, and saved evidence for each measurement.

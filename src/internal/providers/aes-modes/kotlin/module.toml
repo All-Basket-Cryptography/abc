@@ -1,0 +1,40 @@
+schema_version = 1
+id = "aes-modes-kotlin"
+owned_paths = [
+  "src/internal/providers/aes-modes/kotlin",
+  "src/crypto/cipher/aes128-cbc/impl/kotlin",
+  "src/crypto/cipher/aes192-cbc/impl/kotlin",
+  "src/crypto/cipher/aes256-cbc/impl/kotlin",
+  "src/crypto/cipher/aes128-ctr/impl/kotlin",
+  "src/crypto/cipher/aes192-ctr/impl/kotlin",
+  "src/crypto/cipher/aes256-ctr/impl/kotlin",
+  "src/crypto/mac/aes128-cmac/impl/kotlin",
+  "src/crypto/mac/aes192-cmac/impl/kotlin",
+  "src/crypto/mac/aes256-cmac/impl/kotlin",
+  "src/crypto/aead/aes128-siv/impl/kotlin",
+  "src/crypto/aead/aes192-siv/impl/kotlin",
+  "src/crypto/aead/aes256-siv/impl/kotlin",
+  "src/crypto/cipher/aes128-kw/impl/kotlin",
+  "src/crypto/cipher/aes192-kw/impl/kotlin",
+  "src/crypto/cipher/aes256-kw/impl/kotlin",
+  "src/crypto/cipher/aes128-kwp/impl/kotlin",
+  "src/crypto/cipher/aes192-kwp/impl/kotlin",
+  "src/crypto/cipher/aes256-kwp/impl/kotlin",
+  "src/crypto/cipher/aes128-xts/impl/kotlin",
+  "src/crypto/cipher/aes256-xts/impl/kotlin",
+]
+shared_inputs = [
+  "src/internal/providers/aes-modes/vectors.txt",
+  "src/internal/providers/aes-modes/java/check.py",
+  "src/internal/providers/aes-modes/java/tests/Matrix.java",
+  "src/internal/providers/profile_sources.py",
+]
+
+dependencies = [{ module = "aes-modes-java", type = "calls" }]
+
+[tasks.conformance]
+kind = "test"
+command = ["python", "-B", "src/internal/providers/aes-modes/java/check.py", "--language", "kotlin"]
+tools = ["python", "java", "javac", "jar"]
+timeout_seconds = 240
+target = "kotlin-jvm-jdk17"
