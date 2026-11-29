@@ -8,3 +8,5 @@ Add `AbcXChaChaSwift` as a local Swift package and import `AbcXChaChaSwift`. `XC
 swift run --package-path src/crypto/providers/xchacha/swift --scratch-path .abc/swift-xchacha \
   --configuration release -Xswiftc -warnings-as-errors abc-xchacha-kat src/crypto/providers/xchacha/vectors.txt
 ```
+
+以 SwiftPM 加入 `AbcXChaChaSwift`。串流介面要求 `UInt32` 計數器，認證解密的結果是可選位元組陣列，無效參數會拋出例外。本方案以 Swift 實作子金鑰衍生並重用專案內的 Swift ChaCha20 和 Poly1305。

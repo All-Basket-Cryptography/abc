@@ -31,33 +31,34 @@ LANES = {
 }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--languages", nargs="+", choices=LANES)
+def replay_fixture(description, fixture_path, profiles, available):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--languages", nargs="+", choices=available)
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--inventory", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    fixture = (ROOT / FIXTURE).read_bytes()
+    fixture = (ROOT / fixture_path).read_bytes()
     digest = sha256(fixture).hexdigest()
     counts = Counter(line.split("|", 1)[0] for line in fixture.decode("ascii").splitlines()
                      if line and not line.startswith("#"))
-    if counts.keys() != PROFILES:
-        parser.error("Fixture coverage differs from the AEAD inventory")
+    if counts.keys() != profiles:
+        parser.error("Fixture coverage differs from the profile inventory")
     if args.inventory:
-        print(json.dumps({"languages": sorted(LANES), "profiles": counts, "cells": len(counts) * len(LANES)}, indent=2))
+        print(json.dumps({"languages": sorted(available), "profiles": counts,
+                          "cells": len(counts) * len(available)}, indent=2))
         return
     if not args.output or args.workers < 1:
         parser.error("Supply a new --output directory and positive --workers")
     output = args.output.resolve()
     output.mkdir(parents=True)
-    lanes = tuple(dict.fromkeys(args.languages or [lane for lane in LANES if lane != "swift" or sys.platform == "darwin"]))
+    lanes = tuple(dict.fromkeys(args.languages or [lane for lane in available if lane != "swift" or sys.platform == "darwin"]))
     git = ["git", "-C", str(ROOT)]
     head = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
     clean = not subprocess.check_output([*git, "status", "--porcelain"])
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
-        results = dict(executor.map(lambda lane: record(counts, lane, LANES[lane], output, digest), lanes))
-    unchanged = (ROOT / FIXTURE).read_bytes() == fixture
+        results = dict(executor.map(lambda lane: record(counts, lane, available[lane], output, digest), lanes))
+    unchanged = (ROOT / fixture_path).read_bytes() == fixture
     passed = unchanged and all(result["status"] == "passed" for result in results.values())
     report = {"head": head, "working_tree_clean": clean, "platform": platform.platform(),
               "status": "passed" if passed else "failed",
@@ -65,6 +66,10 @@ def main():
               "languages": results}
     (output / "result.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     raise SystemExit(0 if passed else 1)
+
+
+def main():
+    replay_fixture(__doc__, FIXTURE, PROFILES, LANES)
 
 
 if __name__ == "__main__":

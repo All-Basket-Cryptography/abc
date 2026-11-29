@@ -1,0 +1,10 @@
+schema_version = 1
+id = "xchacha-python"
+owned_paths = ["src/crypto/providers/xchacha/python"]
+shared_inputs = ["src/crypto/providers/xchacha/vectors.txt","src/crypto/providers/python/requirements-windows-x64.txt"]
+
+[tasks.conformance]
+kind = "test"
+command = ["python","-B","src/crypto/providers/xchacha/python/check.py","src/crypto/providers/xchacha/vectors.txt"]
+tools = ["python"]
+timeout_seconds = 360

@@ -52,6 +52,8 @@ The [extended benchmark](extended.mjs) separately checks and times 23 public wor
 
 The [AES AEAD benchmark](aes-aead.mjs) measures public seal and valid open workloads for the four additional profiles. [AES workload and samples](../../docs/plan/aes-aead-qualification.md#benchmarks)
 
+The [XChaCha benchmark](xchacha.mjs) measures public XOR, seal and authenticated open workloads for JavaScript and TypeScript. [XChaCha workload and samples](../../docs/plan/xchacha-qualification.md#benchmarks)
+
 The Node 24.12.0 benchmark runs one public workload for each of the 20
 SDK profiles. It calls the JavaScript and TypeScript APIs and uses the
 corresponding direct Node OpenSSL operation when the runtime exposes it.

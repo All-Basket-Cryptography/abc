@@ -8,3 +8,10 @@ command = ["python", "-B", "-m", "tools.compatibility.portfolio.replay", "--inve
 tools = ["python", "git"]
 target = "native"
 timeout_seconds = 45
+
+[tasks.xchacha-inventory]
+kind = "test"
+command = ["python", "-B", "-m", "tools.compatibility.portfolio.xchacha", "--inventory"]
+tools = ["python", "git"]
+target = "native"
+timeout_seconds = 45

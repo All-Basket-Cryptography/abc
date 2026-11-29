@@ -4,6 +4,8 @@ The [extended portfolio](../../src/crypto/providers/extended/README.md) has anot
 
 The [four additional AES AEAD profiles](../../src/crypto/providers/aes-aead/README.md) also list their 11 language APIs. 新 AES 認證加密方案的語言介面請查閱其索引。
 
+The [XChaCha language index](../../src/crypto/providers/xchacha/README.md) links raw and authenticated encryption APIs in all 11 languages. XChaCha 串流與認證加密的語言入口皆列於該頁。
+
 [Guides](README.md) · [Algorithm families](../../src/crypto/README.md) · [繁體中文入口](../i18n/zh-Hant/README.md)
 
 ABC maintains the 20 portfolio profiles across 11 languages. Each link leads to the language-specific implementation and its API, build and test instructions. The separate auxiliary Keccak permutation also has language leaves. Use the [qualification matrix](../plan/multi-language-qualification.md) to check whether a particular path is a portable core, a runtime provider, or a binding, and to locate its evidence.

@@ -14,6 +14,8 @@ For the second set of 20 profiles, use the [extended runner and qualification](.
 
 Use the [AES AEAD replay](../../../docs/plan/aes-aead-qualification.md#runtime-replay) for AES-192-GCM and AES-128/192/256-CCM.
 
+Use the [XChaCha replay](../../../docs/plan/xchacha-qualification.md#runtime-replay) for XChaCha20 and XChaCha20-Poly1305.
+
 Run the module from the repository root with Python 3.11 or later. Select
 lanes whose native compilers and locked providers are available on the
 host. Each leaf's README documents its tool version, platform and

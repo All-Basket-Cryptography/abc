@@ -1,0 +1,15 @@
+[package]
+name = "abc-xchacha"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+publish = false
+license = "Apache-2.0"
+description = "XChaCha20 and XChaCha20-Poly1305 for All-Basket Cryptography"
+
+[workspace]
+
+[dependencies]
+abc-chacha20 = { path = "../../../cipher/chacha20/impl/rust" }
+abc-chacha20-poly1305 = { path = "../../../aead/chacha20-poly1305/impl/rust" }
+zeroize = { version = "=1.9.2", default-features = false }

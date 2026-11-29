@@ -4,8 +4,8 @@
 
 | Family | Supported tasks and maintained profiles |
 | --- | --- |
-| [Authenticated encryption](aead/README.md) | Protect confidentiality and integrity with the AES-GCM, AES-CCM, and ChaCha20-Poly1305 profiles. |
-| [Block and stream ciphers](cipher/README.md) | Study or implement protocol-defined constructions using AES-256 and ChaCha20. Protocols that need authenticated messages usually select an AEAD. |
+| [Authenticated encryption](aead/README.md) | Protect confidentiality and integrity with AES-GCM, AES-CCM, ChaCha20-Poly1305, and XChaCha20-Poly1305. |
+| [Block and stream ciphers](cipher/README.md) | Study or implement protocol-defined constructions using AES, ChaCha20, and XChaCha20. Protocols that need authenticated messages usually select an AEAD. |
 | [Hashes and XOFs](hash/README.md) | SHA-256, SHA-512, SHA3-256, SHAKE256, and BLAKE2b. Keccak-p[1600,24] is the shared auxiliary permutation. |
 | [Message authentication](mac/README.md) | HMAC-SHA-256 and one-time Poly1305. |
 | [Key derivation](kdf/README.md) | HKDF-SHA-256, PBKDF2-HMAC-SHA-256, scrypt, and Argon2id. |
@@ -21,3 +21,5 @@ Within an algorithm, start with its README for applications, strengths, trade-of
 ## Extended profiles / 新增方案
 
 The [extended qualification table](../../docs/plan/extended-qualification.md) lists 20 further hash, MAC, KDF, cipher, and AEAD profiles alongside their standards and source. Choose a language in the [extended provider index](providers/extended/README.md). 新增方案的標準、形式化範圍、效能及 11 種語言入口均連結於上。
+
+The [XChaCha qualification report](../../docs/plan/xchacha-qualification.md) covers the extended-nonce stream cipher and AEAD. 從 [XChaCha 語言入口](providers/xchacha/README.md) 查閱互通驗證、模型與平台效能資料。

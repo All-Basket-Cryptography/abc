@@ -10,6 +10,7 @@
 | [Formal tools](formal/README.md) | Shared formal replay provider setup. |
 | [Extended profiles](extended/README.md) | Language-specific implementations and provider entry points for the 20 additional profiles. |
 | [AES AEAD profiles](aes-aead/README.md) | Language-specific entries for AES-192-GCM and AES-128/192/256-CCM. |
+| [XChaCha profiles](xchacha/README.md) | Language SDKs and shared verification fixtures for XChaCha20 and XChaCha20-Poly1305. |
 
 Each implementation README identifies whether the profile uses an original-language core, a language runtime provider, or a locked external implementation. Record the provider and version when comparing evidence. [Qualification matrix](../../../docs/plan/multi-language-qualification.md) · [Input contracts](../inputs/README.md)
 

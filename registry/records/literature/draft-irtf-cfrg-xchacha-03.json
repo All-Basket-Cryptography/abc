@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "abc:literature:draft-irtf-cfrg-xchacha-03",
+  "record_type": "literature",
+  "name": "XChaCha: eXtended-nonce ChaCha and AEAD_XChaCha20_Poly1305",
+  "sources": [
+    {
+      "url": "https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha-03"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "version": "draft-irtf-cfrg-xchacha-03 (expired Internet-Draft)",
+  "authors": [
+    "Scott Arciszewski"
+  ],
+  "publisher": "IETF Datatracker (IRTF Internet-Draft archive)",
+  "published": "2020-01-10",
+  "accessed": "2026-11-29",
+  "license": "IETF Trust Legal Provisions Relating to IETF Documents and the draft copyright notice.",
+  "redistribution": "link-only",
+  "sections": [
+    "Section 2.2",
+    "Section 2.2.1",
+    "Section 2.3",
+    "Section 3",
+    "Appendix A.3.1",
+    "Appendix A.3.2"
+  ],
+  "errata_urls": [],
+  "citation_refs": [
+    "abc:literature:rfc-8439"
+  ]
+}
