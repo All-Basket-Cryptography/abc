@@ -1,6 +1,6 @@
 # ChaCha20-Poly1305 in TypeScript
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
 
 `seal(key, nonce, aad, plaintext)` returns a new ciphertext and a 16-byte tag. `open(key, nonce, aad, ciphertext, tag)` returns plaintext after authentication or `null` for an invalid tag. Use 32-byte keys and unique 12-byte nonces per key. The AEAD runs on the same-language ChaCha20 and Poly1305 and derives its one-time key from counter zero. The tests cross-check Node/OpenSSL and the RFC example.
 

@@ -30,11 +30,3 @@ The checker verifies the package hash, restores dependencies from a local
 feed, and builds the library and consumer with the pinned SDK. It reports
 the fixture hash and the actual provider archive identity. Use `--profile
 ID` to select one profile. [C# API source](ExtendedCrypto.cs) · [Shared vectors](../vectors.txt)
-
-## 繁體中文
-
-C# 以 .NET 10 建置。摘要、HMAC 與金鑰衍生固定使用 Bouncy Castle 2.7.0；
-AES 與 AES-GCM 使用 .NET 選定的平台提供者。AES-GCM 用 12 位元組 nonce 和完整
-16 位元組標籤，認證失敗回傳 `null`。離線測試核對 NuGet 成品雜湊與套件鎖定，
-再以另外編譯的消費端核對公開測試向量和輸入邊界。平台最佳化及執行時間的安全
-證據需另行量測與驗證。

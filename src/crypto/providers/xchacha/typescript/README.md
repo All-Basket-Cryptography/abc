@@ -7,5 +7,3 @@ Import `xor`, `seal`, or `open` from [`core.mts`](core.mts). The typed API accep
 ```sh
 node src/crypto/providers/xchacha/check-ecmascript.mjs typescript src/crypto/providers/xchacha/vectors.txt
 ```
-
-介面接受 `Uint8Array`。認證解密會回傳 `Buffer | null`，串流介面在開始運算前檢查 32 位元計數器範圍。上方指令以 Node 的 TypeScript 執行支援重現測試。

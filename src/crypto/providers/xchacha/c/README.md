@@ -31,14 +31,3 @@ admitted raw counter block, failed-open output preservation, and overlapping
 buffers. Provider binary timing and resource use depend on the deployment build.
 
 [XChaCha Internet-Draft](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha-03) · [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439) · [OpenSSL EVP ChaCha20](https://docs.openssl.org/3.5/man3/EVP_chacha20/)
-
-## 繁體中文
-
-C11 先以 HChaCha20 和 nonce 前 16 位元組衍生子金鑰，再由 OpenSSL 3 EVP
-處理 ChaCha20 或 ChaCha20-Poly1305。raw 的長度檢查限制計數器不得越過 32 位元
-範圍。AEAD 使用 24 位元組 nonce 與完整 16 位元組標籤，驗證標籤及 AAD 成功後
-才寫入明文。函式用獨立暫存處理重疊緩衝區，失敗會保留呼叫端原有輸出。
-請為同一金鑰下的每則訊息使用不同 nonce，並分開管理 raw 和 AEAD 金鑰。
-
-上方指令以 Clang UBSan 驗證共用向量與重疊緩衝區，並輸出實際載入的 OpenSSL
-版本。實際效能及側通道特性仍須依部署環境評估。

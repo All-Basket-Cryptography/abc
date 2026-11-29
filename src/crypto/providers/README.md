@@ -13,5 +13,3 @@
 | [XChaCha profiles](xchacha/README.md) | Language SDKs and shared verification fixtures for XChaCha20 and XChaCha20-Poly1305. |
 
 Each implementation README identifies whether the profile uses an original-language core, a language runtime provider, or a locked external implementation. Record the provider and version when comparing evidence. [Qualification matrix](../../../docs/plan/multi-language-qualification.md) · [Input contracts](../inputs/README.md)
-
-這裡集中共用依賴。各語言的算法葉節點仍各自記錄所選 provider、版本、錯誤處理及適用平台。

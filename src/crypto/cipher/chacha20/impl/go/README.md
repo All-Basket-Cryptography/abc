@@ -1,6 +1,6 @@
 # ChaCha20 in Go
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
 
 The standalone Go module implements the IETF ChaCha20 block and stream
 functions. `Block` produces a 64-byte keystream block from a 32-byte key,

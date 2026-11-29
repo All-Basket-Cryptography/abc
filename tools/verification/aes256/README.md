@@ -1,6 +1,6 @@
 # Portable Rust AES-256 source refinement
 
-[Tool index / 工具索引](../README.md)
+[Verification tools](../README.md)
 
 Charon extracts the locked portable AES-256 crate. The translator emits Lean
 from the `mul_x`, `square` and `mix_column` LLBC bodies. It checks fixed-width

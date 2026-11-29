@@ -12,6 +12,4 @@ Records describe different parts of the cryptographic catalog. Use the directory
 | [Implementations](implementation), [bindings](binding), and [build targets](build-target) | Exact source lineages, SDKs, and target/feature choices. |
 | [Evidence requests](evidence-request), [results](evidence-result), and [findings](finding) | Checked scopes, result records, and observed issues. |
 
-Run `python -m tools.abc_cli registry validate --strict` after editing records. Cite the actual primary publication for a literature claim, and use the record to find the source revision, link, section or related evidence.
-
-登錄資料依算法、標準、實作和證據分層。新增資料時請驗證 canonical ID、版本、出處與相互參照。
+When adding or editing a record, check its canonical ID, version, provenance, and typed references. Cite the primary publication for a literature claim. Use the record to find the revision, section, or evidence behind an implementation claim. Run `python -m tools.abc_cli registry validate --strict` from the repository root.

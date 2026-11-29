@@ -1,6 +1,6 @@
 # TypeScript ChaCha20
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
 
 `block` takes a 32-byte key, a 12-byte nonce and a 32-bit counter.
 `applyKeystream` updates the supplied byte view after checking that the

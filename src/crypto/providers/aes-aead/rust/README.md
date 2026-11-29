@@ -41,11 +41,3 @@ rejection, and independent OpenSSL results immediately below and at the
 CCM AAD encoding threshold of 65,280 bytes. The KAT command exercises
 all profiles across the shared packet and rejection vectors. Append a
 profile ID to replay its rows only.
-
-## 繁體中文
-
-此 Rust 函式庫提供 AES-192-GCM 與三種金鑰長度的 AES-CCM。所有
-方案都使用 12 位元組 nonce 及完整 16 位元組認證標籤。輸出格式是
-密文後接標籤。解密錯誤會明確回傳認證失敗，呼叫端輸入維持借用，
-失敗時清除函式庫的私有明文緩衝區。同一把金鑰每次加密都必須使用
-唯一 nonce。依上方命令可重跑參數、拒絕及相容性測試。

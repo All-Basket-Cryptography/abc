@@ -1,6 +1,6 @@
 # ABC WASI SHA-256 command
 
-[SHA-256 SDKs](../README.md) · [Algorithm guide / 演算法指南](../../README.md)
+[SHA-256 SDKs](../README.md) · [Algorithm guide](../../README.md)
 
 The research command streams bytes from stdin and prints the 32-byte digest as lowercase hexadecimal. `--identity` reports the exact portable Rust core used in the component. The command requires stdin and stdout capabilities. Hashing needs no filesystem preopens or network capabilities.
 

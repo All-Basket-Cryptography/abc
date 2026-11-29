@@ -38,8 +38,3 @@ invalid output length, iteration count, nonce and tag lengths. The fixtures
 also check tag rejection without output writes. Provider source refinement,
 machine-code leakage and application-level key lifetime remain separate
 verification work.
-
-C11 介面提供確定的方案識別碼、輸入讀取範圍與輸出容量。底層使用
-OpenSSL EVP，HKDF 將 HMAC 組合成 RFC 5869 的抽取及展開。AES-GCM
-在驗證完整標籤後才交付明文。測試可選單一方案，也可驗證整組向量
-及輸入邊界。

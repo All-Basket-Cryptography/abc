@@ -1,6 +1,6 @@
 # Go SHA-512
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
 
 The independent FIPS 180-4 SHA-512 core follows the ABC Go hash API.
 `New` opens a stream, `Update` absorbs bytes, and `Digest` returns a

@@ -1,6 +1,6 @@
 # Kotlin Argon2id
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
 
 The byte-oriented SDK fixes Argon2id version `0x13` (1.3). Pass raw
 password, salt, secret and associated-data bytes, memory in KiB,

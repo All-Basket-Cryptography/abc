@@ -1,6 +1,6 @@
 # TypeScript Keccak-p[1600,24]
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#typescript)
 
 The byte sponge and each of the 24 permutation rounds use two
 unsigned 32-bit words per lane. The lane order is `x + 5*y`.

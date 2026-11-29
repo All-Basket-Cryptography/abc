@@ -1,6 +1,6 @@
 # Portable C++ SHA-512
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
 
 The independent C++17 implementation provides streaming SHA-512 under
 `abc::native_sha512`. Compile `sha512.cpp` and link the object with a

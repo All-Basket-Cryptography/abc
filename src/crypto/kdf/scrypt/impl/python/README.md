@@ -1,6 +1,6 @@
 # Python scrypt
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
 
 `derive` implements RFC 7914 scrypt in Python with the ABC Python
 PBKDF2-HMAC-SHA-256 core. It accepts the password and salt as byte buffers.

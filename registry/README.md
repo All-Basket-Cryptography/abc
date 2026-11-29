@@ -1,13 +1,27 @@
-# ABC catalog
+# Cryptographic registry
 
-[Project home](../README.md) · [Record types](records/README.md) · [Assurance policy](policy/README.md)
+[Project home](../README.md) · [Catalog overview](../docs/catalog/README.md) · [Algorithm guides](../src/crypto/README.md)
 
-Files under [records](records/README.md) are canonical identity and provenance records in the JSON-compatible subset of YAML 1.2. Put one record in each `.json` file and validate from the repository root with `python -m tools.abc_cli registry validate --strict`. The [schemas](schemas/README.md) define the record and module contracts. The [assurance policy](policy/README.md) defines the machine-readable boundaries. Built artifacts and verification results need separate records with scoped evidence.
+The registry provides stable identifiers and provenance for specifications, algorithms, implementations, and verification results. Use the record's cited edition and section for a literature claim, and the exact revision, target and scope for an implementation or evidence claim.
 
-This is an initial, source-linked snapshot. The entries index historical rotor ciphers, deprecated security properties, standardized cryptography, and experimental designs. Use the cited editions and sections for source material. This snapshot redistributes bibliographic metadata and ABC descriptions. Source documents and upstream code are linked.
+| Location | Contents |
+| --- | --- |
+| [Records](records/README.md) | Canonical identities and typed references to primary sources, source revisions and scoped evidence. |
+| [Schemas](schemas/README.md) | Versioned field, reference and module contracts. |
+| [Assurance policy](policy/README.md) | Machine-readable rules for trusted evidence, release gates and production profiles. |
 
-The catalog reserves independent identities for parameter sets, cryptographic algorithms, compositions, and protocols. The taxonomy spans classical, symmetric, hash and XOF, MAC and PRF, KDF and password, randomness, key agreement and KEM, public-key encryption, signatures, commitments and authenticated structures, VRF and VDF, secret sharing and threshold, zero knowledge, MPC and privacy, homomorphic encryption, constructions, protocols, and cryptanalysis. Many domains are still unpopulated. The count of indexed entries measures this snapshot's size.
+## Interpreting a record
 
-An `indexed` or `archived` record describes catalog coverage. Implementation availability and maintenance come from linked implementation records. A subject with no such record has no registered implementation. A subject with no evidence result has no registered proof or test claim. Use policy and release approval require separate, versioned records.
+The taxonomy spans historical, standardized and experimental subjects, including constructions, protocols and parameter profiles with their own identifiers. Coverage varies across categories. Entries contain bibliographic metadata and ABC descriptions, with links to the source document or code.
 
-The catalog links source snapshots for Go's standard-library SHA-256, the OpenSSL C SHA-256 core, and RustCrypto's Rust implementation. Each catalog-only record names the release, original source language, license, and scope of the recorded source digest. The HACL* SHA-256 record separately identifies the source retained for the native C pilot.
+The `indexed` and `archived` states describe catalog coverage. For implementation and maintenance status, follow the implementation record. For proof or test claims, follow the linked evidence result and read its scope. Release approval is recorded separately under the applicable assurance policy.
+
+For example, the Go standard-library, OpenSSL C and RustCrypto SHA-256 source records identify their upstream release, implementation language, license, and source digest scope. The HACL* record identifies the source used for the native C pilot.
+
+## Validating a change
+
+Keep one canonical record per `.json` file in the JSON-compatible subset of YAML 1.2. Give built artifacts and verification results separate records with the scope of their supporting evidence. Run the strict validator from the repository root. [Catalog tools](../tools/catalog/README.md)
+
+```sh
+python -m tools.abc_cli registry validate --strict
+```

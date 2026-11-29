@@ -7,6 +7,4 @@
 - [Portable AEAD checks](portable-aead/README.md) exercise runtime interoperability and rejection behavior.
 - [External SDK consumers](consumers/README.md) install research artifacts in separate projects and test real package interfaces.
 
-Profile compatibility depends on encoding, parameter bounds, output and error semantics, and the actual runtime/provider. Record these alongside expected results. [Qualification matrix](../../docs/plan/multi-language-qualification.md)
-
-相容性涵蓋原生語言測試、API 邊界、跨 provider 互通及外部套件安裝。每份結果保留實際執行的範圍。
+Profile compatibility depends on encoding, parameter bounds, output and error semantics, and the provider and runtime. Keep the executed scope and those parameters alongside the expected results. [Qualification matrix](../../docs/plan/multi-language-qualification.md)

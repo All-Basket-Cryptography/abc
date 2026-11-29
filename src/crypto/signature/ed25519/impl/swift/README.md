@@ -1,6 +1,6 @@
 # Strict Ed25519 in Swift
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
 
 `AbcEd25519Swift` provides pure Ed25519. Apple CryptoKit derives a
 32-byte compressed public key from a 32-byte seed. OpenSSL 3.5 EVP

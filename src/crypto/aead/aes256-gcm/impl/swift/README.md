@@ -1,6 +1,6 @@
 # AES-256-GCM in Swift
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
 
 `AbcAes256GcmSwift` provides detached AEAD over Foundation `Data` with
 a 32-byte key, a 12-byte nonce and a 16-byte tag. Apple CryptoKit

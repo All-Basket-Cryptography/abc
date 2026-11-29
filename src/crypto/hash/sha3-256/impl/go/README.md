@@ -1,6 +1,6 @@
 # Go SHA3-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
 
 `New` returns a `hash.Hash` with byte-aligned `Write`, `Reset` and a
 non-destructive `Digest` snapshot. `Sum` appends the 32-byte digest to its

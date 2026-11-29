@@ -1,6 +1,6 @@
 # SHA-512
 
-[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+[Algorithm guide](../README.md) · [Implementations](../impl/README.md)
 
 The portable cores implement byte-aligned SHA-512 with a 128-byte
 compression block, an 80-word schedule and a 16-byte big-endian bit length.

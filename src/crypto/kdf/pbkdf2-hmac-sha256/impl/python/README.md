@@ -1,6 +1,6 @@
 # PBKDF2-HMAC-SHA-256 in Python
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
 
 `derive(password, salt, iterations, length)` implements RFC 8018 PBKDF2 with
 ABC's Python HMAC-SHA-256. It accepts byte buffers and requires a positive

@@ -1,6 +1,6 @@
 # ML-KEM-768
 
-[Key establishment](../README.md) · [Language SDKs](impl/README.md) · [Specification and proof](spec/README.md) · [繁體中文](#繁體中文)
+[Key establishment](../README.md) · [Language implementations](impl/README.md) · [Specification and proof](spec/README.md)
 
 ML-KEM-768 is the intermediate FIPS 203 parameter set for a
 module-lattice-based key encapsulation mechanism. Key generation
@@ -47,19 +47,3 @@ JavaScript route, 816.02 µs for TypeScript and 60.00 µs for the
 direct Node OpenSSL comparison. The report records the runner,
 workload and sample ranges. Include key representation in any
 comparison. [Recorded results](../../../../docs/status/portfolio-benchmark-node24-windows.json) · [Benchmark reproduction](../../../../tools/benchmarks/README.md)
-
-## 繁體中文
-
-ML-KEM-768 是 FIPS 203 標準化的模格後量子金鑰封裝方案。封裝公鑰
-長 1,184 位元組、密文長 1,088 位元組，共享祕密長 32 位元組。
-長度正確但重加密驗證失敗的密文會導出隱式拒絕祕密。協定仍需進行
-身分認證、交握綁定並處理後續認證失敗。
-
-Rust SDK 接受 64 位元組 `d || z` 種子，C 提供擴展解封裝金鑰的
-介面。各語言的金鑰封裝、亂數來源、錯誤與提供者可能不同，部署時
-也須計入較大的握手資料、記憶體和解析成本。上述量測從種子開始，
-其他匯入或快取策略須另外量測。
-
-[Lean 與測試文件](spec/README.md) 記錄係數捨入、編碼正規性、量化
-誤差及 ACVP 向量來源。整套環運算、取樣、解封裝原始碼精化和編譯後
-側通道仍待驗證。

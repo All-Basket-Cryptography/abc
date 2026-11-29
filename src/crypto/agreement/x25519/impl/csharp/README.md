@@ -1,6 +1,6 @@
 # C# X25519
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
 
 The SDK consumes 32-byte raw inputs and returns an owned public key
 or shared secret. It clears bit 255 of the peer encoding and reduces

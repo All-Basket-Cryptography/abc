@@ -1,6 +1,6 @@
 # C# SDK package conformance
 
-[Shared providers / 共用依賴](../README.md)
+[Shared providers](../README.md)
 
 The checker uses .NET SDK 10.0.404 and a separate build and NuGet package
 cache per profile. It verifies the exact Bouncy Castle archive, packs

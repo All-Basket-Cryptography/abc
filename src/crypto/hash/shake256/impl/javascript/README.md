@@ -1,6 +1,6 @@
 # JavaScript SHAKE256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
 
 `Shake256.update(input)` absorbs byte-oriented `Uint8Array` input.
 `finalize()` returns an independent output reader. `read(size)` allocates the requested output. `readInto(output)` fills a caller-provided `Uint8Array` and advances the reader.

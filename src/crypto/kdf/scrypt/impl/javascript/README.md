@@ -1,6 +1,6 @@
 # JavaScript scrypt
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
 
 The native RFC 7914 KDF composes same-language PBKDF2-HMAC-SHA-256,
 Salsa20/8, BlockMix and ROMix. Call `derive(password, salt, options)` with

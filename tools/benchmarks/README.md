@@ -1,6 +1,17 @@
-# Public-input SHA-256 benchmark
+# Benchmarks
 
-[Tool index / 工具索引](../README.md) · [Research reproducibility](../../docs/guides/reproducibility.md)
+[Tools](../README.md) · [Build setup](../build/README.md) · [Research reproducibility](../../docs/guides/reproducibility.md)
+
+Use these runners to measure the latency and throughput of an exact source revision, provider, and workload. The individual sections list the prerequisites, commands, and saved evidence for each measurement.
+
+| Task | Start here |
+| --- | --- |
+| Measure portable Rust SHA-256 | [Public-input SHA-256 benchmark](#public-input-sha-256-benchmark) |
+| Compare library and provider performance | [JavaScript and TypeScript hashes](#javascript-and-typescript-hashes) · [Profile portfolio benchmark](#profile-portfolio-benchmark) |
+| Compare revisions on the same host | [Regression reproduction](#regression-reproduction) · [Paired measurements and commands](#paired-sha-3-and-shake-measurements) |
+| Interpret evidence for secret-dependent behavior | [Timing and leakage evidence](#timing-and-leakage-evidence) |
+
+## Public-input SHA-256 benchmark
 
 Run from the repository root with Node.js, Rust 1.92.0, and the native linker available. On Windows use the Visual Studio x64 developer environment.
 
@@ -46,16 +57,17 @@ OpenSSL 3.5.4, the 4,096-byte medians were as follows.
 | SHA-512 | 178.161 µs | 180.391 µs | 5.360 µs |
 | SHA3-256 | 157.648 µs | 158.080 µs | 7.098 µs |
 | SHAKE256 | 152.824 µs | 152.724 µs | 6.946 µs |
+
 ## Profile portfolio benchmark
 
-The [extended benchmark](extended.mjs) separately checks and times 23 public workloads for the second set of 20 profiles. Run `node tools/benchmarks/extended.mjs` from the repository root. [Workloads, baseline, and saved results](../../docs/plan/extended-qualification.md#benchmarks)
+| Runner | Public workloads | Saved evidence |
+| --- | --- | --- |
+| `node tools/benchmarks/portfolio.mjs` | One per original SDK profile | [Portfolio measurements](../../docs/plan/portfolio-verification.md#measured-performance) |
+| `node tools/benchmarks/extended.mjs` | 23 across the extended portfolio | [Extended workloads and results](../../docs/plan/extended-qualification.md#benchmarks) |
+| `node tools/benchmarks/aes-aead.mjs` | Seal and valid open for four AES AEAD profiles | [AES workloads and samples](../../docs/plan/aes-aead-qualification.md#benchmarks) |
+| `node tools/benchmarks/xchacha.mjs` | XOR, seal and authenticated open in JavaScript and TypeScript | [XChaCha workloads and samples](../../docs/plan/xchacha-qualification.md#benchmarks) |
 
-The [AES AEAD benchmark](aes-aead.mjs) measures public seal and valid open workloads for the four additional profiles. [AES workload and samples](../../docs/plan/aes-aead-qualification.md#benchmarks)
-
-The [XChaCha benchmark](xchacha.mjs) measures public XOR, seal and authenticated open workloads for JavaScript and TypeScript. [XChaCha workload and samples](../../docs/plan/xchacha-qualification.md#benchmarks)
-
-The Node 24.12.0 benchmark runs one public workload for each of the 20
-SDK profiles. It calls the JavaScript and TypeScript APIs and uses the
+The original Node.js 24.12.0 portfolio benchmark calls the JavaScript and TypeScript APIs and uses the
 corresponding direct Node OpenSSL operation when the runtime exposes it.
 For each workload, the runner compares the results before timing and
 alternates method order across seven samples. It reports microseconds

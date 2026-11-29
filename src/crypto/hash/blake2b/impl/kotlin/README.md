@@ -1,6 +1,6 @@
 # Kotlin BLAKE2b
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
 
 `org.allbasket.abc.hash.blake2b.kotlin.Blake2b` implements sequential,
 unkeyed BLAKE2b on the JVM with digests of 1–64 bytes. The parameter

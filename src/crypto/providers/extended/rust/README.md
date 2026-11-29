@@ -2,7 +2,7 @@
 
 [Extended portfolio](../README.md) · [Source](src/lib.rs) · [Lean contracts](spec/README.md) · [Pinned dependencies](Cargo.lock)
 
-The standalone `abc-extended-crypto` crate uses native Rust implementations. It provides a separate module for each profile, for example `abc_extended_crypto::sha512_256` or `abc_extended_crypto::aes128_gcm`. The library is `no_std`, does not allocate, and forbids unsafe code in the first-party wrapper. The dependencies select their own compiled backends. An independent lockfile keeps this crate's dependency changes out of the older portfolio's proof fingerprints.
+The standalone `abc-extended-crypto` crate uses native Rust implementations. It provides a separate module for each of the 20 profiles, for example `abc_extended_crypto::sha512_256` or `abc_extended_crypto::aes128_gcm`. The library is `no_std`, does not allocate, and forbids unsafe code in the first-party wrapper. The dependencies select their own compiled backends. An independent lockfile keeps this crate's dependency changes out of the older portfolio's proof fingerprints.
 
 | Rust modules | Caller contract | Pinned provider |
 | --- | --- | --- |
@@ -29,9 +29,3 @@ cargo +1.92.0 run --release --locked --offline --manifest-path src/crypto/provid
 ```
 
 Append a profile ID such as `hkdf-sha384` to replay just those fixture rows. The test runner checks ciphertext preservation when AES-GCM authentication fails. The library boundary tests also check full HMAC tags, GCM size limits, and unchanged KDF output on rejected parameters.
-
-## 繁體中文
-
-此 crate 提供 20 個可獨立引用的模組，使用固定版本的原生 Rust 實作。雜湊與單區塊 AES 使用固定長度輸出，SHAKE、KDF 與 AEAD 使用呼叫者緩衝區。AES-GCM 使用完整 16 位元組標籤和 12 位元組 nonce，同一把金鑰的每次加密都需要唯一 nonce。獨立的 Cargo lockfile 記錄所有相依版本，既有方案的證明路徑可繼續用原本的工具和輸入重跑。
-
-上列命令先取得鎖定依賴，再執行 release 測試與共用測試向量。跨平台比較還要記錄硬體和實際後端。Lean 目前證明獨立規格與可表示範圍，RustCrypto 函式庫內部與編譯成品的對應需要額外證據。

@@ -1,6 +1,6 @@
 # Portable C# PBKDF2-HMAC-SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
 
 This research core derives bytes using the portable managed HMAC and
 SHA-256 projects. `Derive` requires a positive `uint` iteration count and

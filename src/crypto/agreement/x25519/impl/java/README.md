@@ -1,6 +1,6 @@
 # Java X25519
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
 
 The Java SDK accepts raw 32-byte scalars and peer coordinates and
 returns raw 32-byte public keys and shared secrets. The adapter clears

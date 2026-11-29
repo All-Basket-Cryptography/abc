@@ -1,6 +1,6 @@
 # Go Pure deterministic ML-DSA-65
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#go)
 
 The native research SDK uses the Go 1.27.4 standard-library
 `crypto/mldsa` implementation with the ML-DSA-65 parameter set.

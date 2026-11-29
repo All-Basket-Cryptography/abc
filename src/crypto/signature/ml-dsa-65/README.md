@@ -1,6 +1,6 @@
 # Pure deterministic ML-DSA-65
 
-[Digital signatures](../README.md) · [Language SDKs](impl/README.md) · [Specification and evidence](spec/README.md) · [繁體中文](#繁體中文)
+[Digital signatures](../README.md) · [Language implementations](impl/README.md) · [Specification and evidence](spec/README.md)
 
 ML-DSA-65 is the intermediate FIPS 204 parameter set for a
 post-quantum signature scheme based on module lattices. This
@@ -43,17 +43,3 @@ JavaScript, 1,293.83 µs for TypeScript and 121.54 µs for direct
 Node OpenSSL, all medians. Use the reproducible workload to
 measure the signing or verification route you plan to deploy.
 [Raw results](../../../../docs/status/portfolio-benchmark-node24-windows.json) · [Benchmark reproduction](../../../../tools/benchmarks/README.md)
-
-## 繁體中文
-
-ML-DSA-65 是 FIPS 204 的模格後量子簽章。ABC 採 Pure 確定性模式，由
-32 位元組種子導出公鑰，產生 3,309 位元組簽章，公鑰長 1,952 位元組。
-二進位 context 最長 255 位元組，簽章及驗章須用相同內容。
-
-可用於支援這個參數集與模式的發行物或協定。評估部署時應計入公鑰、
-憑證和簽章的傳輸及儲存成本，並確認底層提供者與協定的 context、
-預雜湊及金鑰封裝要求。上述量測使用空 context，包含匯入公鑰。
-
-[驗證文件](spec/README.md) 連結 NIST ACVP 樣本、確定性簽章、context
-界線與提供者互通測試。未來可補齊模環及取樣精化、合法輸入的簽章終止
-模型與編譯後的側通道證據。

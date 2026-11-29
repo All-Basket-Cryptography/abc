@@ -1,6 +1,6 @@
 # Swift SHAKE256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
 
 `AbcShake256Swift` implements SHAKE256 using the same-language Keccak
 permutation. `Shake256.update` absorbs byte arrays. `finalize` creates

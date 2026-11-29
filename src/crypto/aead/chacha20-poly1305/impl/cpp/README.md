@@ -1,6 +1,6 @@
 # ChaCha20-Poly1305 in C++
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
 
 Compile `chacha20_poly1305.cpp` and the C++17 ChaCha20 and Poly1305
 cores. Add their include directories and include `chacha20_poly1305.hpp`

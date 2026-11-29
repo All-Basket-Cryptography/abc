@@ -1,6 +1,6 @@
 # X25519
 
-[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+[Algorithm guide](../README.md) · [Implementations](../impl/README.md)
 
 `abc-x25519` implements the 32-byte X25519 public-key and Diffie–Hellman
 operations in portable Rust. It takes the caller's private bytes, clamps

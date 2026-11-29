@@ -1,6 +1,6 @@
 # Pure deterministic ML-DSA-65 in native C
 
-[Implementations](../README.md) · [Algorithm guide](../../README.md) · [繁體中文](#繁體中文)
+[Implementations](../README.md) · [Algorithm guide](../../README.md)
 
 The [C header](abc_mldsa65_c.h) exposes public-key derivation,
 `abc_mldsa65_c_sign` and `abc_mldsa65_c_verify`.
@@ -23,10 +23,3 @@ python -B -m tools.compatibility.portfolio.native_pq --output .abc/native-pq-c
 [Specification and conformance scope](../../spec/README.md) records
 the provider build and exact conformance samples. Provider and API
 source refinement and compiled side-channel assurance remain open.
-
-## 繁體中文
-
-[C 介面](abc_mldsa65_c.h) 以鎖定的 AWS-LC 處理 Pure 確定性 ML-DSA-65。
-私密種子長 32 位元組，簽章長 3,309 位元組。簽章與驗章應使用相同、
-最多 255 位元組的 context。上述命令核對 FIPS 204 向量及原生 C
-互通，來源精化仍待驗證。

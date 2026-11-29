@@ -1,6 +1,6 @@
 # C11 scrypt
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
 
 Compile `abc_scrypt_c.c` with the C PBKDF2-HMAC-SHA-256 module. This
 module implements Salsa20/8, BlockMix and ROMix in C and visits the

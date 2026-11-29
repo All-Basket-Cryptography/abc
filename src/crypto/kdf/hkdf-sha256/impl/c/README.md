@@ -1,6 +1,6 @@
 # Native C HKDF-SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
 
 The native C API exposes extract, expand and derive in `abc_hkdf_sha256_c.h`. It streams each RFC 5869 HMAC input through the repository's native C HMAC-SHA-256 implementation, then copies the requested prefix of the expansion into the caller's output. [RFC 5869 §2](https://www.rfc-editor.org/rfc/rfc5869.html#section-2) · [Native C HMAC-SHA-256](../../../../mac/hmac-sha256/impl/c/README.md)
 

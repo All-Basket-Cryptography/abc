@@ -1,6 +1,6 @@
 # Argon2id v1.3 in Python
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
 
 The per-profile entry point is [`abc_argon2id.py`](abc_argon2id.py). The Python API delegates the cryptographic primitive to the pinned cryptography wheel's OpenSSL provider.
 

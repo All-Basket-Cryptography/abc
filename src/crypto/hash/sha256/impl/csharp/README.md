@@ -1,6 +1,6 @@
 # Managed C# SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
 
 `Sha256Hasher.cs` implements byte-oriented SHA-256 using managed spans,
 explicit byte order, and unsigned 32-bit round arithmetic. The API provides

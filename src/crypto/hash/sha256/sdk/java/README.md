@@ -1,6 +1,6 @@
 # ABC SHA-256 for Java
 
-[SHA-256 SDKs](../README.md) · [Algorithm guide / 演算法指南](../../README.md)
+[SHA-256 SDKs](../README.md) · [Algorithm guide](../../README.md)
 
 The research `windows-amd64` artifact contains an ABC C ABI library and a JNI adapter. The byte-array API runs on JDK 17 and identifies its actual native provider. `finish()` closes the current hash operation. `reset()` begins a fresh message. Close the native context with try-with-resources. JVM operations on a context are synchronized by the binding.
 

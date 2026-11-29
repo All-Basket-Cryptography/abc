@@ -1,6 +1,6 @@
 # Kotlin PBKDF2-HMAC-SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
 
 `org.allbasket.abc.kdf.pbkdf2sha256.kotlin.Pbkdf2Sha256` derives bytes using
 the portable Kotlin HMAC and SHA-256 cores. It accepts password and salt

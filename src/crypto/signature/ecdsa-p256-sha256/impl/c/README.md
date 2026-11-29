@@ -1,6 +1,6 @@
 # Deterministic ECDSA P-256/SHA-256 in C11
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
 
 Build `abc_ecdsa_p256_sha256_c.c` and `ecdsa_p256_nonce.c` with
 OpenSSL development headers and link libcrypto. Include the public

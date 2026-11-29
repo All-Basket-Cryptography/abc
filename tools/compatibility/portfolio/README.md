@@ -1,20 +1,19 @@
-# Native SDK portfolio replay
+# Native portfolio replay
 
-[Tool index / 工具索引](../README.md)
+[Compatibility tools](../README.md) · [Build setup](../../build/README.md)
 
-The inventory lists the 20 maintained profiles in each of the 11 SDK
-languages. The runner finds each non-Rust leaf's declared test commands in
-the module graph and runs the Rust crates in release mode. It records a
-source and build digest per cell before and after execution, each command's
-exit status, and the SHA-256 of its log. A missing executable, timed-out
-command or changed input leaves the result unsuccessful.
-[Scope, standards and profile list](../../../docs/plan/multi-language-qualification.md)
+Select the portfolio that contains the profiles you want to verify. Each guide lists the languages, prerequisites, commands, and evidence for that replay.
 
-For the second set of 20 profiles, use the [extended runner and qualification](../../../docs/plan/extended-qualification.md). The original runner retains its receipt format.
+| Profiles | Replay guide |
+| --- | --- |
+| Original 20 profiles | [Qualification matrix and standards](../../../docs/plan/multi-language-qualification.md) |
+| Extended 20 profiles | [Extended replay](../../../docs/plan/extended-qualification.md) |
+| AES-192-GCM and AES-128/192/256-CCM | [AES AEAD replay](../../../docs/plan/aes-aead-qualification.md#runtime-replay) |
+| XChaCha20 and XChaCha20-Poly1305 | [XChaCha replay](../../../docs/plan/xchacha-qualification.md#runtime-replay) |
 
-Use the [AES AEAD replay](../../../docs/plan/aes-aead-qualification.md#runtime-replay) for AES-192-GCM and AES-128/192/256-CCM.
+## Original portfolio
 
-Use the [XChaCha replay](../../../docs/plan/xchacha-qualification.md#runtime-replay) for XChaCha20 and XChaCha20-Poly1305.
+The original inventory covers 20 profiles across 11 languages. The runner uses the module graph to find the declared non-Rust test commands and runs the Rust crates in release mode. It records source and build digests per profile and language before and after each check, each command's exit status, and the SHA-256 of its log. Missing executables, timeouts, and changed inputs fail the affected check.
 
 Run the module from the repository root with Python 3.11 or later. Select
 lanes whose native compilers and locked providers are available on the
@@ -47,7 +46,7 @@ the Windows SDK, and OpenSSL 3.5.4 available. The recipe builds AWS-LC once
 from the pinned `aws-lc-sys-0.44.0.crate` archive and links both checks to the
 same static library. The ML-KEM check loads independent OpenSSL `libcrypto`
 and the ML-DSA check runs independent OpenSSL CLI commands.
-[C ML-KEM-768 builder and checks](../../../src/crypto/agreement/ml-kem-768/impl/c) · [C ML-DSA-65 checker](../../../src/crypto/signature/ml-dsa-65/impl/c/check.py)
+[C ML-KEM-768 builder and checks](../../../src/crypto/agreement/ml-kem-768/impl/c/README.md) · [C ML-DSA-65 checker](../../../src/crypto/signature/ml-dsa-65/impl/c/check.py)
 
 ```sh
 python -B -m tools.compatibility.portfolio.native_pq --output .abc/portfolio-native-pq

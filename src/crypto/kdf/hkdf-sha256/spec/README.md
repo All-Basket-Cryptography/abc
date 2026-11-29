@@ -1,6 +1,6 @@
 # HKDF-SHA-256 functional specification
 
-[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+[Algorithm guide](../README.md) · [Implementations](../impl/README.md)
 
 Use HMAC-SHA-256 with complete 32-byte tags to instantiate
 [RFC 5869 sections 2.2 and 2.3](https://www.rfc-editor.org/rfc/rfc5869.html#section-2).

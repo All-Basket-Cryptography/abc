@@ -1,6 +1,6 @@
 # AES-256
 
-[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+[Algorithm guide](../README.md) · [Implementations](../impl/README.md)
 
 The portable Rust crate implements AES-256 key expansion and the forward and
 inverse transformations of a 16-byte block. It computes the S-box with field

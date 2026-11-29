@@ -1,6 +1,6 @@
 # C# Argon2id
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-csharp)
 
 The byte API fixes Argon2id version 1.3. It accepts password, salt,
 optional secret and associated-data spans. The SDK returns an owned tag.

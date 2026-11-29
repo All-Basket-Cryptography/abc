@@ -1,6 +1,6 @@
 # JavaScript SHA-512
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
 
 The streaming FIPS 180-4 core runs directly in JavaScript. It accepts
 a `Uint8Array` and copies any uncompressed suffix. `digest()` returns a new

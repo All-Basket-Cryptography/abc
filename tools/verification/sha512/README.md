@@ -1,6 +1,6 @@
 # SHA-512 functional model verification
 
-[Tool index / 工具索引](../README.md)
+[Verification tools](../README.md)
 
 Lean checks that the fixed-array model of portable Rust SHA-512 compression
 matches the FIPS model for any 128 input bytes and any eight 64-bit chaining

@@ -1,6 +1,6 @@
 # Poly1305 in C
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
 
 Compile `abc_poly1305_c.c` as C11 and include `abc_poly1305_c.h`.
 `abc_poly1305_c_authenticate` returns a tag for a complete message.

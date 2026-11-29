@@ -32,11 +32,3 @@ The final declarations print the transitive axiom set for each public
 theorem. The replay driver checks those sets and rejects changes to the
 AAD length threshold, payload counter numbering, and plaintext release
 condition.
-
-## 繁體中文
-
-Lean 模型涵蓋 CCM 的 CBC-MAC、區塊填補、關聯資料長度編碼、
-CTR 計數器與認證標籤。證明可用輸入能正確往返，完整標籤不符時
-沒有明文輸出。GCM 證明檢查固定 nonce 的初始區塊與計數器、長度
-欄位的界限。這些定理以抽象的單區塊加密函式為前提，完整的 Rust
-來源對應、側通道和部署仍需另外驗證。

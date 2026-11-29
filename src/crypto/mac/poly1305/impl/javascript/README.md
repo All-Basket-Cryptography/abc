@@ -1,6 +1,6 @@
 # Poly1305 in JavaScript
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
 
 `authenticate(key, message)` returns a 16-byte tag. `new Poly1305(key).update(bytes).digest()` supports incremental input and snapshot tags. Use each 32-byte key for one message. The ten 13-bit limbs use Number multiplication and fixed carry schedules. The tests cross-check an independent BigInt implementation and the RFC example.
 

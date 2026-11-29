@@ -1,6 +1,6 @@
 # AES-256 block cipher
 
-[Symmetric cipher primitives](../README.md) · [Language SDKs](impl/README.md) · [Specification and proof](spec/README.md) · [繁體中文](#繁體中文)
+[Symmetric cipher primitives](../README.md) · [Language implementations](impl/README.md) · [Specification and proof](spec/README.md)
 
 AES-256 transforms one 128-bit block under a 256-bit key. Key expansion
 produces 60 32-bit words. The cipher applies an initial key addition,
@@ -40,16 +40,3 @@ In the Windows x64 portfolio run on Intel Core i7-12700K with Node
 were 20.68 µs for JavaScript, 21.26 µs for TypeScript and 2.39 µs for
 the direct Node OpenSSL comparison. A bulk workload with retained
 keys measures a different application cost. [Raw results](../../../../docs/status/portfolio-benchmark-node24-windows.json) · [Benchmark reproduction](../../../../tools/benchmarks/README.md)
-
-## 繁體中文
-
-AES-256 使用 256 位元金鑰與 128 位元區塊。金鑰展開產生 60 個 32 位元
-字組，初始加輪金鑰後執行 14 輪，最後一輪省略欄混合。解密採用對應
-的逆向轉換。可用於模式開發或研究查表、欄位運算、硬體指令與金鑰排程；
-保護應用訊息時應採用含認證的協定模式，例如
-[AES-256-GCM](../../aead/aes256-gcm/README.md)。
-
-可攜 Rust 原始碼的 [Lean 驗證](spec/README.md) 涵蓋任意固定長度
-金鑰與區塊、完整排程及兩個方向。硬體或框架提供者有各自的互通、效能
-和安全驗證範圍。上述單區塊數字包含建立金鑰排程，重用金鑰或批次處理
-請另行量測。後續工作包含硬體路徑對應、編譯後側通道與金鑰清除。

@@ -1,6 +1,6 @@
 # HMAC-SHA-256 functional specification
 
-[Algorithm guide / 演算法指南](../README.md) · [Implementations](../impl/README.md)
+[Algorithm guide](../README.md) · [Implementations](../impl/README.md)
 
 The construction instantiates [RFC 2104 section 2](https://www.rfc-editor.org/rfc/rfc2104.html#section-2)
 with the SHA-256 function of [FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final).

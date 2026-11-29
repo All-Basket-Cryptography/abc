@@ -1,6 +1,6 @@
 # Portable C SHA3-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
 
 Use `abc_sha3_256_c_init` before updating a caller-owned context.
 `abc_sha3_256_c_update` absorbs bytes and `abc_sha3_256_c_digest`

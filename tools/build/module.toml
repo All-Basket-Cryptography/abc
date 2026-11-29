@@ -3,7 +3,7 @@ id = "repository-assurance"
 owner = "integration"
 owned_paths = [
     ".gitattributes", ".gitignore", ".github", "AGENTS.md", "README.md", "docs", "registry", "tools",
-    "CITATION.cff", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "LICENSE", "NOTICE", "SECURITY.md",
+    "CITATION.cff", "LICENSE", "NOTICE",
     "src/README.md",
     "src/crypto/README.md",
     "src/crypto/aead/README.md",

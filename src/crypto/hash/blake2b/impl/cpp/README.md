@@ -1,6 +1,6 @@
 # Portable C++ BLAKE2b
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
 
 Compile `blake2b.cpp` as C++17 and include `blake2b.hpp`. The module
 implements the sequential, unkeyed RFC 7693 profile for digest sizes

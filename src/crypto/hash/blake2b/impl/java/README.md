@@ -1,6 +1,6 @@
 # Java BLAKE2b
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#java)
 
 The native Java implementation covers unkeyed sequential BLAKE2b with
 digest sizes of 1–64 bytes. `new Blake2b(size)` binds the digest size into

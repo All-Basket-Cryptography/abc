@@ -1,6 +1,6 @@
 # Python AES-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
 
 The native Python block operation implements the 14-round AES-256 schedule
 and both directions without using a cipher provider. `Aes256(key)` takes

@@ -1,6 +1,6 @@
 # Swift Keccak-p[1600,24]
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
 
 `AbcKeccakP1600Swift` implements the 24-round, 25-lane FIPS 202
 permutation in Swift. The public `KeccakP1600.permute` accepts a mutable

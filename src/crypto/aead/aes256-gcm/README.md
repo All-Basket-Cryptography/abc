@@ -1,6 +1,6 @@
 # AES-256-GCM
 
-[Authenticated encryption](../README.md) · [Language SDKs](impl/README.md) · [Specification and proof](spec/README.md) · [繁體中文](#繁體中文)
+[Authenticated encryption](../README.md) · [Language implementations](impl/README.md) · [Specification and proof](spec/README.md)
 
 AES-256-GCM uses AES in counter mode for confidentiality. GHASH treats
 associated data and ciphertext as separately padded blocks, then binds
@@ -48,20 +48,3 @@ through the respective Node provider entries. The direct Node OpenSSL
 route measured 3.97 µs. The detached 16-byte tag is included in the
 workload. Compare measured configurations within their platform.
 [Performance evidence](../../../../docs/plan/portfolio-verification.md#measured-performance) · [Benchmark reproduction](../../../../tools/benchmarks/README.md)
-
-## 繁體中文
-
-AES-256-GCM 用 AES 計數器模式加密，GHASH 分別處理填補後的 AAD 與
-密文，再納入兩者的原始位元長度。ABC 固定使用 32 位元組金鑰、12
-位元組 nonce、16 位元組獨立標籤。AAD 只驗證完整性，適合存放應一併
-驗證的標頭。
-
-Rust 可攜 API 在呼叫者的緩衝區直接加解密，驗證完整標籤後才寫入明文。
-同一金鑰下應自行保障 nonce 唯一並遵守協定用量上限。選擇
-[語言 SDK](impl/README.md) 時，可先確認硬體加速、相依套件、輸出所有權
-與錯誤契約。上述 1 KiB 測試在相同 Windows x64 與 Node 環境比較了可攜
-及 OpenSSL 路徑，顯示提供者選擇對延遲的影響。
-
-[Lean 證明](spec/README.md) 已連接實際 Rust AES 排程與加密，涵蓋
-計數器、GHASH、完整標籤及失敗後的密文保留。後續研究還包括加速後端、
-編譯後的側通道、金鑰清除與協定的 nonce 管理。

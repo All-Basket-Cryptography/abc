@@ -46,10 +46,4 @@ Run `node tools/benchmarks/extended.mjs` from the repo root. It validates both p
 | AES-128-GCM seal | 3.354 | 3.499 |
 | PBKDF2-HMAC-SHA-512, 1,024 rounds, 32 bytes | 336.512 | 336.908 |
 
-These are public-input measurements of exact provider/API combinations. The JSON contains sizes, samples, platform and source digests. It supports repeatable workload comparisons, while rankings across systems and secret-dependent timing need additional evidence. [Benchmark methodology](../../tools/benchmarks/README.md)
-
-## 繁體中文
-
-新增方案涵蓋 SHA-2、SHA-3、SHAKE、BLAKE2s、HMAC、HKDF、PBKDF2、AES 單區塊與 AES-GCM。上表逐一連到參數、文獻、語言入口與工程取捨。已有的 20 個方案沿用原驗證工具；本批用 112 筆共用向量和各語言的邊界測試。
-
-Lean 證明核對規格中的填補、輸出寬度、計數器、索引與其他列明的邊界。完整 provider 原始碼精化仍待補。效能數字附主機、runtime、輸入和原始樣本，使用相同工作負載和實際部署平台重跑才能做對照。
+These are public-input measurements of exact provider/API combinations. The JSON contains sizes, samples, platform and source digests. Repeat the same workloads on the deployment platform for a direct comparison. Secret-dependent timing requires separate evidence. [Benchmark methodology](../../tools/benchmarks/README.md)

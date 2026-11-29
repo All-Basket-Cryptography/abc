@@ -10,6 +10,6 @@ swift run --package-path src/crypto/providers/extended/swift --configuration rel
   -Xswiftc -warnings-as-errors abc-extended-kat src/crypto/providers/extended/vectors.txt
 ```
 
-The installed OpenSSL provider version is printed by the runner. Swift array copies and compiled leakage require separate evidence.
-
-Swift 套件直接呼叫 OpenSSL C API。向量消費端以 release 設定編譯並核對 20 種方案的輸出，手機平台仍需各自的測試。
+The release-mode consumer checks all 20 profiles and prints the loaded
+OpenSSL version. Mobile platform behavior, Swift array copies and compiled
+leakage require separate evidence.

@@ -1,6 +1,6 @@
 # ML-KEM-768 in JavaScript
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#javascript)
 
 The per-profile entry point is [`ml_kem_768.mjs`](ml_kem_768.mjs). The adapter calls the pinned Noble source package. Runtime tests run on Node.js.
 

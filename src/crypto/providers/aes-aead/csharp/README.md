@@ -32,11 +32,3 @@ The checker verifies the pinned archive, restores a separate consumer
 using a local feed and runs fixture and boundary checks. It reports
 the actual SDK, provider archive and input hashes.
 [C# source](AesAead.cs) · [Shared vectors](../vectors.txt)
-
-## 繁體中文
-
-.NET 10 的 `AesAead` 支援 AES-192-GCM 與 128、192、256 位元金鑰的
-AES-CCM。GCM 使用 .NET 系統提供者，CCM 使用固定版 Bouncy Castle 2.7.0。
-密文後接完整的 16 位元組標籤。認證失敗時回傳 `null`。每把金鑰下
-請為每次加密選擇唯一的 12 位元組 nonce。測試使用鎖定 NuGet 套件和
-獨立消費端，重跑向量、拒絕錯誤的標籤，並核對輸入邊界。

@@ -31,13 +31,3 @@ AES-192-CCM packets from Python cryptography's OpenSSL-backed AESCCM independent
 cover the change from the two-byte AAD-length field at `0xfeff` to the
 six-byte representation at `0xff00`. The full compiled AES provider and
 runtime timing properties are separate from the Go tag-comparison behavior.
-
-## 繁體中文
-
-Go 以標準函式庫的 AES 與 GCM 提供 AES-192-GCM，並用相同 AES 核心
-自行組合 CCM 的格式、CTR 和 CBC-MAC。四種方案皆使用 12 位元組 nonce
-和完整 16 位元組標籤。認證失敗時不回傳明文，CCM 也會清除暫存明文。
-
-測試含共用向量、最大 CCM 明文、無效 nonce，以及 AAD 長度
-`0xfeff`／`0xff00` 造成的編碼切換。兩筆切換案例另用 OpenSSL
-實作產生固定答案。實際部署仍需依平台和資料規模評估效能及金鑰管理。

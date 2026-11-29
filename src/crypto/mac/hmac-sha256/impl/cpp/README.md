@@ -1,6 +1,6 @@
 # Portable C++17 HMAC-SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
 
 This research core uses the portable C++17 SHA-256 for key normalization and
 both hash states. The one-shot function returns the full 32-byte tag.

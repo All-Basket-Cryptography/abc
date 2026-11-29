@@ -2,9 +2,18 @@
 
 [Tools](../README.md) · [Language index](../../docs/guides/languages.md)
 
-Run commands from the repository root with Git and Python 3.12 or newer. `python -m tools.abc_cli doctor --json` reports available tools. The [shared Cargo workspace](rust/README.md) uses Rust 1.92.0 for portable core and selected binding builds. Some dependency-backed leaves pin a separate Cargo workspace under their implementation directory. Follow each leaf's README for native compiler or provider requirements.
+Run commands from the repository root with Git and Python 3.12 or newer. On Windows, load the [PowerShell environment](#windows-local-storage) before running any build, package, or verification command.
 
-On Windows, use an x64 Visual Studio developer environment for native fuzzing and benchmarks that need the MSVC toolchain. Set `ABC_JAVA_HOME` to JDK 17 for the Windows JNI consumer. The npm SHA-256 WASM package also requires Node, npm and Rust's `wasm32-unknown-unknown` target. Select the [target-specific research package](../release/README.md) to find its prerequisites.
+## Prerequisites
+
+| Task | Additional tools |
+| --- | --- |
+| Portable Rust cores and selected bindings | The [shared Cargo workspace](rust/README.md) uses Rust 1.92.0. Some provider-backed implementations use their own pinned workspace. |
+| Native builds and fuzzing on Windows | Use an x64 Visual Studio developer environment for tasks that require the MSVC toolchain. |
+| Windows JNI consumer | Set `ABC_JAVA_HOME` to JDK 17. |
+| SHA-256 npm WASM package | Install Node.js, npm and the Rust `wasm32-unknown-unknown` target. |
+
+Use the [language index](../../docs/guides/languages.md) or the [research package guide](../release/README.md) for the exact toolchain, dependencies, and provider of your target. The CLI reports available tools, validates canonical records, and can build a dependency graph for the current worktree.
 
 ```sh
 python -m tools.abc_cli doctor --json
@@ -38,9 +47,3 @@ the local copy in the ABC archive.
 [npm settings](https://docs.npmjs.com/cli/v11/using-npm/config/) ·
 [NuGet directories](https://learn.microsoft.com/en-us/nuget/consume-packages/managing-the-global-packages-and-cache-folders) ·
 [GitHub artifact download](https://cli.github.com/manual/gh_run_download)
-
-在 Windows 開始 ABC 工作前請先載入上面的 PowerShell 設定。共用工作區的
-快取及暫存留在 F 槽，命令日誌和下載成品依 `ABC_LOG_DIR` 與
-`ABC_ARTIFACT_DIR` 收到同一份專案資料目錄。
-
-建置時請依各 leaf 列出的平台與工具版本操作。Windows 原生工具和 Java JNI 有各自的環境條件。

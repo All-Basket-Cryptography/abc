@@ -1,6 +1,6 @@
 # Portable Python SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#python)
 
 `abc_sha256.py` implements the FIPS 180-4 message schedule, rounds, padding and
 encoding with Python integers and byte buffers. It exposes `sha256(data)` and a

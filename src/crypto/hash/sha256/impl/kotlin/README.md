@@ -1,6 +1,6 @@
 # Kotlin SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#kotlin)
 
 `org.allbasket.abc.hash.sha256.kotlin.Sha256` implements the whole-byte SHA-256 algorithm directly in Kotlin. It uses the JVM's 32-bit integer operations and a reusable message schedule. The core uses the Kotlin standard library and has no JNI, Rust, Java SHA-256 implementation, or cryptographic-provider dependency. [FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final)
 

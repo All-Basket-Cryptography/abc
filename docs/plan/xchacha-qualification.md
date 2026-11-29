@@ -1,6 +1,6 @@
 # XChaCha qualification
 
-[Roadmap](README.md) · [Language APIs](../../src/crypto/providers/xchacha/README.md) · [繁體中文](#繁體中文)
+[Qualification index](README.md) · [Language APIs](../../src/crypto/providers/xchacha/README.md)
 
 | Profile | Key and nonce | Algorithm behavior |
 | --- | --- | --- |
@@ -15,7 +15,9 @@ The extended nonce makes random nonce generation practical when each key has man
 
 The shared [fixture](../../src/crypto/providers/xchacha/vectors.txt) has 30 XChaCha20 and 88 XChaCha20-Poly1305 cases. It uses the draft's published keystream and combined AEAD packet as known answers. Deterministic supplemental cases cover empty input, 16-byte and 64-byte boundaries, the last available counter blocks, truncated tags, and changes to AAD, ciphertext, tag, or either part of the nonce. The generator checks the separately published HChaCha20 subkey. [Draft §2.2.1 and Appendix A.3](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha-03#section-2.2.1)
 
-On Windows load the project's [F-drive environment](../../tools/build/README.md#windows-local-storage) and install the language providers documented by each leaf. A default replay on Windows exercises C, C++, C#, Go, Java, JavaScript, Kotlin, Python, Rust and TypeScript. The Swift package has a separate macOS Apple Silicon runner. Matching the fixture and source hashes ties the two sets of results together. [Swift GitHub Actions job](https://github.com/All-Basket-Cryptography/abc/actions/runs/46247194480/job/141296891639)
+Candidate `71a3af2` passed all 118 vectors in C, C++, C#, Go, Java, JavaScript, Kotlin, Python, Rust, and TypeScript on Windows x64, and Swift on macOS arm64. The two replay environments used fixture SHA-256 `46576ab36d045b693cb8ae67fe3cd47499ec0b2ed6dd4321c1226332e08003be`. [Swift GitHub Actions job](https://github.com/All-Basket-Cryptography/abc/actions/runs/46248011374/job/141299487929)
+
+On Windows, load the [ABC environment](../../tools/build/README.md#windows-local-storage) and install the toolchains and providers documented by each language entry. The default replay selects the ten Windows lanes. Use `--languages swift` with a separate output directory on macOS Apple Silicon.
 
 ```powershell
 . ./tools/build/abc-env.ps1
@@ -28,7 +30,7 @@ Go, Rust and Swift compose the repository's portable inner algorithms. C and C++
 
 ## Formal verification
 
-The Lean construction model reuses the RFC 8439 reference models and covers the HChaCha20 state and published subkey, derived nonce, counter admission, raw XOR round trip, and authentication-gated open. The axiom audit and mutation controls are runnable from the Rust leaf. Source-to-model refinement for the runtime wrappers, provider and compiler leakage, and the computational security reduction remain separate obligations. [Lean model and scope](../../src/crypto/providers/xchacha/rust/spec/README.md)
+The Lean construction model reuses the RFC 8439 reference models and covers the HChaCha20 state and published subkey, derived nonce, counter admission, raw XOR round trip, combined-packet AEAD round trip, and authentication-gated open. Lean 4.31.0 checked 21 theorems and rejected three altered models. The axiom audit is runnable from the Rust leaf. Source-to-model refinement for the runtime implementations, provider and compiler leakage, and the computational security reduction remain separate obligations. [Lean model and scope](../../src/crypto/providers/xchacha/rust/spec/README.md)
 
 ## Benchmarks
 
@@ -41,9 +43,3 @@ Run `node tools/benchmarks/xchacha.mjs` after provisioning Node.js 24.12.0. The 
 | XChaCha20-Poly1305 open | 4.821 µs | 4.843 µs |
 
 The measurements cover the two Node wrappers on one host. Comparing providers for deployment also requires the target CPU, representative message sizes and concurrency, and separate leakage evidence. [Performance and leakage methods](../../tools/benchmarks/README.md)
-
-## 繁體中文
-
-本輪新增 XChaCha20 串流加密與 XChaCha20-Poly1305 認證加密。兩者使用 32 位元組金鑰與 24 位元組 nonce。串流需要明確的 32 位元區塊計數器且只提供機密性。AEAD 將 16 位元組標籤附在密文後面，認證通過才能交付明文。使用長 nonce 可降低隨機生成的碰撞機率，同一金鑰下仍需避免重複。方案定義採用已到期的 IRTF 草案，內層 ChaCha20 與 Poly1305 的定義來自 RFC 8439。 [串流指南](../../src/crypto/cipher/xchacha20/README.md) · [AEAD 指南](../../src/crypto/aead/xchacha20-poly1305/README.md)
-
-共用 118 筆向量可重跑 11 種語言。Lean 模型覆蓋子金鑰和 nonce 衍生、計數器限制、串流往返與認證後才輸出的性質。剩餘工作含各執行來源與模型的對應證明，以及目標平台的旁通道驗證。效能記錄為單一 Windows 主機上的 Node.js JavaScript 和 TypeScript 測量，保留完整樣本與原始碼雜湊供比較。 [語言入口](../../src/crypto/providers/xchacha/README.md) · [Lean 範圍](../../src/crypto/providers/xchacha/rust/spec/README.md) · [基準樣本](../status/xchacha-benchmark-win-x64.json)

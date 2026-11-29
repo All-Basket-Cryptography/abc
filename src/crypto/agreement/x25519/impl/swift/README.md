@@ -1,6 +1,6 @@
 # X25519 in Swift
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#swift)
 
 `AbcX25519Swift` uses Apple CryptoKit for single-scalar public-key
 derivation and agreement. It accepts raw 32-byte RFC 7748 private scalars

@@ -1,6 +1,6 @@
 # Portable C++ SHA3-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
 
 Compile `sha3_256.cpp` and the repository's portable C++ Keccak object
 and link them with a consumer of `sha3_256.hpp`. `Hasher::update` adds

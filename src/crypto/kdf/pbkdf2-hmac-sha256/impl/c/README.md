@@ -1,6 +1,6 @@
 # Native C PBKDF2-HMAC-SHA-256
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c)
 
 The `abc_pbkdf2_sha256_c_derive` function uses the repository's native C HMAC-SHA-256 implementation. It uses a four-byte big-endian block index, XORs the HMAC iterates, and copies the requested number of derived bytes. [RFC 8018 §5.2](https://www.rfc-editor.org/rfc/rfc8018.html#section-5.2) · [Native C HMAC-SHA-256](../../../../mac/hmac-sha256/impl/c/README.md)
 

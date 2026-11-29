@@ -1,6 +1,6 @@
 # C++17 X25519
 
-[Implementations](../README.md) · [Algorithm guide / 演算法指南](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
+[Implementations](../README.md) · [Algorithm guide](../../README.md) · [Language index](../../../../../../docs/guides/languages.md#c-cpp)
 
 Include `x25519.hpp` to derive a raw 32-byte public key and
 shared secret through the OpenSSL default provider. The provider clamps

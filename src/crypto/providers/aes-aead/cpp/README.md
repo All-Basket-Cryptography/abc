@@ -17,10 +17,3 @@ as C, so the two lanes exercise two language interfaces to that provider.
 ```sh
 python -B src/crypto/providers/aes-aead/c/check.py --language cpp --ubsan
 ```
-
-## 繁體中文
-
-C++20 介面以型別化方案和唯讀 span 呼叫同一個 C/OpenSSL provider。
-加密回傳新封包，驗證失敗回傳 `std::nullopt`，無效參數與 provider
-失敗用例外表示。測試會分別編譯 C11 原生 ABI 和 C++20 呼叫端，
-再用同一份向量重跑封包和錯誤語意。
