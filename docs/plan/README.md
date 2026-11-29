@@ -7,6 +7,7 @@
 | Original requirements, milestones and handoff | [Master plan and task archive](abc/README.md) |
 | Maintained algorithms, languages, and standards | [Qualification matrix](multi-language-qualification.md) |
 | Second portfolio of 20 standardized profiles | [Extended qualification](extended-qualification.md) |
+| Additional AES AEAD modes and key widths | [AES-CCM and AES-192-GCM qualification](aes-aead-qualification.md) |
 | Latest proof scope, open obligations, papers, and measurements | [Portfolio verification](portfolio-verification.md) |
 | Earlier implementation waves | [Sponge and RFC 8439](sponge-and-rfc8439-evidence.md) · [AES and curves](aes-curves-and-block-evidence.md) · [Remaining portfolio profiles](remaining-profiles-evidence.md) |
 

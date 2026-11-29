@@ -12,6 +12,8 @@ command or changed input leaves the result unsuccessful.
 
 For the second set of 20 profiles, use the [extended runner and qualification](../../../docs/plan/extended-qualification.md). The original runner retains its receipt format.
 
+Use the [AES AEAD replay](../../../docs/plan/aes-aead-qualification.md#runtime-replay) for AES-192-GCM and AES-128/192/256-CCM.
+
 Run the module from the repository root with Python 3.11 or later. Select
 lanes whose native compilers and locked providers are available on the
 host. Each leaf's README documents its tool version, platform and

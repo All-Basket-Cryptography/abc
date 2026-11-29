@@ -3,6 +3,8 @@ name: ABC independent Swift OpenSSL profiles
 on:
   pull_request:
     paths:
+      - 'src/crypto/providers/aes-aead/swift/**'
+      - 'src/crypto/providers/aes-aead/vectors.txt'
       - 'src/crypto/providers/extended/swift/**'
       - 'src/crypto/providers/extended/vectors.txt'
       - 'src/crypto/kdf/argon2id/impl/swift/**'
@@ -99,5 +101,40 @@ jobs:
         with:
           name: abc-swift-extended-macos-arm64
           path: dist/swift-extended/
+          if-no-files-found: error
+          retention-days: 7
+  aes-aead-swift:
+    name: Swift 6.1.2 macOS AES-CCM and AES-192-GCM
+    runs-on: macos-15
+    timeout-minutes: 10
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Replay distinct GCM and CCM provider sequences
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence=dist/swift-aes-aead
+          mkdir -p "$evidence"
+          swift --version | tee "$evidence/toolchain.txt"
+          grep -E 'Apple Swift version 6\.1\.2([[:space:]]|$)' "$evidence/toolchain.txt"
+          grep -E '^Target: arm64-apple-macosx' "$evidence/toolchain.txt"
+          openssl="$(brew --prefix openssl@3)"
+          export PKG_CONFIG_PATH="$openssl/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+          pkg-config --modversion libcrypto | tee "$evidence/libcrypto.txt"
+          shasum -a 256 "$openssl/lib/libcrypto.3.dylib" | tee "$evidence/libcrypto-sha256.txt"
+          shasum -a 256 src/crypto/providers/aes-aead/vectors.txt | tee "$evidence/vectors-sha256.txt"
+          swift run --package-path src/crypto/providers/aes-aead/swift \
+            --scratch-path "$RUNNER_TEMP/swift-aes-aead" --configuration release \
+            -Xswiftc -warnings-as-errors abc-aes-aead-kat src/crypto/providers/aes-aead/vectors.txt \
+            | tee "$evidence/results.txt"
+          grep -F 'passed 104 vectors' "$evidence/results.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: abc-swift-aes-aead-macos-arm64
+          path: dist/swift-aes-aead/
           if-no-files-found: error
           retention-days: 7

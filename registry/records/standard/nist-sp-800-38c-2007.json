@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "abc:standard:nist-sp-800-38c-2007",
+  "record_type": "standard",
+  "name": "Counter with Cipher Block Chaining-Message Authentication Code for Block Ciphers",
+  "sources": [
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/38/c/upd1/final"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "version": "SP 800-38C (May 2004, updated July 20, 2007)",
+  "authors": [
+    "M. Dworkin"
+  ],
+  "publisher": "NIST",
+  "published": "2007-07",
+  "accessed": "2026-11-29",
+  "license": "See NIST publication rights information.",
+  "redistribution": "link-only",
+  "sections": [
+    "Sections 5–6",
+    "Appendix A"
+  ],
+  "errata_urls": [],
+  "citation_refs": [],
+  "doi": "10.6028/NIST.SP.800-38C"
+}

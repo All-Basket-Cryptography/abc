@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "abc:construction:aes-192-ccm",
+  "record_type": "construction",
+  "name": "AES-192-CCM",
+  "sources": [
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/38/c/upd1/final",
+      "locator": "Sections 5–6 and Appendix A"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/fips/197/final",
+      "locator": "Section 5"
+    },
+    {
+      "path": "src/crypto/aead/aes192-ccm/README.md"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "primary_function": "symmetric",
+  "family_ref": "abc:family:aes",
+  "catalog_state": "indexed",
+  "lifecycle": "standardized",
+  "variant_refs": [],
+  "parameter_refs": [],
+  "spec_refs": [],
+  "literature_refs": [],
+  "standard_refs": [
+    "abc:standard:nist-sp-800-38c-2007",
+    "abc:standard:fips-197-2023"
+  ],
+  "finding_refs": [],
+  "use_cases": [
+    "Authenticated encryption for formats that explicitly specify AES-192 in CCM mode with the stated ABC nonce and tag widths."
+  ],
+  "limitations": [
+    "The ABC packet uses a 24-byte key, a 12-byte nonce and a 16-byte authentication tag appended to ciphertext.",
+    "The nonce leaves a three-byte payload length field. The payload bound is 2^24 - 1 bytes and the ABC associated data bound is 2^31 - 1 bytes."
+  ],
+  "assumptions": [
+    "The containing protocol allocates a unique nonce for each encryption under a key and supplies matching associated data."
+  ],
+  "quantum_model": "unspecified",
+  "component_refs": [
+    "abc:algorithm:aes-192"
+  ]
+}

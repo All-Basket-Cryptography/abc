@@ -1,0 +1,17 @@
+schema_version = 1
+id = "aes-aead"
+owner = "integration"
+owned_paths = [
+    "src/crypto/providers/aes-aead",
+    "src/crypto/aead/aes128-ccm/README.md",
+    "src/crypto/aead/aes192-ccm/README.md",
+    "src/crypto/aead/aes256-ccm/README.md",
+    "src/crypto/aead/aes192-gcm/README.md",
+]
+shared_inputs = ["src/crypto/providers/python/requirements-windows-x64.txt"]
+
+[tasks.vectors]
+kind = "test"
+command = ["python", "-B", "src/crypto/providers/aes-aead/make_vectors.py", "--verify"]
+tools = ["python"]
+timeout_seconds = 120

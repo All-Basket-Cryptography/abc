@@ -57,12 +57,12 @@ def record(counts, lane, command, output, fixture_hash):
         try:
             if lane in MANAGED:
                 report = json.loads(text.splitlines()[-1])
-                passed = (report["vectors"] == counts.total()
+                passed = (report.get("status") == "passed" and report["vectors"] == counts.total()
                           and report["fixture_sha256"] == fixture_hash)
             elif lane in WITH_BREAKDOWN:
                 breakdown = Counter({profile: int(n) for profile, n in
                                      re.findall(r"(?m)([a-z0-9-]+): (\d+)\s*$", text)
-                                     if profile in COVERAGE})
+                                     if profile in counts})
                 passed = breakdown == counts
             else:
                 passed = bool(re.search(rf"\bpassed {counts.total()} vectors\b", text))
