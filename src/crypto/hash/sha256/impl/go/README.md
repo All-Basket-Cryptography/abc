@@ -25,7 +25,7 @@ limit test sets the internal counter directly.
 [NIST worked examples](https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/SHA256.pdf)
 [RFC 6234 test vectors](https://www.rfc-editor.org/rfc/rfc6234.html#section-8.5)
 
-Run from this module directory with Go 1.24.9 and `CGO_ENABLED=0`.
+The module supports Go 1.23.0 and later. Run from this module directory with `CGO_ENABLED=0`.
 
 ```sh
 go test -count=1 -cover ./...
@@ -34,8 +34,27 @@ go test -run '^$' -fuzz '^FuzzDifferential$' -fuzztime 10000x -parallel 2
 ```
 
 The module is standalone research code. A checked correspondence from this Go
-source to ABC's SHA-256 specification, qualified performance evidence, and any
-SDK routing or release approval remain open.
+source to ABC's SHA-256 specification and release approval remain open.
+
 ## Public-input performance
 
-Use `go test -C src/crypto/hash/sha256/impl/go -run '^$' -bench '^BenchmarkSHA256$' -benchtime=250ms -count=3 -cpu=1`. On Windows amd64 with Go 1.24.9 and one runner thread on an Intel Core i7-12700K, the median of three runs was 400 ns per 64-byte digest and 12.64 µs per 4096-byte digest. Go's standard implementation measured 90.5 ns and 1.86 µs under the same command. This portable core is approximately 4.4× and 6.8× slower for those two inputs. The comparison uses public data on one host.
+The one-shot entry point shares compression and final padding with the
+streaming context. Eight rounds rotate the operands through the same
+round function with two updated words per call.
+
+```sh
+go test -C src/crypto/hash/sha256/impl/go -run '^$' -bench '^BenchmarkSHA256$' -benchtime=100ms -count=5 -cpu=1
+```
+
+Five runs per version alternated the baseline `f1442f8` and candidate
+on Windows amd64, Go 1.23.12, and an Intel Core i7-12700K. Both used
+the same benchmark harness, one runner thread and public zero-filled messages.
+
+| Bytes | ABC baseline | ABC optimized | Go standard library |
+| ---: | ---: | ---: | ---: |
+| 32 | 199.4 ns | 185.1 ns | 51.12 ns |
+| 64 | 381.5 ns | 350.6 ns | 84.72 ns |
+| 4096 | 12.247 µs | 11.070 µs | 1.824 µs |
+
+All operations measured zero heap allocations. The standard library
+uses the target's accelerated provider when supported.

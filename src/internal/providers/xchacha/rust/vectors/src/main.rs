@@ -2,7 +2,7 @@
 
 use std::{env, fs, io};
 use xchacha20::{xor, Error, KEY_BYTES, NONCE_BYTES};
-use xchacha20_poly1305::{open, seal};
+use xchacha20_poly1305::{open, seal, seal_in_place};
 
 fn hex(input: &str) -> Result<Vec<u8>, io::Error> {
     if !input.is_ascii() || !input.len().is_multiple_of(2) {
@@ -24,7 +24,16 @@ fn row(line: &str) -> Result<(), Box<dyn std::error::Error>> {
     let (aad, input) = (hex(aad)?, hex(input)?);
     let result = match (*profile, *operation) {
         ("xchacha20", "xor") if aad.is_empty() => xor(&key, &nonce, counter.parse()?, &input),
-        ("xchacha20-poly1305", "seal") if counter.is_empty() => seal(&key, &nonce, &aad, &input),
+        ("xchacha20-poly1305", "seal") if counter.is_empty() => {
+            let packet = seal(&key, &nonce, &aad, &input)?;
+            let mut detached = input;
+            let tag = seal_in_place(&key, &nonce, &aad, &mut detached)?;
+            detached.extend_from_slice(&tag);
+            if detached != packet {
+                return Err("detached encryption disagrees with combined packet".into());
+            }
+            Ok(packet)
+        }
         ("xchacha20-poly1305", "open") if counter.is_empty() => open(&key, &nonce, &aad, &input),
         _ => return Err("unknown operation or unexpected extra input".into()),
     };

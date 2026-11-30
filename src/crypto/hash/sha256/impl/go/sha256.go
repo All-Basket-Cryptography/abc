@@ -58,11 +58,7 @@ func (h *Hasher) Update(data []byte) error {
 		compress(&h.state, &h.tail)
 		data = data[copied:]
 	}
-	for len(data) >= BlockSize {
-		compress(&h.state, (*[BlockSize]byte)(data))
-		data = data[BlockSize:]
-	}
-	h.used = copy(h.tail[:], data)
+	h.used = copy(h.tail[:], compressBlocks(&h.state, data))
 	return nil
 }
 
@@ -73,17 +69,19 @@ func (h *Hasher) Digest() [Size]byte {
 	if h.length == 0 {
 		state = initialState
 	}
+	return finish(state, h.tail[:h.used], h.length)
+}
+
+func finish(state [8]uint32, tail []byte, length uint64) [Size]byte {
 	var padded [2 * BlockSize]byte
-	copy(padded[:], h.tail[:h.used])
-	padded[h.used] = 0x80
+	copied := copy(padded[:], tail)
+	padded[copied] = 0x80
 	end := BlockSize
-	if h.used >= BlockSize-8 {
+	if copied >= BlockSize-8 {
 		end = 2 * BlockSize
 	}
-	binary.BigEndian.PutUint64(padded[end-8:end], h.length*8)
-	for offset := 0; offset < end; offset += BlockSize {
-		compress(&state, (*[BlockSize]byte)(padded[offset:]))
-	}
+	binary.BigEndian.PutUint64(padded[end-8:end], length*8)
+	compressBlocks(&state, padded[:end])
 	var digest [Size]byte
 	for i, word := range state {
 		binary.BigEndian.PutUint32(digest[4*i:4*i+4], word)
@@ -93,11 +91,22 @@ func (h *Hasher) Digest() [Size]byte {
 
 // Sum256 computes the digest of data in one call.
 func Sum256(data []byte) ([Size]byte, error) {
-	var h Hasher
-	if err := h.Update(data); err != nil {
-		return [Size]byte{}, err
+	length := uint64(len(data))
+	if length > MaxMessageBytes {
+		return [Size]byte{}, ErrMessageTooLong
 	}
-	return h.Digest(), nil
+	state := initialState
+	tail := compressBlocks(&state, data)
+	return finish(state, tail, length), nil
+}
+
+// Process the full blocks in data and return its uncompressed suffix.
+func compressBlocks(state *[8]uint32, data []byte) []byte {
+	for len(data) >= BlockSize {
+		compress(state, (*[BlockSize]byte)(data))
+		data = data[BlockSize:]
+	}
+	return data
 }
 
 // FIPS 180-4 §§ 4.2.2 and 5.3.3.
@@ -133,16 +142,30 @@ func compress(state *[8]uint32, block *[BlockSize]byte) {
 
 	a, b, c, d := state[0], state[1], state[2], state[3]
 	e, f, g, h := state[4], state[5], state[6], state[7]
-	for i, constant := range roundConstants {
-		large1 := bits.RotateLeft32(e, -6) ^ bits.RotateLeft32(e, -11) ^ bits.RotateLeft32(e, -25)
-		choose := (e & f) ^ (^e & g)
-		first := h + large1 + choose + constant + schedule[i]
-		large0 := bits.RotateLeft32(a, -2) ^ bits.RotateLeft32(a, -13) ^ bits.RotateLeft32(a, -22)
-		majority := (a & b) ^ (a & c) ^ (b & c)
-		second := large0 + majority
-		a, b, c, d, e, f, g, h = first+second, a, b, c, d+first, e, f, g
+	for i := 0; i < 64; i += 8 {
+		// Rotate the arguments. Each round changes two words, and eight
+		// rounds return a through h to the original argument order.
+		k := (*[8]uint32)(roundConstants[i:])
+		w := (*[8]uint32)(schedule[i:])
+		d, h = round(a, b, c, d, e, f, g, h, k[0]+w[0])
+		c, g = round(h, a, b, c, d, e, f, g, k[1]+w[1])
+		b, f = round(g, h, a, b, c, d, e, f, k[2]+w[2])
+		a, e = round(f, g, h, a, b, c, d, e, k[3]+w[3])
+		h, d = round(e, f, g, h, a, b, c, d, k[4]+w[4])
+		g, c = round(d, e, f, g, h, a, b, c, k[5]+w[5])
+		f, b = round(c, d, e, f, g, h, a, b, k[6]+w[6])
+		e, a = round(b, c, d, e, f, g, h, a, k[7]+w[7])
 	}
 	for i, word := range [8]uint32{a, b, c, d, e, f, g, h} {
 		state[i] += word
 	}
+}
+
+func round(a, b, c, d, e, f, g, h, addend uint32) (newE, newA uint32) {
+	large1 := bits.RotateLeft32(e, -6) ^ bits.RotateLeft32(e, -11) ^ bits.RotateLeft32(e, -25)
+	choose := g ^ (e & (f ^ g))
+	first := h + large1 + choose + addend
+	large0 := bits.RotateLeft32(a, -2) ^ bits.RotateLeft32(a, -13) ^ bits.RotateLeft32(a, -22)
+	majority := (a & b) | ((a | b) & c)
+	return d + first, first + large0 + majority
 }

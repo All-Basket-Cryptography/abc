@@ -1,7 +1,5 @@
 module github.com/All-Basket-Cryptography/abc/src/crypto/signature/ed25519/impl/go
 
-go 1.24.0
+go 1.23.0
 
-toolchain go1.24.9
-
-require filippo.io/edwards25519 v1.2.0
+require filippo.io/edwards25519 v1.1.1

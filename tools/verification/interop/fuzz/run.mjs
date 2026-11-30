@@ -6,7 +6,8 @@ import { buildRustHarness, corpusInputs, engineStats, summarizeSourceCoverage } 
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../../../..');
-const providerSource = join(root, 'src/internal/providers/interop/rust/src/lib.rs');
+const providerDirectory = join(root, 'src/internal/providers/interop/rust/src');
+const providerSources = ['lib.rs', 'otp.rs'].map(file => join(providerDirectory, file));
 const harnessSource = join(here, 'fuzz_targets/differential.rs');
 const args = process.argv.slice(2);
 const modes = ['native', 'source-coverage', 'asan'];
@@ -132,7 +133,7 @@ try {
     throw new Error('Expected libFuzzer execution statistics for the requested mode; see positive.log.');
   }
   const coverage = mode === 'source-coverage'
-    ? summarizeSourceCoverage(run, executable, rawProfile, work, [providerSource, harnessSource])
+    ? summarizeSourceCoverage(run, executable, rawProfile, work, [...providerSources, harnessSource])
     : undefined;
   result = {
     ...common, ...stats, status: 'passed', executable, profiles: 20,

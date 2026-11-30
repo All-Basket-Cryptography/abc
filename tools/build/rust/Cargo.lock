@@ -18,6 +18,10 @@ name = "abc-argon2id"
 version = "0.1.0"
 dependencies = [
  "abc-blake2b",
+ "abc-ct-eq",
+ "abc-os-rng",
+ "base64ct",
+ "zeroize",
 ]
 
 [[package]]
@@ -44,6 +48,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "abc-ct-eq"
+version = "0.1.0"
+dependencies = [
+ "subtle",
+]
+
+[[package]]
 name = "abc-hkdf-sha256"
 version = "0.1.0"
 dependencies = [
@@ -60,6 +71,14 @@ dependencies = [
 [[package]]
 name = "abc-keccak-p1600"
 version = "0.1.0"
+
+[[package]]
+name = "abc-os-rng"
+version = "0.1.0"
+dependencies = [
+ "getrandom",
+ "zeroize",
+]
 
 [[package]]
 name = "abc-pbkdf2-hmac-sha256"
@@ -118,3 +137,66 @@ dependencies = [
 [[package]]
 name = "abc-x25519"
 version = "0.1.0"
+
+[[package]]
+name = "base64ct"
+version = "1.8.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
+
+[[package]]
+name = "cfg-if"
+version = "1.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+
+[[package]]
+name = "getrandom"
+version = "0.3.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
+dependencies = [
+ "cfg-if",
+ "libc",
+ "r-efi",
+ "wasip2",
+]
+
+[[package]]
+name = "libc"
+version = "0.2.191"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+
+[[package]]
+name = "r-efi"
+version = "5.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
+
+[[package]]
+name = "subtle"
+version = "2.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
+
+[[package]]
+name = "wasip2"
+version = "1.0.4+wasi-0.2.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b67efb37e106e55ce722a510d6b5f9c17f083e5fc79afc2badeb12cc313d9487"
+dependencies = [
+ "wit-bindgen",
+]
+
+[[package]]
+name = "wit-bindgen"
+version = "0.57.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
+
+[[package]]
+name = "zeroize"
+version = "1.8.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b97154e67e32c85465826e8bcc1c59429aaaf107c1e4a9e53c8d8ccd5eff88d0"

@@ -5,6 +5,9 @@
 mod compress;
 mod matrix;
 
+#[cfg(feature = "phc")]
+pub mod phc;
+
 use abc_blake2b::{digest, Blake2b};
 use core::fmt;
 

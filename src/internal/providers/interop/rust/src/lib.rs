@@ -5,14 +5,17 @@
 
 extern crate alloc;
 
-use alloc::{vec, vec::Vec};
-use hmac::{digest::core_api::BlockSizeUser, Mac, SimpleHmac};
+use alloc::vec::Vec;
+use hmac::{digest::core_api::BlockSizeUser, Hmac, Mac, SimpleHmac};
 use ripemd::Ripemd160;
 use sha1::Sha1;
 use sha2::{Digest, Sha224, Sha256, Sha512, Sha512_224, Sha512_256};
 use sha3::{Keccak256, Sha3_224, Sha3_256, Sha3_384, Sha3_512};
 use sm3::Sm3;
 use zeroize::Zeroizing;
+
+mod otp;
+pub use otp::PreparedHotpSha1;
 
 const MAX: usize = i32::MAX as usize;
 
@@ -35,29 +38,6 @@ fn output(size: usize) -> Result<Vec<u8>, Error> {
     result.try_reserve_exact(size).map_err(|_| Error::OutputTooLarge)?;
     result.resize(size, 0);
     Ok(result)
-}
-
-fn otp(id: u8, key: &[u8], factor: u64, digits: usize) -> Result<Vec<u8>, Error> {
-    if key.len() < 16 || !(6..=8).contains(&digits) {
-        return Err(Error::InvalidInput);
-    }
-    let counter = if id == 13 { factor } else { factor / 30 };
-    let encoded = counter.to_be_bytes();
-    let tag = Zeroizing::new(match id {
-        13 | 14 => hmac::<Sha1>(key, &[&encoded]),
-        15 => hmac::<Sha256>(key, &[&encoded]),
-        16 => hmac::<Sha512>(key, &[&encoded]),
-        _ => return Err(Error::InvalidInput),
-    });
-    let offset = usize::from(tag[tag.len() - 1] & 0x0f);
-    let binary = u32::from_be_bytes(tag[offset..offset + 4].try_into().unwrap()) & 0x7fff_ffff;
-    let mut value = binary % 10u32.pow(digits as u32);
-    let mut code = vec![b'0'; digits];
-    for digit in code.iter_mut().rev() {
-        *digit += (value % 10) as u8;
-        value /= 10;
-    }
-    Ok(code)
 }
 
 fn hkdf<D: Digest + BlockSizeUser>(
@@ -89,7 +69,7 @@ pub fn run(
         1 => Ok(Sha1::digest(input).to_vec()),
         2 => Ok(Sm3::digest(input).to_vec()),
         3 => Ok(Ripemd160::digest(input).to_vec()),
-        4 => Ok(Keccak256::digest(input).to_vec()),
+        4 => Ok(keccak256(&[input]).to_vec()),
         5 => Ok(hmac::<Sha1>(key, &[input])),
         6 => Ok(hmac::<Sm3>(key, &[input])),
         7 => Ok(hmac::<Ripemd160>(key, &[input])),
@@ -98,7 +78,10 @@ pub fn run(
         10 => Ok(hmac::<Sha512_256>(key, &[input])),
         11 => Ok(hmac::<Sha3_224>(key, &[input])),
         12 => Ok(hmac::<Sha3_384>(key, &[input])),
-        13..=16 => otp(id, key, factor, size),
+        13 => otp::generate::<Hmac<Sha1>>(key, factor, size),
+        14 => otp::generate::<Hmac<Sha1>>(key, factor / 30, size),
+        15 => otp::generate::<Hmac<Sha256>>(key, factor / 30, size),
+        16 => otp::generate::<Hmac<Sha512>>(key, factor / 30, size),
         17 => {
             if !(1..=i32::MAX as u64).contains(&factor) || size == 0 {
                 return Err(Error::InvalidInput);
@@ -112,4 +95,13 @@ pub fn run(
         20 => hkdf::<Sm3>(key, input, context, size),
         _ => Err(Error::InvalidInput),
     }
+}
+
+/// Hash the concatenation of the supplied parts with legacy Keccak-256.
+pub fn keccak256(parts: &[&[u8]]) -> [u8; 32] {
+    let mut state = Keccak256::new();
+    for part in parts {
+        state.update(part);
+    }
+    state.finalize().into()
 }

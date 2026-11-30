@@ -44,10 +44,9 @@ impl From<ietf_aead::Error> for Error {
     }
 }
 
-const COLUMN: [[usize; 4]; 4] = [[0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15]];
-const DIAGONAL: [[usize; 4]; 4] = [[0, 5, 10, 15], [1, 6, 11, 12], [2, 7, 8, 13], [3, 4, 9, 14]];
 const SUBKEY_LANES: [usize; 8] = [0, 1, 2, 3, 12, 13, 14, 15];
 
+#[inline(always)]
 fn quarter_round(state: &mut [u32; 16], [a, b, c, d]: [usize; 4]) {
     state[a] = state[a].wrapping_add(state[b]);
     state[d] = (state[d] ^ state[a]).rotate_left(16);
@@ -71,9 +70,14 @@ fn hchacha20(key: &[u8; KEY_BYTES], prefix: &[u8; 16]) -> Zeroizing<[u8; KEY_BYT
         *word = u32::from_le_bytes(*bytes);
     }
     for _ in 0..10 {
-        for indices in COLUMN.into_iter().chain(DIAGONAL) {
-            quarter_round(&mut state, indices);
-        }
+        quarter_round(&mut state, [0, 4, 8, 12]);
+        quarter_round(&mut state, [1, 5, 9, 13]);
+        quarter_round(&mut state, [2, 6, 10, 14]);
+        quarter_round(&mut state, [3, 7, 11, 15]);
+        quarter_round(&mut state, [0, 5, 10, 15]);
+        quarter_round(&mut state, [1, 6, 11, 12]);
+        quarter_round(&mut state, [2, 7, 8, 13]);
+        quarter_round(&mut state, [3, 4, 9, 14]);
     }
     let mut subkey = Zeroizing::new([0; KEY_BYTES]);
     for (bytes, word) in subkey.chunks_exact_mut(4).zip(SUBKEY_LANES) {
@@ -133,12 +137,38 @@ pub fn seal(
     plaintext: &[u8],
 ) -> Result<Vec<u8>, Error> {
     validate_aead(aad.len(), plaintext.len(), MAX_PLAINTEXT_BYTES)?;
-    let (subkey, ietf_nonce) = derive(key, nonce);
     let mut packet = Vec::with_capacity(plaintext.len() + TAG_BYTES);
     packet.extend_from_slice(plaintext);
-    let tag = ietf_aead::seal_in_place(&subkey, &ietf_nonce, aad, &mut packet)?;
+    let tag = seal_validated(key, nonce, aad, &mut packet)?;
     packet.extend_from_slice(&tag);
     Ok(packet)
+}
+
+/// Replace plaintext with ciphertext and return the detached 16-byte tag.
+/// Callers must allocate a unique nonce for each encryption under this key.
+pub fn seal_in_place(
+    key: &[u8; KEY_BYTES],
+    nonce: &[u8; NONCE_BYTES],
+    aad: &[u8],
+    plaintext: &mut [u8],
+) -> Result<[u8; TAG_BYTES], Error> {
+    validate_aead(aad.len(), plaintext.len(), MAX_PLAINTEXT_BYTES)?;
+    seal_validated(key, nonce, aad, plaintext)
+}
+
+fn seal_validated(
+    key: &[u8; KEY_BYTES],
+    nonce: &[u8; NONCE_BYTES],
+    aad: &[u8],
+    plaintext: &mut [u8],
+) -> Result<[u8; TAG_BYTES], Error> {
+    let (subkey, ietf_nonce) = derive(key, nonce);
+    Ok(ietf_aead::seal_in_place(
+        &subkey,
+        &ietf_nonce,
+        aad,
+        plaintext,
+    )?)
 }
 
 /// Return owned plaintext only when the full combined packet authenticates.

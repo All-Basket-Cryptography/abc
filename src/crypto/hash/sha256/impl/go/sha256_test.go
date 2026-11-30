@@ -9,22 +9,32 @@ import (
 	"testing"
 )
 
+var benchmarkDigest [Size]byte
+
 func BenchmarkSHA256(b *testing.B) {
-	for _, size := range []int{64, 4096} {
+	for _, size := range []int{32, 64, 4096} {
 		message := make([]byte, size)
 		b.Run("abc/"+strconv.Itoa(size), func(b *testing.B) {
 			b.SetBytes(int64(size))
-			for b.Loop() {
-				if _, err := Sum256(message); err != nil {
+			b.ReportAllocs()
+			var digest [Size]byte
+			var err error
+			for i := 0; i < b.N; i++ {
+				digest, err = Sum256(message)
+				if err != nil {
 					b.Fatal(err)
 				}
 			}
+			benchmarkDigest = digest
 		})
 		b.Run("stdlib/"+strconv.Itoa(size), func(b *testing.B) {
 			b.SetBytes(int64(size))
-			for b.Loop() {
-				standard.Sum256(message)
+			b.ReportAllocs()
+			var digest [Size]byte
+			for i := 0; i < b.N; i++ {
+				digest = standard.Sum256(message)
 			}
+			benchmarkDigest = digest
 		})
 	}
 }

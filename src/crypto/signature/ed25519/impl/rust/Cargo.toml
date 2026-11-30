@@ -6,7 +6,12 @@ rust-version = "1.92"
 publish = false
 description = "All-Basket Cryptography raw Ed25519 research SDK"
 
+[features]
+os-rng = ["dep:abc-os-rng", "dep:zeroize"]
+
 [dependencies]
+abc-os-rng = { path = "../../../../random/os-rng/impl/rust", optional = true }
 ed25519-dalek = { version = "=2.2.0", default-features = false, features = ["zeroize"] }
+zeroize = { version = "1.8.2", default-features = false, optional = true }
 
 [workspace]

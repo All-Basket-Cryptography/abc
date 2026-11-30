@@ -2,7 +2,7 @@ schema_version = 1
 id = "benchmarks"
 owner = "assurance-testing"
 owned_paths = ["tools/benchmarks"]
-cargo_manifests = ["tools/benchmarks/Cargo.toml"]
+cargo_manifests = ["tools/benchmarks/Cargo.toml", "tools/benchmarks/argon2id/Cargo.toml"]
 
 [tasks.sha256]
 kind = "benchmark"

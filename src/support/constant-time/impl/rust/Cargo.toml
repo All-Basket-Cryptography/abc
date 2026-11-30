@@ -1,0 +1,13 @@
+[package]
+name = "abc-ct-eq"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
+description = "Byte equality for fixed-length cryptographic values"
+
+[dependencies]
+subtle = { version = "=2.6.1", default-features = false }
+
+[workspace]

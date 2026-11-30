@@ -9,6 +9,7 @@
 | [Hashes and XOFs](hash/README.md) | Produce fixed or variable-length digests with SHA-2, SHA-3, SHAKE, BLAKE2, cSHAKE, TupleHash, ParallelHash, TurboSHAKE, KangarooTwelve, or Ascon. |
 | [Message authentication](mac/README.md) | Authenticate messages with AES-CMAC, HMAC, KMAC, or one-time Poly1305. |
 | [One-time passwords](otp/README.md) | Generate interoperable HOTP and TOTP codes from an event counter or Unix time. |
+| [Randomness](random/README.md) | Obtain operating-system entropy for salts, nonces, tokens and key generation. |
 | [Key derivation](kdf/README.md) | Derive protocol keys with HKDF, KBKDF, One-Step, X9.63, or TLS Expand-Label. Derive from passwords with PBKDF2, scrypt, or Argon2id. |
 | [Key agreement and encapsulation](agreement/README.md) | X25519 and ML-KEM-768. |
 | [Digital signatures](signature/README.md) | Ed25519, ML-DSA-65, ECDSA and public-only RSA PKCS #1 v1.5 and RSA-PSS profiles. |

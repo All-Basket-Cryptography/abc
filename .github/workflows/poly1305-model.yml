@@ -58,6 +58,8 @@ jobs:
           tar --zstd -xf "$lean_archive" -C "$RUNNER_TEMP"
           printf '%s\n' "$RUNNER_TEMP/lean-4.31.0-linux/bin" >> "$GITHUB_PATH"
           printf 'ABC_AENEAS_ROOT=%s\n' "$aeneas" >> "$GITHUB_ENV"
+      - name: Fetch locked Rust dependencies for offline extraction
+        run: cargo +nightly-2026-08-18 fetch --locked --manifest-path tools/build/rust/Cargo.toml --target x86_64-unknown-linux-gnu
       - name: Extract the Rust model
         run: node tools/verification/poly1305/check.mjs
       - name: Replay the source proof and audit its axioms

@@ -117,7 +117,8 @@ func BenchmarkProviderVerify(b *testing.B) {
 	message := make([]byte, 4096)
 	public, signature := PublicKey(seed), Sign(seed, message)
 	b.ReportAllocs()
-	for b.Loop() {
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
 		if !ed25519.Verify(public[:], message, signature[:]) {
 			b.Fatal("provider rejected generated signature")
 		}
@@ -129,7 +130,8 @@ func BenchmarkVerifyStrict(b *testing.B) {
 	message := make([]byte, 4096)
 	public, signature := PublicKey(seed), Sign(seed, message)
 	b.ReportAllocs()
-	for b.Loop() {
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
 		if err := VerifyStrict(public, message, signature); err != nil {
 			b.Fatal(err)
 		}

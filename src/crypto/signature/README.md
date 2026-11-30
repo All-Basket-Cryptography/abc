@@ -12,6 +12,7 @@ remain part of the enclosing system.
 | --- | --- |
 | [Pure Ed25519](ed25519/README.md) | 32-byte public key and 64-byte signature. Choose when the protocol requires Pure Ed25519 and supports ABC's strict verification policy. |
 | [Deterministic ECDSA P-256/SHA-256](ecdsa-p256-sha256/README.md) | SEC 1 public point and a 64-byte fixed-width signature. Match the protocol's DER or raw representation and S policy explicitly. |
+| [secp256k1 public-key recovery](secp256k1-recovery/README.md) | Recover an uncompressed SEC 1 point from a 32-byte digest, two ECDSA scalars and a recovery ID. |
 | [Pure deterministic ML-DSA-65](ml-dsa-65/README.md) | FIPS 204 post-quantum signature with a 1,952-byte public key, 3,309-byte signature and an optional context. Check record and certificate size budgets. |
 
 ## Public verification profiles
@@ -19,6 +20,9 @@ remain part of the enclosing system.
 These SDKs take the public modulus or uncompressed elliptic curve point,
 the raw message and a fixed-width signature. Use the exact tuple named
 by your protocol. [Provider setup and input formats](../../internal/providers/signature-verification/README.md) · [Proofs and measurements](../../../docs/plan/signature-verification-qualification.md)
+
+The [RSA PKCS #1 v1.5 verification SDK](rsa-pkcs1-v1-5/README.md) accepts public
+keys from 2048 to 4096 bits and the SHA-2 digest chosen by the protocol.
 
 | Profile | Parameter set |
 | --- | --- |
