@@ -2,6 +2,9 @@
 
 [Cryptography catalog](../README.md)
 
+The [AEAD envelope format](../../support/aead-envelope/README.md) describes
+versioned framing and the exact header bytes to pass as associated data.
+
 An AEAD profile encrypts a payload and authenticates both the resulting
 ciphertext and associated data (AAD), such as a protocol record header. AAD
 remains visible. The protocol selects the algorithm, nonce encoding, tag

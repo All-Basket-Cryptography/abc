@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/crypto-primitives-interop.yml'
+      - 'src/crypto/aead/**/impl/rust/**'
       - 'src/crypto/hash/keccak-256/impl/rust/**'
       - 'src/crypto/hash/sha256/impl/go/**'
       - 'src/crypto/kdf/argon2id/impl/rust/**'
@@ -17,12 +18,17 @@ on:
       - 'src/crypto/signature/secp256k1-recovery/**'
       - 'src/internal/providers/interop/rust/**'
       - 'src/internal/providers/signature-verification/rust/**'
+      - 'src/internal/providers/xchacha/rust/**'
+      - 'src/support/aead-envelope/**'
       - 'src/support/constant-time/**'
+      - 'src/support/encoding/**'
+      - 'src/support/x509/**'
       - 'tools/build/rust/**'
   push:
     branches: [main]
     paths:
       - '.github/workflows/crypto-primitives-interop.yml'
+      - 'src/crypto/aead/**/impl/rust/**'
       - 'src/crypto/hash/keccak-256/impl/rust/**'
       - 'src/crypto/hash/sha256/impl/go/**'
       - 'src/crypto/kdf/argon2id/impl/rust/**'
@@ -36,7 +42,11 @@ on:
       - 'src/crypto/signature/secp256k1-recovery/**'
       - 'src/internal/providers/interop/rust/**'
       - 'src/internal/providers/signature-verification/rust/**'
+      - 'src/internal/providers/xchacha/rust/**'
+      - 'src/support/aead-envelope/**'
       - 'src/support/constant-time/**'
+      - 'src/support/encoding/**'
+      - 'src/support/x509/**'
       - 'tools/build/rust/**'
   workflow_dispatch:
 
@@ -77,6 +87,12 @@ jobs:
           cargo +1.92.0 test --locked --release --manifest-path src/crypto/signature/secp256k1-recovery/impl/rust/Cargo.toml
       - name: Verify multipart Keccak and TOTP
         run: cargo +1.92.0 test --locked --release --manifest-path src/internal/providers/interop/rust/Cargo.toml -p abc-keccak-256 -p abc-totp-sha1
+      - name: Verify byte encodings, certificate signatures and authenticated framing
+        shell: bash
+        run: |
+          cargo +1.92.0 test --locked --release --manifest-path src/support/encoding/impl/rust/Cargo.toml
+          cargo +1.92.0 test --locked --release --manifest-path src/support/x509/impl/rust/Cargo.toml
+          cargo +1.92.0 test --locked --release --manifest-path src/support/aead-envelope/impl/rust/Cargo.toml
 
   go:
     name: Go 1.23 SHA-256 and Ed25519
