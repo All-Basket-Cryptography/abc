@@ -5,6 +5,7 @@
 [Cargo.toml](Cargo.toml) and [Cargo.lock](Cargo.lock) group the maintained portable cores and selected SHA-256 bindings. From the repository root, prepare the pinned dependencies and run the workspace on Rust 1.92.0.
 
 ```sh
+cargo +1.92.0 fetch --manifest-path tools/build/rust/Cargo.toml --locked
 cargo +1.92.0 test --manifest-path tools/build/rust/Cargo.toml --workspace --locked --offline
 ```
 

@@ -27,6 +27,8 @@ jobs:
           python-version: '3.13.14'
       - name: Install pinned Rust toolchain
         run: rustup toolchain install 1.92.0 --profile minimal
+      - name: Fetch locked Rust workspace dependencies
+        run: cargo +1.92.0 fetch --locked --manifest-path tools/build/rust/Cargo.toml
       - name: Build and run the clean SwiftPM consumer
         env:
           ABC_TASK_OUTPUT: ${{ github.workspace }}/dist/swift
