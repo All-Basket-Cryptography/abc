@@ -1,0 +1,16 @@
+[package]
+name = "abc-aead-envelope"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
+description = "Binary AEAD envelope framing with an authenticated header"
+
+[dev-dependencies]
+abc-aes128-gcm = { path = "../../../../crypto/aead/aes128-gcm/impl/rust" }
+abc-aes256-gcm = { path = "../../../../crypto/aead/aes256-gcm/impl/rust" }
+abc-chacha20-poly1305 = { path = "../../../../crypto/aead/chacha20-poly1305/impl/rust" }
+abc-xchacha20-poly1305 = { path = "../../../../crypto/aead/xchacha20-poly1305/impl/rust" }
+
+[workspace]

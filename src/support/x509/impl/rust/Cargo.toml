@@ -1,0 +1,20 @@
+[package]
+name = "abc-x509"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
+description = "X.509 certificate parsing and issuer public-key signature verification"
+
+[dependencies]
+abc-ecdsa-p256-sha256 = { path = "../../../../crypto/signature/ecdsa-p256-sha256/impl/rust", features = ["formats"] }
+abc-ecdsa-p384-sha384 = { path = "../../../../crypto/signature/ecdsa-p384-sha384/impl/rust" }
+abc-ed25519 = { path = "../../../../crypto/signature/ed25519/impl/rust" }
+abc-rsa-pkcs1-v1-5 = { path = "../../../../crypto/signature/rsa-pkcs1-v1-5/impl/rust" }
+der = { version = "=0.8.3", default-features = false, features = ["derive", "pem"] }
+p256 = { version = "=0.14.0", default-features = false, features = ["arithmetic"] }
+p384 = { version = "=0.13.1", default-features = false, features = ["arithmetic"] }
+x509-cert = { version = "=0.3.1", default-features = false, features = ["pem"] }
+
+[workspace]

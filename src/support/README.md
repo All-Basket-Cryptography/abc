@@ -2,6 +2,9 @@
 
 [Source guide](../README.md)
 
-[Constant-time equality](constant-time/README.md) compares byte slices
-using public input lengths. Use it for fixed-width authenticators and
-other digests whose equality result may be disclosed.
+| Utility | Scope |
+| --- | --- |
+| [AEAD envelope](aead-envelope/README.md) | Encode and parse versioned framing. Use the exact header bytes as associated data. |
+| [Constant-time equality](constant-time/README.md) | Compare digests and fixed-width authenticators using public input lengths. |
+| [Encoding](encoding/README.md) | Encode and decode canonical Base64, Base64url, Base32 and hexadecimal. |
+| [X.509 signing certificates](x509/README.md) | Parse DER or PEM certificates and verify a signature with an explicit issuer public key. |

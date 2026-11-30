@@ -24,3 +24,8 @@ ABC is useful for comparing library choices, validating interoperability, and re
 ## Modular SDKs
 
 The [language index](languages.md) links algorithm-specific `impl/` directories and shared provider implementations. The separate [SHA-256 SDK directory](../../src/crypto/hash/sha256/sdk/README.md) contains package and binding research for that algorithm. Each entry documents the platform and package workflow available for it. [Release and clean-consumer tools](../../tools/release/README.md)
+
+For byte and signature formats, see the [cryptographic utilities](../../src/support/README.md).
+Select an explicit encoding variant, supply the trusted issuer key for a
+certificate signature, and authenticate an envelope's exact header bytes
+using the protocol's selected AEAD.
