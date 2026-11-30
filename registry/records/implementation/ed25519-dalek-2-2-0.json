@@ -8,7 +8,7 @@
       "url": "https://docs.rs/ed25519-dalek/2.2.0/"
     },
     {
-      "path": "src/runtime/research-profiles/Cargo.lock"
+      "path": "tools/examples/research-profiles/Cargo.lock"
     },
     {
       "path": "src/crypto/signature/ed25519/impl/rust/Cargo.lock"

@@ -9,6 +9,7 @@ Start with [build setup](build/README.md) for toolchain and provider requirement
 | Project CLI and dependency planning | [CLI and build setup](build/README.md) · [CI guide](../docs/architecture/ci.md) |
 | Source extraction, Lean, and task receipts | [Verification](verification/README.md) |
 | Cross-language conformance, ABI and browser checks | [Compatibility](compatibility/README.md) |
+| Standalone demonstrations of cryptographic API use | [Research examples](examples/README.md) |
 | Statistical and paired performance measurements | [Benchmarks](benchmarks/README.md) |
 | Research packages, consumers, and manifests | [Release tooling](release/README.md) |
 | Canonical records and generated views | [Catalog tooling](catalog/README.md) |

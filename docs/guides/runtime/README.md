@@ -1,5 +1,10 @@
-# Runtime guides
+# SHA-256 interfaces
 
-[User guides](../README.md) · [Runtime source](../../../src/runtime/README.md)
+[User guides](../README.md) · [Algorithm guide](../../../src/crypto/hash/sha256/README.md) · [Packaged SDKs](../../../src/crypto/hash/sha256/sdk/README.md)
 
-Read [SHA-256 runtime profiles](sha256.md) for the command-line arguments, streaming format, provider identity and validation examples. The [algorithm guide](../../../src/crypto/hash/sha256/README.md) explains how to choose and interpret the digest, and the [SDK guide](../../../src/crypto/hash/sha256/sdk/README.md) covers packaged interfaces.
+The [SHA-256 API contract](sha256.md) describes input bounds, streaming,
+and provider identity for Rust and npm.
+
+The [WASI SHA-256 command](../../../src/crypto/hash/sha256/sdk/wasi/README.md)
+hashes standard input and prints a lowercase hexadecimal digest. Its SDK
+guide covers building and verifying the command.

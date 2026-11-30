@@ -6,7 +6,7 @@
 
 - [Choose an algorithm](../src/crypto/README.md) by cryptographic task, then read its parameters, use cases, and limitations.
 - [Find a language implementation](guides/languages.md), check its provider and supported targets, and follow its build and test instructions.
-- [Integrate an SDK](guides/integration.md), [set up the build tools](../tools/build/README.md), or [try the SHA-256 command-line interface](guides/runtime/README.md).
+- [Integrate an SDK](guides/integration.md), [set up the build tools](../tools/build/README.md), or [try the WASI SHA-256 command](../src/crypto/hash/sha256/sdk/wasi/README.md).
 
 ## Research and verification
 
