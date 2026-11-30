@@ -17,17 +17,14 @@ uncofactored pure Ed25519 verification equation. This point policy
 admits mixed-order points that also satisfy the signature equation.
 `ErrPublicKey` identifies a rejected A. `ErrSignature` identifies a
 rejected signature or a mismatch with the message.
-[RFC 8032 §§5.1.3 and 5.1.7](https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1.7) · [Pinned Go verifier](https://github.com/golang/go/blob/go1.24.9/src/crypto/internal/fips140/ed25519/ed25519.go)
+[RFC 8032 §§5.1.3 and 5.1.7](https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1.7) · [Go 1.23 verifier](https://github.com/golang/go/blob/go1.23.12/src/crypto/ed25519/ed25519.go)
 
-The point operations use the native Go module
-`filippo.io/edwards25519` at `v1.2.0`, commit
-`b182a6575cfd9f4fbb1d1d4e487a6b00a3ec06f7`. The module archive's
-Go checksum is
-`h1:crnVqOiS4jqYleHd9vaKZ+HKtHfllngJIiOpNpoJsjo=`.
-The leaf locks the module and manifest checksums in `go.sum`.
-[Pinned point source](https://github.com/FiloSottile/edwards25519/tree/b182a6575cfd9f4fbb1d1d4e487a6b00a3ec06f7)
+The point operations use `filippo.io/edwards25519` v1.1.1. The leaf
+records the dependency and manifest checksums in `go.sum`.
+[Pinned point source](https://github.com/FiloSottile/edwards25519/tree/v1.1.1)
 
-Run with Go 1.24.9 and Node 24.12.0. Populate the checksum-verified
+The module supports Go 1.23.0 and later. Use Node 24.12.0 for the
+differential runner. Populate the checksum-verified
 module cache before running offline. In a separate consumer, require
 the ABC module and replace it with a pinned local copy of this directory.
 

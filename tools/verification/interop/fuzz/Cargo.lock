@@ -169,6 +169,7 @@ name = "abc-totp-sha1"
 version = "0.1.0"
 dependencies = [
  "abc-interop",
+ "subtle",
 ]
 
 [[package]]

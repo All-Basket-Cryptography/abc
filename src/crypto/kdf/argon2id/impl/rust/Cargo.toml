@@ -7,5 +7,12 @@ publish = false
 description = "Portable research RFC 9106 Argon2id v1.3 with caller-owned workspace"
 workspace = "../../../../../../tools/build/rust"
 
+[features]
+phc = ["dep:abc-ct-eq", "dep:abc-os-rng", "dep:base64ct", "dep:zeroize"]
+
 [dependencies]
 abc-blake2b = { path = "../../../../hash/blake2b/impl/rust" }
+abc-ct-eq = { path = "../../../../../support/constant-time/impl/rust", optional = true }
+abc-os-rng = { path = "../../../../random/os-rng/impl/rust", optional = true }
+base64ct = { version = "=1.8.3", default-features = false, optional = true }
+zeroize = { version = "1.8.2", default-features = false, features = ["alloc"], optional = true }

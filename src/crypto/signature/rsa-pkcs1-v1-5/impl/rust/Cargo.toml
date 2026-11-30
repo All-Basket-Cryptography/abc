@@ -1,0 +1,13 @@
+[package]
+name = "abc-rsa-pkcs1-v1-5"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
+description = "RSA PKCS #1 v1.5 public signature verification for protocol interoperability"
+
+[workspace]
+
+[dependencies]
+abc-signature-verification = { path = "../../../../../internal/providers/signature-verification/rust" }

@@ -13,6 +13,7 @@ Use these runners to measure the latency and throughput of an exact source revis
 | Task | Start here |
 | --- | --- |
 | Measure portable Rust SHA-256 | [Public-input SHA-256 benchmark](#public-input-sha-256-benchmark) |
+| Compare Argon2id password verification and workspace reuse | [Argon2id PHC benchmarks](#argon2id-phc-benchmarks) |
 | Measure the 20 interoperability profiles | [Hash, HMAC, OTP and KDF benchmark](../../docs/plan/interop-qualification.md#benchmarks) |
 | Measure public-key signature verification | [RSA and ECDSA benchmark](../../docs/plan/signature-verification-qualification.md#benchmarks) |
 | Compare library and provider performance | [JavaScript and TypeScript hashes](#javascript-and-typescript-hashes) · [Profile portfolio benchmark](#profile-portfolio-benchmark) |
@@ -32,6 +33,31 @@ The Rust benchmark measures the portable one-shot SHA-256 API at lengths 0, 55, 
 The Node.js driver verifies the size/round matrix and reports median time per operation, observed min and max, effective payload throughput for nonempty inputs, and a percentile-bootstrap interval over the per-batch medians. The calculation resamples fifteen batches 2,000 times and uses the 2.5th and 97.5th percentiles. The interval describes within-run sampling variation under an independence assumption. CPU frequency changes, correlated scheduler noise, and other systematic effects can be larger. For zero-byte messages use time per operation.
 
 The result, build command, compiler version, measurement log, binary digest, and relevant source digests are saved under a fresh `.abc/benchmarks/` directory. `result.schema.json` describes the record. The result includes aggregate active CPU time from OS counters across the whole benchmark. This is an environment context measure and includes the benchmark's own work. Reported MHz is the OS-advertised value. Affinity is inherited, and temperatures, clock throttling, and per-request scheduling were unmeasured.
+
+## Argon2id PHC benchmarks
+
+Use Rust 1.92.0 from the repository root. On Windows, load the
+[ABC build environment](../build/README.md#windows-local-storage) first.
+Both benchmarks use synthetic Argon2id v=19 PHC records with 19,456 KiB,
+two passes and one lane.
+
+```sh
+cargo +1.92.0 run --locked --release --manifest-path tools/benchmarks/argon2id/Cargo.toml --bin password_benchmark
+cargo +1.92.0 run --locked --release --manifest-path tools/benchmarks/argon2id/Cargo.toml --bin password_workers -- one-shot
+cargo +1.92.0 run --locked --release --manifest-path tools/benchmarks/argon2id/Cargo.toml --bin password_workers -- reuse
+```
+
+The single-worker benchmark verifies the same RustCrypto-generated
+record with ABC one-shot verification, an ABC reusable workspace, and
+RustCrypto Argon2 0.5.3. It rotates route order and reports mean, median
+and p95 over 100 checks per route, including PHC parsing.
+
+The concurrent benchmark exercises four workers with 25 checks each and
+reports total throughput, median and p95 request latency. To measure
+peak memory, run each mode in its own process and observe its working set
+while the workers run. Each reusable worker retains the zeroed 19 MiB
+allocation from this fixture between calls. Use the target deployment's
+cost limits and workload when sizing worker pools. [Argon2id Rust SDK](../../src/crypto/kdf/argon2id/impl/rust/README.md)
 
 ## Regression reproduction
 

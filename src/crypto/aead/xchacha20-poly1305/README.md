@@ -15,6 +15,11 @@ Use this profile when both ends of an application record format select its 24-by
 | Packet | Ciphertext followed by the 16-byte tag, up to `2^31-1` bytes in total |
 | Open | Returns plaintext only after successful authentication. Use the same nonce and exact AAD bytes as seal. |
 
+The Rust SDK also supports detached encryption with `seal_in_place`.
+It replaces a caller-owned plaintext buffer with ciphertext and returns the
+16-byte tag separately, avoiding a new packet allocation. The algorithm's
+nonce and size requirements apply to both interfaces.
+
 Nonce storage, protocol identification, framing, replay protection, and key rotation are supplied by the containing protocol. For interoperation, confirm the peer’s algorithm identifier, AAD serialization, and tag placement. The longer transmitted nonce and the fixed subkey derivation add per-record costs, which are most visible with small payloads. Compare the report’s measured platform and provider with the target application. [Qualification and benchmarks](../../../../docs/plan/xchacha-qualification.md)
 
 ## Evidence and literature

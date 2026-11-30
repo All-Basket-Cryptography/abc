@@ -8,6 +8,7 @@
 | [`internal/`](internal/README.md) | Input handling, provider interfaces, and the shared implementations that support public APIs. |
 | [`lean/`](lean/README.md) | Shared Lean definitions and specification replay commands. |
 | [`runtime/`](runtime/README.md) | Application-level research profiles that compose existing algorithm implementations. |
+| [`support/`](support/README.md) | Reusable cryptographic utilities shared by algorithm implementations. |
 
 An algorithm page explains its use and parameters. Its implementation index
 links to each language's source, prerequisites, and conformance tests. The

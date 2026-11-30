@@ -1,0 +1,99 @@
+name: ABC cryptographic primitive interoperability
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/crypto-primitives-interop.yml'
+      - 'src/crypto/hash/keccak-256/impl/rust/**'
+      - 'src/crypto/hash/sha256/impl/go/**'
+      - 'src/crypto/kdf/argon2id/impl/rust/**'
+      - 'src/crypto/otp/totp-sha1/impl/rust/**'
+      - 'src/crypto/random/os-rng/**'
+      - 'src/crypto/signature/ecdsa-p256-sha256/impl/rust/**'
+      - 'src/crypto/signature/ecdsa-p384-sha384/impl/rust/**'
+      - 'src/crypto/signature/ed25519/impl/go/**'
+      - 'src/crypto/signature/ed25519/impl/rust/**'
+      - 'src/crypto/signature/rsa-pkcs1-v1-5/**'
+      - 'src/crypto/signature/secp256k1-recovery/**'
+      - 'src/internal/providers/interop/rust/**'
+      - 'src/internal/providers/signature-verification/rust/**'
+      - 'src/support/constant-time/**'
+      - 'tools/build/rust/**'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/crypto-primitives-interop.yml'
+      - 'src/crypto/hash/keccak-256/impl/rust/**'
+      - 'src/crypto/hash/sha256/impl/go/**'
+      - 'src/crypto/kdf/argon2id/impl/rust/**'
+      - 'src/crypto/otp/totp-sha1/impl/rust/**'
+      - 'src/crypto/random/os-rng/**'
+      - 'src/crypto/signature/ecdsa-p256-sha256/impl/rust/**'
+      - 'src/crypto/signature/ecdsa-p384-sha384/impl/rust/**'
+      - 'src/crypto/signature/ed25519/impl/go/**'
+      - 'src/crypto/signature/ed25519/impl/rust/**'
+      - 'src/crypto/signature/rsa-pkcs1-v1-5/**'
+      - 'src/crypto/signature/secp256k1-recovery/**'
+      - 'src/internal/providers/interop/rust/**'
+      - 'src/internal/providers/signature-verification/rust/**'
+      - 'src/support/constant-time/**'
+      - 'tools/build/rust/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: Rust cryptographic primitives (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    env:
+      CARGO_TARGET_DIR: .abc/crypto-primitives-target
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install 1.92.0 --profile minimal
+      - name: Verify entropy, fixed-length comparison and password hashing
+        shell: bash
+        run: |
+          cargo +1.92.0 test --locked --release --manifest-path src/crypto/random/os-rng/impl/rust/Cargo.toml
+          cargo +1.92.0 test --locked --release --manifest-path src/support/constant-time/impl/rust/Cargo.toml
+          cargo +1.92.0 test --locked --release --manifest-path tools/build/rust/Cargo.toml -p abc-argon2id --features phc
+      - name: Verify key generation, signature formats and public-key recovery
+        shell: bash
+        run: |
+          cargo +1.92.0 test --locked --release --manifest-path src/crypto/signature/ed25519/impl/rust/Cargo.toml --features os-rng
+          cargo +1.92.0 test --locked --release --manifest-path src/crypto/signature/ecdsa-p256-sha256/impl/rust/Cargo.toml --features formats,key-generation
+          cargo +1.92.0 test --locked --release --manifest-path src/crypto/signature/ecdsa-p384-sha384/impl/rust/Cargo.toml
+          cargo +1.92.0 test --locked --release --manifest-path src/crypto/signature/rsa-pkcs1-v1-5/impl/rust/Cargo.toml
+          cargo +1.92.0 test --locked --release --manifest-path src/crypto/signature/secp256k1-recovery/impl/rust/Cargo.toml
+      - name: Verify multipart Keccak and TOTP
+        run: cargo +1.92.0 test --locked --release --manifest-path src/internal/providers/interop/rust/Cargo.toml -p abc-keccak-256 -p abc-totp-sha1
+
+  go:
+    name: Go 1.23 SHA-256 and Ed25519
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CGO_ENABLED: '0'
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.23.12'
+          cache: false
+      - name: Test the standalone cryptographic libraries
+        run: |
+          go test -C src/crypto/hash/sha256/impl/go -mod=readonly ./...
+          go test -C src/crypto/signature/ed25519/impl/go -mod=readonly ./...

@@ -8,5 +8,12 @@ description = "Research profile for deterministic ECDSA P-256 with SHA-256"
 
 [workspace]
 
+[features]
+formats = ["p256/alloc", "p256/pem", "dep:sec1", "dep:zeroize"]
+key-generation = ["dep:abc-os-rng", "dep:zeroize"]
+
 [dependencies]
 p256 = { version = "=0.14.0", default-features = false, features = ["ecdsa"] }
+abc-os-rng = { path = "../../../../random/os-rng/impl/rust", optional = true }
+sec1 = { version = "=0.8.1", default-features = false, features = ["der"], optional = true }
+zeroize = { version = "1.8.2", default-features = false, optional = true }

@@ -5,9 +5,17 @@
 `abc-ed25519` exposes pure RFC 8032 Ed25519 over raw byte arrays.
 `public_key` derives a 32-byte public key from a 32-byte seed. `sign` accepts
 the same seed and signs the supplied message bytes, returning a 64-byte
-signature. `verify_strict` accepts a raw public key, message and signature
-and applies Dalek's public-key decoder and strict verification policy.
+signature. `verify_strict` accepts a raw public key, message and signature.
+It requires canonical RFC 8032 encodings for the public key and the
+signature's `R` point and applies Dalek's strict verification policy.
+`validate_public_key` checks the canonical encoding, curve decoding and
+small-order rejection during public key import.
 [RFC 8032 § 5.1](https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1)
+
+Enable the `os-rng` feature to use `generate_seed()`. It returns a
+`Zeroizing<[u8; 32]>` from the OS random source and propagates entropy
+errors. Pass the seed to the existing raw `public_key` and `sign`
+functions. [Rust OS entropy](../../../../random/os-rng/impl/rust/README.md)
 
 This is a `no_std` research SDK built directly on `ed25519-dalek` 2.2.0,
 with default features disabled and `zeroize` enabled. The upstream signing

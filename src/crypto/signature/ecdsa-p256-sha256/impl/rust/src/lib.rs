@@ -5,6 +5,17 @@
 use p256::ecdsa::signature::{Signer, Verifier};
 use p256::ecdsa::{Signature, SigningKey, VerifyingKey};
 
+#[cfg(feature = "formats")]
+extern crate alloc;
+#[cfg(feature = "formats")]
+mod formats;
+#[cfg(feature = "formats")]
+pub use formats::{
+    private_from_pkcs8_der, private_from_pkcs8_pem, private_from_sec1_der, private_from_sec1_pem,
+    private_to_pkcs8_der, private_to_pkcs8_pem, public_from_spki_der, public_from_spki_pem,
+    public_to_spki_der, sig_from_der, sig_to_der,
+};
+
 pub const PRIVATE_KEY_BYTES: usize = 32;
 pub const COMPRESSED_PUBLIC_KEY_BYTES: usize = 33;
 pub const UNCOMPRESSED_PUBLIC_KEY_BYTES: usize = 65;
@@ -22,9 +33,9 @@ pub enum Error {
 impl core::fmt::Display for Error {
     fn fmt(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         formatter.write_str(match self {
-            Self::InvalidPrivateKey => "private scalar is outside 1..n",
-            Self::InvalidPublicKey => "public key is not an admitted SEC 1 P-256 point",
-            Self::InvalidSignature => "signature scalars are outside 1..n",
+            Self::InvalidPrivateKey => "invalid P-256 private key",
+            Self::InvalidPublicKey => "invalid P-256 public key",
+            Self::InvalidSignature => "invalid P-256 signature encoding or scalars",
             Self::VerificationFailed => "ECDSA verification failed",
             Self::SigningFailed => "ECDSA signing failed",
         })
@@ -43,6 +54,18 @@ pub fn public_key(
         .as_bytes()
         .try_into()
         .map_err(|_| Error::InvalidPublicKey)
+}
+
+/// Generate a uniformly sampled raw P-256 private scalar using operating system entropy.
+#[cfg(feature = "key-generation")]
+pub fn generate_private_key(
+) -> Result<zeroize::Zeroizing<[u8; PRIVATE_KEY_BYTES]>, abc_os_rng::EntropyUnavailable> {
+    loop {
+        let candidate = abc_os_rng::array()?;
+        if p256::SecretKey::from_slice(candidate.as_ref()).is_ok() {
+            return Ok(candidate);
+        }
+    }
 }
 
 /// Sign a message with SHA-256 and the provider's deterministic RFC 6979 nonce.
