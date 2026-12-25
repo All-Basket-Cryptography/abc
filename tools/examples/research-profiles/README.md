@@ -11,7 +11,7 @@ context gets a fresh key from the platform RNG and owns the nonce sequence.
 Opening handles authenticate ciphertext and associated data with that key.
 [ABC ChaCha20-Poly1305 implementations](../../../src/crypto/aead/chacha20-poly1305/README.md) · [RFC 8439 vectors](https://www.rfc-editor.org/rfc/rfc8439.html#section-2.8.2)
 
-[`wallet`](src/wallet.rs) uses ed25519-dalek 2.2.0 to sign a challenge.
+[`wallet`](src/wallet.rs) uses ed25519-dalek 3.0.0 to sign a challenge.
 Its transcript binds a fixed domain label, an ASCII application identifier,
 a 32-byte nonce, and length-prefixed operation bytes. The verifying
 application owns freshness, replay tracking, and authorization.

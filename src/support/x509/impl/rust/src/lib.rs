@@ -10,7 +10,6 @@ use core::fmt;
 use der::asn1::{ObjectIdentifier, SequenceRef, UintRef};
 use der::{Decode, Reader, Sequence, SliceReader};
 use p256::elliptic_curve::sec1::ToSec1Point;
-use p384::elliptic_curve::sec1::ToEncodedPoint;
 use x509_cert::SubjectPublicKeyInfo;
 
 pub use abc_rsa_pkcs1_v1_5::Hash as RsaPkcs1Hash;
@@ -211,7 +210,7 @@ impl Certificate {
     pub fn public_key_p384(&self) -> Result<[u8; 97], Error> {
         let point = self.ec_point(P384)?;
         let key = p384::PublicKey::from_sec1_bytes(point).map_err(|_| Error::InvalidPublicKey)?;
-        key.to_encoded_point(false)
+        key.to_sec1_point(false)
             .as_bytes()
             .try_into()
             .map_err(|_| Error::InvalidPublicKey)
