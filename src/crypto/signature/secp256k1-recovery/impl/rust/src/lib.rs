@@ -40,16 +40,15 @@ pub fn recover(
     let signature = Signature::from_slice(signature).map_err(|_| Error::InvalidSignature)?;
     // k256 verifies the low-S representative. Negating s and the ephemeral
     // point preserves their product, so flip y parity and keep the x flag.
-    let (signature, recovery_id) = match signature.normalize_s() {
-        Some(normalized) => (
-            normalized,
-            RecoveryId::new(!recovery_id.is_y_odd(), recovery_id.is_x_reduced()),
-        ),
-        None => (signature, recovery_id),
+    let normalized = signature.normalize_s();
+    let recovery_id = if normalized == signature {
+        recovery_id
+    } else {
+        RecoveryId::new(!recovery_id.is_y_odd(), recovery_id.is_x_reduced())
     };
-    let key = VerifyingKey::recover_from_prehash(digest, &signature, recovery_id)
+    let key = VerifyingKey::recover_from_prehash(digest, &normalized, recovery_id)
         .map_err(|_| Error::InvalidSignature)?;
-    let point = key.to_encoded_point(false);
+    let point = key.to_sec1_point(false);
     let mut public_key = [0; PUBLIC_KEY_BYTES];
     public_key.copy_from_slice(point.as_bytes());
     Ok(public_key)
@@ -80,7 +79,7 @@ mod tests {
         (
             digest,
             signature,
-            key.to_encoded_point(false).as_bytes().try_into().unwrap(),
+            key.to_sec1_point(false).as_bytes().try_into().unwrap(),
         )
     }
 

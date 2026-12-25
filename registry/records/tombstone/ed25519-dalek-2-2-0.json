@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "abc:tombstone:ed25519-dalek-2-2-0",
+  "record_type": "tombstone",
+  "name": "Dalek Ed25519 2.2.0",
+  "sources": [
+    {
+      "url": "https://docs.rs/ed25519-dalek/2.2.0/"
+    }
+  ],
+  "owner": {
+    "state": "unassigned",
+    "contacts": []
+  },
+  "retired_id": "abc:implementation:ed25519-dalek-2-2-0",
+  "retired_on": "2026-12-25",
+  "reason": "The repository locks moved to ed25519-dalek 3.0.0 with curve25519-dalek 5.1.0 (RUSTSEC-2026-0620), so the record's source paths no longer hold 2.2.0.",
+  "replacement_ref": "abc:implementation:ed25519-dalek-3-0-0"
+}

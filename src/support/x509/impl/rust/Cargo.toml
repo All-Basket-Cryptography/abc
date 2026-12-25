@@ -14,7 +14,7 @@ abc-ed25519 = { path = "../../../../crypto/signature/ed25519/impl/rust" }
 abc-rsa-pkcs1-v1-5 = { path = "../../../../crypto/signature/rsa-pkcs1-v1-5/impl/rust" }
 der = { version = "=0.8.3", default-features = false, features = ["derive", "pem"] }
 p256 = { version = "=0.14.0", default-features = false, features = ["arithmetic"] }
-p384 = { version = "=0.13.1", default-features = false, features = ["arithmetic"] }
+p384 = { version = "=0.14.0", default-features = false, features = ["arithmetic"] }
 x509-cert = { version = "=0.3.1", default-features = false, features = ["pem"] }
 
 [workspace]

@@ -3,8 +3,7 @@
 
 //! Public verification dispatch for the fixed RSA and ECDSA profiles.
 
-use p256::ecdsa::signature::hazmat::PrehashVerifier as PrehashVerifierV3;
-use p384::ecdsa::signature::hazmat::PrehashVerifier as PrehashVerifierV2;
+use p256::ecdsa::signature::hazmat::PrehashVerifier as _;
 use ring::signature as rsa;
 use sha2::{Digest, Sha256, Sha384, Sha512};
 
@@ -94,7 +93,7 @@ pub fn verify(profile: u8, public_key: &[u8], message: &[u8], signature: &[u8]) 
                 return false;
             };
             // The profile accepts both forms of s. The backend requires low s.
-            let signature = signature.normalize_s().unwrap_or(signature);
+            let signature = signature.normalize_s();
             key.verify_prehash(&Sha256::digest(message), &signature)
                 .is_ok()
         }

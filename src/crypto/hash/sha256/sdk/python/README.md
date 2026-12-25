@@ -3,7 +3,7 @@
 [SHA-256 SDKs](../README.md) · [Algorithm guide](../../README.md)
 
 The `abc-crypto-research` wheel exposes byte-oriented SHA-256 through a
-PyO3 0.23.5 extension built directly against the portable Rust core.
+PyO3 0.29.0 extension built directly against the portable Rust core.
 The package includes the native extension and loads it from the installed
 module directory. The local package name is a candidate.
 

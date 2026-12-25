@@ -9,7 +9,7 @@ publish = false
 [workspace]
 
 [dependencies]
-k256 = { version = "=0.13.4", default-features = false, features = ["ecdsa"] }
+k256 = { version = "=0.14.0", default-features = false, features = ["ecdsa"] }
 
 [dev-dependencies]
 abc-keccak-256 = { path = "../../../../hash/keccak-256/impl/rust" }
