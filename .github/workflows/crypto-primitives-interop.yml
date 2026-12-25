@@ -21,7 +21,6 @@ on:
       - 'src/internal/providers/xchacha/rust/**'
       - 'src/support/aead-envelope/**'
       - 'src/support/constant-time/**'
-      - 'src/support/eip191/**'
       - 'src/support/encoding/**'
       - 'src/support/x509/**'
       - 'tools/build/rust/**'
@@ -46,7 +45,6 @@ on:
       - 'src/internal/providers/xchacha/rust/**'
       - 'src/support/aead-envelope/**'
       - 'src/support/constant-time/**'
-      - 'src/support/eip191/**'
       - 'src/support/encoding/**'
       - 'src/support/x509/**'
       - 'tools/build/rust/**'
@@ -89,8 +87,6 @@ jobs:
           cargo +1.92.0 test --locked --release --manifest-path src/crypto/signature/secp256k1-recovery/impl/rust/Cargo.toml
       - name: Verify multipart Keccak and TOTP
         run: cargo +1.92.0 test --locked --release --manifest-path src/internal/providers/interop/rust/Cargo.toml -p abc-keccak-256 -p abc-totp-sha1
-      - name: Verify personal message signers
-        run: cargo +1.92.0 test --locked --release --manifest-path src/support/eip191/impl/rust/Cargo.toml
       - name: Verify byte encodings, certificate signatures and authenticated framing
         shell: bash
         run: |

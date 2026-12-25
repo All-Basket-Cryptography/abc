@@ -11,9 +11,6 @@ remain part of the enclosing system.
 The [X.509 utility](../../support/x509/README.md) parses a certificate
 and verifies its signature using a caller-supplied issuer public key.
 
-The [EIP-191 utility](../../support/eip191/README.md) checks which Ethereum
-address signed a personal message.
-
 | Profile | Interface and selection |
 | --- | --- |
 | [Pure Ed25519](ed25519/README.md) | 32-byte public key and 64-byte signature. Choose when the protocol requires Pure Ed25519 and supports ABC's strict verification policy. |
