@@ -1,21 +1,20 @@
-# Native Rust EIP-191 personal messages
+# Rust EIP-191 SDK
 
-[Cryptography catalog](../../../../crypto/README.md) · [secp256k1 recovery](../../../../crypto/signature/secp256k1-recovery/README.md)
+[EIP-191 verification](../../README.md) · [Build setup](../../../../../tools/build/README.md)
 
-`abc-eip191` checks which Ethereum address signed a `personal_sign` message.
-`recover_address` and `verify` hash the exact message bytes under
-[EIP-191](https://eips.ethereum.org/EIPS/eip-191) version `0x45` and recover the
-signer from `r || s || v` through `abc-secp256k1-recovery`. `checksum_address`
-writes the [EIP-55](https://eips.ethereum.org/EIPS/eip-55) mixed-case spelling.
+`message_digest` hashes a personal message, `recover_address` returns the
+signing address, `verify` compares it with an expected address, and
+`checksum_address` writes the EIP-55 spelling. The SDK is `no_std`. It uses
+RustCrypto `sha3` 0.10.9 for Keccak-256 and `k256` 0.14.0 through
+`abc-secp256k1-recovery` for curve arithmetic.
 
-The crate accepts `v` as 0, 1, 27 or 28 and requires `s` in the lower half of
-the group order. Message parsing, nonce storage, expiry, replay protection and
-contract-wallet (EIP-1271) checks belong to the application. A Sign-In with
-Ethereum server should compare the submitted text with the text it issued
-before calling `verify`.
+```rust
+use abc_eip191::{Error, verify};
 
-This is a `no_std` research SDK. Keccak-256 comes from `sha3` 0.10.9 and curve
-arithmetic from `k256` 0.14.0.
+fn check(address: &[u8; 20], issued: &[u8], signature: &[u8; 65]) -> Result<(), Error> {
+    verify(address, issued, signature)
+}
+```
 
 ## Reproduction
 
